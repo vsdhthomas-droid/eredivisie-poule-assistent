@@ -1,0 +1,92 @@
+{
+  "method": "Weighted arithmetic mean of home team home goals and away team away goals against, reverse for away; xG substitutes goals when available; strict prior dates",
+  "counts": [
+    306,
+    306,
+    306,
+    126
+  ],
+  "results": [
+    {
+      "days": 60,
+      "xg": 0,
+      "round": [
+        934,
+        758,
+        866,
+        372
+      ],
+      "optimal": [
+        888,
+        964,
+        816,
+        326
+      ]
+    },
+    {
+      "days": 120,
+      "xg": 0,
+      "round": [
+        910,
+        738,
+        912,
+        354
+      ],
+      "optimal": [
+        908,
+        918,
+        862,
+        328
+      ]
+    },
+    {
+      "days": 120,
+      "xg": 0.5,
+      "round": [
+        910,
+        738,
+        912,
+        370
+      ],
+      "optimal": [
+        908,
+        918,
+        862,
+        328
+      ]
+    },
+    {
+      "days": 120,
+      "xg": 1,
+      "round": [
+        910,
+        738,
+        912,
+        376
+      ],
+      "optimal": [
+        908,
+        918,
+        862,
+        330
+      ]
+    },
+    {
+      "days": 240,
+      "xg": 0,
+      "round": [
+        924,
+        810,
+        924,
+        350
+      ],
+      "optimal": [
+        878,
+        896,
+        910,
+        298
+      ]
+    }
+  ],
+  "limitations": "xG available only current season; exploratory; no injury adjustments; rounded scores capped at 5; no independent holdout"
+}
