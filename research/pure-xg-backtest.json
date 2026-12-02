@@ -1,0 +1,96 @@
+{
+  "complete": 431,
+  "method": "Complete cases only for training and evaluation; minimum five prior home and away matches respectively; strict prior dates; aggregate results only",
+  "tests": [
+    {
+      "decay": 60,
+      "share": 0,
+      "points": 876,
+      "n": 311
+    },
+    {
+      "decay": 60,
+      "share": 0.25,
+      "points": 900,
+      "n": 311
+    },
+    {
+      "decay": 60,
+      "share": 0.5,
+      "points": 884,
+      "n": 311
+    },
+    {
+      "decay": 60,
+      "share": 0.75,
+      "points": 860,
+      "n": 311
+    },
+    {
+      "decay": 60,
+      "share": 1,
+      "points": 864,
+      "n": 311
+    },
+    {
+      "decay": 120,
+      "share": 0,
+      "points": 922,
+      "n": 311
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "points": 932,
+      "n": 311
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "points": 946,
+      "n": 311
+    },
+    {
+      "decay": 120,
+      "share": 0.75,
+      "points": 876,
+      "n": 311
+    },
+    {
+      "decay": 120,
+      "share": 1,
+      "points": 828,
+      "n": 311
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "points": 904,
+      "n": 311
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "points": 936,
+      "n": 311
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "points": 954,
+      "n": 311
+    },
+    {
+      "decay": 240,
+      "share": 0.75,
+      "points": 876,
+      "n": 311
+    },
+    {
+      "decay": 240,
+      "share": 1,
+      "points": 822,
+      "n": 311
+    }
+  ]
+}
