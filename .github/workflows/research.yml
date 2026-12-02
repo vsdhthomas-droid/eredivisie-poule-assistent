@@ -16,10 +16,11 @@ jobs:
         with:
           node-version: '22'
       - run: node --check scripts/research-regression.mjs && node scripts/research-regression.mjs
+      - run: node --check scripts/research-regression-xg.mjs && node scripts/research-regression-xg.mjs
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/poisson-regression-results.json
+          git add research/poisson-regression-results.json research/poisson-regression-xg-results.json
           git commit -m 'Save regression research results' || exit 0
           git pull --rebase
           git push
