@@ -30,12 +30,13 @@ jobs:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
       - run: node scripts/predict.mjs
       - run: node scripts/evaluate.mjs
+      - run: node scripts/season-backtest.mjs
       - name: Validate forecasting models with private historical xG
         run: node scripts/smoke.mjs
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add xg-data.json live-data.json predictions.json results.json model-evaluation.json
+          git add season-backtest.json xg-data.json live-data.json predictions.json results.json model-evaluation.json
           git diff --cached --quiet || git commit -m 'Refresh match data'
           for attempt in 1 2 3; do
             if git push; then exit 0; fi
