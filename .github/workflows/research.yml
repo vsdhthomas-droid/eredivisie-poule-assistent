@@ -1,0 +1,25 @@
+name: Model research
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/research.yml'
+permissions:
+  contents: write
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check scripts/research-regression.mjs && node scripts/research-regression.mjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add research/poisson-regression-results.json
+          git commit -m 'Save regression research results' || exit 0
+          git pull --rebase
+          git push
