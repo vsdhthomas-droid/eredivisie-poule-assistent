@@ -1,0 +1,89 @@
+{
+  "counts": [
+    306,
+    306,
+    306,
+    126
+  ],
+  "baseline": [
+    906,
+    972,
+    898,
+    316
+  ],
+  "models": [
+    [
+      "equal",
+      [
+        920,
+        922,
+        902,
+        328
+      ]
+    ],
+    [
+      "market-heavy",
+      [
+        930,
+        930,
+        936,
+        340
+      ]
+    ],
+    [
+      "form-heavy",
+      [
+        928,
+        910,
+        924,
+        330
+      ]
+    ],
+    [
+      "DC ensemble",
+      [
+        908,
+        898,
+        924,
+        338
+      ]
+    ],
+    [
+      "dynamic favorite",
+      [
+        954,
+        948,
+        888,
+        340
+      ]
+    ],
+    [
+      "market DC",
+      [
+        930,
+        950,
+        904,
+        334
+      ]
+    ]
+  ],
+  "marketHeavy": {
+    "weights": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "components": [
+      "venue 240 days full market",
+      "pooled 480 days full market",
+      "pooled 120 days no market"
+    ],
+    "pairedMean": 0.04214559,
+    "naive95CI": [
+      -0.063943,
+      0.148234
+    ]
+  },
+  "limitations": "Exploratory reused seasons; naive paired interval assumes independent matches; historical odds include totals.",
+  "decision": "No promotion"
+}
