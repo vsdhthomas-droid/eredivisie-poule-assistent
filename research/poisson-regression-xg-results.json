@@ -1,0 +1,281 @@
+{
+  "results": [
+    {
+      "market": false,
+      "reg": 0.01,
+      "decay": 365,
+      "round": [
+        946,
+        908,
+        834,
+        366
+      ],
+      "optimal": [
+        866,
+        972,
+        860,
+        320
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": false,
+      "reg": 0.01,
+      "decay": 10000,
+      "round": [
+        976,
+        924,
+        842,
+        358
+      ],
+      "optimal": [
+        866,
+        966,
+        868,
+        336
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": false,
+      "reg": 0.1,
+      "decay": 365,
+      "round": [
+        942,
+        912,
+        856,
+        368
+      ],
+      "optimal": [
+        876,
+        940,
+        878,
+        340
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": false,
+      "reg": 0.1,
+      "decay": 10000,
+      "round": [
+        980,
+        926,
+        836,
+        358
+      ],
+      "optimal": [
+        872,
+        952,
+        858,
+        348
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": false,
+      "reg": 1,
+      "decay": 365,
+      "round": [
+        946,
+        942,
+        874,
+        312
+      ],
+      "optimal": [
+        882,
+        954,
+        886,
+        308
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": false,
+      "reg": 1,
+      "decay": 10000,
+      "round": [
+        928,
+        892,
+        892,
+        370
+      ],
+      "optimal": [
+        874,
+        964,
+        884,
+        306
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": true,
+      "reg": 0.01,
+      "decay": 365,
+      "round": [
+        948,
+        884,
+        848,
+        328
+      ],
+      "optimal": [
+        932,
+        962,
+        868,
+        342
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": true,
+      "reg": 0.01,
+      "decay": 10000,
+      "round": [
+        954,
+        890,
+        882,
+        356
+      ],
+      "optimal": [
+        918,
+        972,
+        834,
+        342
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": true,
+      "reg": 0.1,
+      "decay": 365,
+      "round": [
+        966,
+        888,
+        858,
+        346
+      ],
+      "optimal": [
+        892,
+        952,
+        876,
+        342
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": true,
+      "reg": 0.1,
+      "decay": 10000,
+      "round": [
+        980,
+        918,
+        866,
+        346
+      ],
+      "optimal": [
+        896,
+        956,
+        864,
+        338
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": true,
+      "reg": 1,
+      "decay": 365,
+      "round": [
+        932,
+        926,
+        892,
+        298
+      ],
+      "optimal": [
+        908,
+        954,
+        898,
+        312
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    },
+    {
+      "market": true,
+      "reg": 1,
+      "decay": 10000,
+      "round": [
+        954,
+        890,
+        896,
+        364
+      ],
+      "optimal": [
+        882,
+        956,
+        916,
+        320
+      ],
+      "counts": [
+        306,
+        306,
+        306,
+        126
+      ]
+    }
+  ],
+  "method": "Weekly chronological refit; eight xG-minus-goal features; historical xG unavailable before current season; historical odds proxy; exploratory"
+}
