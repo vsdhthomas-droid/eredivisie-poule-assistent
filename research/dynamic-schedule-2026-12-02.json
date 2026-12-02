@@ -1,0 +1,294 @@
+{
+  "results": [
+    {
+      "d": 60,
+      "xg": 0,
+      "mode": "none",
+      "points": [
+        934,
+        758,
+        866,
+        372
+      ],
+      "total": 2930
+    },
+    {
+      "d": 60,
+      "xg": 0,
+      "mode": "linear",
+      "points": [
+        954,
+        770,
+        876,
+        354
+      ],
+      "total": 2954
+    },
+    {
+      "d": 60,
+      "xg": 0,
+      "mode": "half",
+      "points": [
+        936,
+        772,
+        866,
+        344
+      ],
+      "total": 2918
+    },
+    {
+      "d": 60,
+      "xg": 0,
+      "mode": "coverage",
+      "points": [
+        954,
+        770,
+        876,
+        354
+      ],
+      "total": 2954
+    },
+    {
+      "d": 60,
+      "xg": 1,
+      "mode": "none",
+      "points": [
+        934,
+        758,
+        866,
+        364
+      ],
+      "total": 2922
+    },
+    {
+      "d": 60,
+      "xg": 1,
+      "mode": "linear",
+      "points": [
+        954,
+        770,
+        876,
+        364
+      ],
+      "total": 2964
+    },
+    {
+      "d": 60,
+      "xg": 1,
+      "mode": "half",
+      "points": [
+        936,
+        772,
+        866,
+        372
+      ],
+      "total": 2946
+    },
+    {
+      "d": 60,
+      "xg": 1,
+      "mode": "coverage",
+      "points": [
+        954,
+        770,
+        876,
+        364
+      ],
+      "total": 2964
+    },
+    {
+      "d": 120,
+      "xg": 0,
+      "mode": "none",
+      "points": [
+        910,
+        738,
+        912,
+        354
+      ],
+      "total": 2914
+    },
+    {
+      "d": 120,
+      "xg": 0,
+      "mode": "linear",
+      "points": [
+        908,
+        728,
+        900,
+        342
+      ],
+      "total": 2878
+    },
+    {
+      "d": 120,
+      "xg": 0,
+      "mode": "half",
+      "points": [
+        906,
+        722,
+        896,
+        348
+      ],
+      "total": 2872
+    },
+    {
+      "d": 120,
+      "xg": 0,
+      "mode": "coverage",
+      "points": [
+        908,
+        728,
+        900,
+        342
+      ],
+      "total": 2878
+    },
+    {
+      "d": 120,
+      "xg": 1,
+      "mode": "none",
+      "points": [
+        910,
+        738,
+        912,
+        376
+      ],
+      "total": 2936
+    },
+    {
+      "d": 120,
+      "xg": 1,
+      "mode": "linear",
+      "points": [
+        908,
+        728,
+        900,
+        340
+      ],
+      "total": 2876
+    },
+    {
+      "d": 120,
+      "xg": 1,
+      "mode": "half",
+      "points": [
+        906,
+        722,
+        896,
+        356
+      ],
+      "total": 2880
+    },
+    {
+      "d": 120,
+      "xg": 1,
+      "mode": "coverage",
+      "points": [
+        908,
+        728,
+        900,
+        340
+      ],
+      "total": 2876
+    },
+    {
+      "d": 240,
+      "xg": 0,
+      "mode": "none",
+      "points": [
+        924,
+        810,
+        924,
+        350
+      ],
+      "total": 3008
+    },
+    {
+      "d": 240,
+      "xg": 0,
+      "mode": "linear",
+      "points": [
+        916,
+        790,
+        922,
+        334
+      ],
+      "total": 2962
+    },
+    {
+      "d": 240,
+      "xg": 0,
+      "mode": "half",
+      "points": [
+        910,
+        794,
+        912,
+        344
+      ],
+      "total": 2960
+    },
+    {
+      "d": 240,
+      "xg": 0,
+      "mode": "coverage",
+      "points": [
+        916,
+        790,
+        922,
+        334
+      ],
+      "total": 2962
+    },
+    {
+      "d": 240,
+      "xg": 1,
+      "mode": "none",
+      "points": [
+        924,
+        810,
+        924,
+        302
+      ],
+      "total": 2960
+    },
+    {
+      "d": 240,
+      "xg": 1,
+      "mode": "linear",
+      "points": [
+        916,
+        790,
+        922,
+        300
+      ],
+      "total": 2928
+    },
+    {
+      "d": 240,
+      "xg": 1,
+      "mode": "half",
+      "points": [
+        910,
+        794,
+        912,
+        310
+      ],
+      "total": 2926
+    },
+    {
+      "d": 240,
+      "xg": 1,
+      "mode": "coverage",
+      "points": [
+        916,
+        790,
+        922,
+        300
+      ],
+      "total": 2928
+    }
+  ],
+  "method": "Correction exponent decays with mean club matches or distinct opponents covered; prior dates only; xG fallback goals",
+  "limitations": "Exploratory; no independent holdout; xG only current season"
+}
