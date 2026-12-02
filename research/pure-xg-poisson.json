@@ -1,0 +1,726 @@
+{
+  "complete": 431,
+  "method": "Complete cases, common odds subset, chronological, no imputation",
+  "tests": [
+    {
+      "decay": 120,
+      "share": 0,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 632,
+          "n": 213
+        },
+        "2026": {
+          "points": 284,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 564,
+          "n": 213
+        },
+        "2026": {
+          "points": 264,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 602,
+          "n": 213
+        },
+        "2026": {
+          "points": 264,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 628,
+          "n": 213
+        },
+        "2026": {
+          "points": 272,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 654,
+          "n": 213
+        },
+        "2026": {
+          "points": 272,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 596,
+          "n": 213
+        },
+        "2026": {
+          "points": 270,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 604,
+          "n": 213
+        },
+        "2026": {
+          "points": 252,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 626,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.375,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 670,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.375,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 602,
+          "n": 213
+        },
+        "2026": {
+          "points": 256,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.375,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 604,
+          "n": 213
+        },
+        "2026": {
+          "points": 248,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.375,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 626,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 674,
+          "n": 213
+        },
+        "2026": {
+          "points": 272,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 612,
+          "n": 213
+        },
+        "2026": {
+          "points": 256,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 616,
+          "n": 213
+        },
+        "2026": {
+          "points": 248,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 626,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 642,
+          "n": 213
+        },
+        "2026": {
+          "points": 266,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 586,
+          "n": 213
+        },
+        "2026": {
+          "points": 264,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 606,
+          "n": 213
+        },
+        "2026": {
+          "points": 266,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 628,
+          "n": 213
+        },
+        "2026": {
+          "points": 276,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.25,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 690,
+          "n": 213
+        },
+        "2026": {
+          "points": 274,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.25,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 596,
+          "n": 213
+        },
+        "2026": {
+          "points": 254,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.25,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 600,
+          "n": 213
+        },
+        "2026": {
+          "points": 254,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.25,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 618,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.375,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 702,
+          "n": 213
+        },
+        "2026": {
+          "points": 260,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.375,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 610,
+          "n": 213
+        },
+        "2026": {
+          "points": 250,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.375,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 604,
+          "n": 213
+        },
+        "2026": {
+          "points": 254,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.375,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 622,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.5,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 674,
+          "n": 213
+        },
+        "2026": {
+          "points": 274,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.5,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 622,
+          "n": 213
+        },
+        "2026": {
+          "points": 254,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.5,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 616,
+          "n": 213
+        },
+        "2026": {
+          "points": 258,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.5,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 626,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 628,
+          "n": 213
+        },
+        "2026": {
+          "points": 276,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 592,
+          "n": 213
+        },
+        "2026": {
+          "points": 264,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 604,
+          "n": 213
+        },
+        "2026": {
+          "points": 266,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 626,
+          "n": 213
+        },
+        "2026": {
+          "points": 276,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 674,
+          "n": 213
+        },
+        "2026": {
+          "points": 262,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 596,
+          "n": 213
+        },
+        "2026": {
+          "points": 248,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 600,
+          "n": 213
+        },
+        "2026": {
+          "points": 258,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 618,
+          "n": 213
+        },
+        "2026": {
+          "points": 272,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.375,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 712,
+          "n": 213
+        },
+        "2026": {
+          "points": 252,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.375,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 616,
+          "n": 213
+        },
+        "2026": {
+          "points": 242,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.375,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 608,
+          "n": 213
+        },
+        "2026": {
+          "points": 258,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.375,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 622,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "method": "round",
+      "totals": {
+        "2025": {
+          "points": 690,
+          "n": 213
+        },
+        "2026": {
+          "points": 264,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "method": "poisson",
+      "totals": {
+        "2025": {
+          "points": 622,
+          "n": 213
+        },
+        "2026": {
+          "points": 242,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "method": "market50",
+      "totals": {
+        "2025": {
+          "points": 616,
+          "n": 213
+        },
+        "2026": {
+          "points": 262,
+          "n": 97
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "method": "market100",
+      "totals": {
+        "2025": {
+          "points": 626,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 97
+        }
+      }
+    }
+  ]
+}
