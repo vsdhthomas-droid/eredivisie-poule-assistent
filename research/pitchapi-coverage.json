@@ -1,0 +1,29 @@
+{
+  "season": 2025,
+  "matched": 305,
+  "validXg": 305,
+  "missing": 0,
+  "errors": 0,
+  "unmatched": [
+    {
+      "date": "2026-05-11",
+      "h": "NAC Breda",
+      "a": "SC Heerenveen"
+    },
+    {
+      "date": "2026-05-21",
+      "h": "Ajax",
+      "a": "FC Groningen"
+    },
+    {
+      "date": "2026-05-21",
+      "h": "FC Utrecht",
+      "a": "SC Heerenveen"
+    },
+    {
+      "date": "2026-05-24",
+      "h": "Ajax",
+      "a": "FC Utrecht"
+    }
+  ]
+}
