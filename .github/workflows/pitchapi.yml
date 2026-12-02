@@ -14,13 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/pitchapi-season-split.mjs
+      - run: node scripts/pitchapi-poisson.mjs
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add research/pitchapi-coverage.json research/pure-xg-season-split.json
+          git add research/pitchapi-coverage.json research/pure-xg-poisson.json
           git diff --cached --quiet || git commit -m 'Record PitchAPI connection test'
           git pull --rebase
           git push
