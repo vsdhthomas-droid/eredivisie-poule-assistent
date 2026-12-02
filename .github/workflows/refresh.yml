@@ -6,6 +6,9 @@ on:
   push:
     paths:
       - '.github/workflows/refresh.yml'
+      - 'scripts/refresh-xg.mjs'
+      - 'scripts/predict.mjs'
+      - 'scripts/smoke.mjs'
 permissions:
   contents: write
 concurrency:
@@ -21,6 +24,7 @@ jobs:
           node-version: '22'
       - run: node --check scripts/refresh.mjs && node --check scripts/predict.mjs && node --check scripts/evaluate.mjs
       - run: node scripts/refresh.mjs
+      - run: node scripts/refresh-xg.mjs
       - run: node scripts/predict.mjs
       - run: node scripts/evaluate.mjs
       - name: Validate nine forecasting models
@@ -28,7 +32,7 @@ jobs:
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add live-data.json predictions.json results.json model-evaluation.json
+          git add xg-data.json live-data.json predictions.json results.json model-evaluation.json
           git diff --cached --quiet || git commit -m 'Refresh match data'
           git pull --rebase
           git push
