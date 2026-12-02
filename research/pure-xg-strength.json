@@ -1,0 +1,725 @@
+{
+  "complete": 431,
+  "tests": [
+    {
+      "decay": 120,
+      "share": 0,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 632,
+          "n": 213
+        },
+        "2026": {
+          "points": 290,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 648,
+          "n": 213
+        },
+        "2026": {
+          "points": 298,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 598,
+          "n": 213
+        },
+        "2026": {
+          "points": 270,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 558,
+          "n": 213
+        },
+        "2026": {
+          "points": 274,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 654,
+          "n": 213
+        },
+        "2026": {
+          "points": 278,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 672,
+          "n": 213
+        },
+        "2026": {
+          "points": 294,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 636,
+          "n": 213
+        },
+        "2026": {
+          "points": 282,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.25,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 606,
+          "n": 213
+        },
+        "2026": {
+          "points": 282,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.375,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 670,
+          "n": 213
+        },
+        "2026": {
+          "points": 274,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.375,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 668,
+          "n": 213
+        },
+        "2026": {
+          "points": 286,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.375,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 650,
+          "n": 213
+        },
+        "2026": {
+          "points": 282,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.375,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 638,
+          "n": 213
+        },
+        "2026": {
+          "points": 282,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 674,
+          "n": 213
+        },
+        "2026": {
+          "points": 272,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 668,
+          "n": 213
+        },
+        "2026": {
+          "points": 276,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 626,
+          "n": 213
+        },
+        "2026": {
+          "points": 286,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 120,
+      "share": 0.5,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 658,
+          "n": 213
+        },
+        "2026": {
+          "points": 282,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 642,
+          "n": 213
+        },
+        "2026": {
+          "points": 266,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 652,
+          "n": 213
+        },
+        "2026": {
+          "points": 264,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 576,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 574,
+          "n": 213
+        },
+        "2026": {
+          "points": 284,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.25,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 690,
+          "n": 213
+        },
+        "2026": {
+          "points": 274,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.25,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 674,
+          "n": 213
+        },
+        "2026": {
+          "points": 276,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.25,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 646,
+          "n": 213
+        },
+        "2026": {
+          "points": 278,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.25,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 594,
+          "n": 213
+        },
+        "2026": {
+          "points": 296,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.375,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 702,
+          "n": 213
+        },
+        "2026": {
+          "points": 260,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.375,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 678,
+          "n": 213
+        },
+        "2026": {
+          "points": 274,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.375,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 654,
+          "n": 213
+        },
+        "2026": {
+          "points": 272,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.375,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 632,
+          "n": 213
+        },
+        "2026": {
+          "points": 290,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.5,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 674,
+          "n": 213
+        },
+        "2026": {
+          "points": 274,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.5,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 666,
+          "n": 213
+        },
+        "2026": {
+          "points": 260,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.5,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 634,
+          "n": 213
+        },
+        "2026": {
+          "points": 276,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 180,
+      "share": 0.5,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 656,
+          "n": 213
+        },
+        "2026": {
+          "points": 268,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 628,
+          "n": 213
+        },
+        "2026": {
+          "points": 276,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 654,
+          "n": 213
+        },
+        "2026": {
+          "points": 258,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 586,
+          "n": 213
+        },
+        "2026": {
+          "points": 278,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 590,
+          "n": 213
+        },
+        "2026": {
+          "points": 272,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 674,
+          "n": 213
+        },
+        "2026": {
+          "points": 262,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 680,
+          "n": 213
+        },
+        "2026": {
+          "points": 258,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 642,
+          "n": 213
+        },
+        "2026": {
+          "points": 260,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.25,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 600,
+          "n": 213
+        },
+        "2026": {
+          "points": 274,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.375,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 712,
+          "n": 213
+        },
+        "2026": {
+          "points": 252,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.375,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 688,
+          "n": 213
+        },
+        "2026": {
+          "points": 252,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.375,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 650,
+          "n": 213
+        },
+        "2026": {
+          "points": 260,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.375,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 628,
+          "n": 213
+        },
+        "2026": {
+          "points": 262,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "correction": 0,
+      "totals": {
+        "2025": {
+          "points": 690,
+          "n": 213
+        },
+        "2026": {
+          "points": 264,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "correction": 0.25,
+      "totals": {
+        "2025": {
+          "points": 686,
+          "n": 213
+        },
+        "2026": {
+          "points": 270,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "correction": 0.5,
+      "totals": {
+        "2025": {
+          "points": 638,
+          "n": 213
+        },
+        "2026": {
+          "points": 278,
+          "n": 98
+        }
+      }
+    },
+    {
+      "decay": 240,
+      "share": 0.5,
+      "correction": 1,
+      "totals": {
+        "2025": {
+          "points": 624,
+          "n": 213
+        },
+        "2026": {
+          "points": 266,
+          "n": 98
+        }
+      }
+    }
+  ]
+}
