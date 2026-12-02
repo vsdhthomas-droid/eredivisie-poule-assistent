@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T21:11:38.074Z",
+  "updated": "2026-12-02T21:36:04.959Z",
   "predictions": [
     {
       "h": "Telstar",
@@ -12,7 +12,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -184,7 +184,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     },
     {
       "h": "Willem II",
@@ -197,7 +197,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 3,
         "b": 5,
@@ -369,7 +369,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     },
     {
       "h": "Sparta Rotterdam",
@@ -382,7 +382,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -545,16 +545,16 @@
         },
         "fixedEnsemble": {
           "5": {
-            "a": 1,
+            "a": 2,
             "b": 2
           },
           "6": {
-            "a": 1,
+            "a": 2,
             "b": 2
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     },
     {
       "h": "AZ Alkmaar",
@@ -567,7 +567,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -739,7 +739,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     },
     {
       "h": "For Sittard",
@@ -754,7 +754,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -906,11 +906,11 @@
         },
         "xg120": {
           "5": {
-            "a": 2,
+            "a": 1,
             "b": 2
           },
           "6": {
-            "a": 2,
+            "a": 1,
             "b": 2
           },
           "coverage": 0.6222020542179371
@@ -926,7 +926,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     },
     {
       "h": "Heerenveen",
@@ -939,7 +939,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1111,7 +1111,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     },
     {
       "h": "Ajax",
@@ -1124,7 +1124,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1296,7 +1296,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     },
     {
       "h": "Go Ahead Eagles",
@@ -1309,7 +1309,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -1481,7 +1481,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     },
     {
       "h": "Den Haag",
@@ -1496,7 +1496,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-02T21:11:38.074Z",
+      "generated": "2026-12-02T21:36:04.959Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1668,7 +1668,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-02T21:11:38.074Z"
+      "researchGenerated": "2026-12-02T21:36:04.959Z"
     }
   ],
   "archive": [
