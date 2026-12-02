@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "keys": [
+    "data"
+  ],
+  "leagues": [
+    {
+      "id": "l_4H43wr",
+      "name": "Eredivisie",
+      "country_code": "NED",
+      "image_url": "https://cdn.pitchapi.dev/images/leagues/cd4ca82beee5e39109d10d15ddc619df0948f8cb4af588820111ec4e210db9b3.webp"
+    }
+  ]
+}
