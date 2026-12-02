@@ -1,0 +1,94 @@
+{
+  "updated": "2026-12-02T19:12:20.427Z",
+  "evaluation": [
+    {
+      "model": "vorm",
+      "weight": 0,
+      "totals": [
+        1844,
+        344
+      ],
+      "counts": [
+        612,
+        125
+      ]
+    },
+    {
+      "model": "vorm",
+      "weight": 0.25,
+      "totals": [
+        1834,
+        322
+      ],
+      "counts": [
+        612,
+        125
+      ]
+    },
+    {
+      "model": "vorm",
+      "weight": 0.5,
+      "totals": [
+        1870,
+        316
+      ],
+      "counts": [
+        612,
+        125
+      ]
+    },
+    {
+      "model": "vorm",
+      "weight": 0.75,
+      "totals": [
+        1856,
+        336
+      ],
+      "counts": [
+        612,
+        125
+      ]
+    },
+    {
+      "model": "vorm",
+      "weight": 1,
+      "totals": [
+        1888,
+        330
+      ],
+      "counts": [
+        612,
+        125
+      ]
+    },
+    {
+      "model": "vorm120",
+      "weight": 0.5,
+      "totals": [
+        1822,
+        314
+      ],
+      "counts": [
+        612,
+        125
+      ]
+    },
+    {
+      "model": "elo",
+      "weight": 0.5,
+      "totals": [
+        1810,
+        338
+      ],
+      "counts": [
+        612,
+        125
+      ]
+    }
+  ],
+  "active": {
+    "model": "vorm",
+    "weight": 0.5
+  },
+  "note": "Historical odds may differ from live odds. Later period previously inspected. No automatic promotion."
+}
