@@ -1,0 +1,74 @@
+{
+  "counts": [
+    306,
+    306,
+    306,
+    126
+  ],
+  "seasons": [
+    "2023/24",
+    "2024/25",
+    "2025/26",
+    "2026/27"
+  ],
+  "method": "Strict earlier match dates; 24 configurations, Poisson grid, historical odds, venue-specific or pooled normalized attack/defence rates; exploratory, no independent holdout",
+  "baseline": [
+    906,
+    972,
+    898,
+    316
+  ],
+  "adaptive": [
+    914,
+    928,
+    850,
+    328
+  ],
+  "candidates": [
+    {
+      "pooled": false,
+      "days": 240,
+      "weight": 1,
+      "points": [
+        942,
+        978,
+        910,
+        330
+      ]
+    },
+    {
+      "pooled": true,
+      "days": 480,
+      "weight": 1,
+      "points": [
+        924,
+        936,
+        940,
+        334
+      ]
+    },
+    {
+      "pooled": true,
+      "days": 120,
+      "weight": 0,
+      "points": [
+        948,
+        890,
+        882,
+        352
+      ]
+    },
+    {
+      "pooled": true,
+      "days": 60,
+      "weight": 0,
+      "points": [
+        916,
+        904,
+        836,
+        350
+      ]
+    }
+  ],
+  "decision": "Do not promote based on exploratory results; test prospective ensemble and calibration."
+}
