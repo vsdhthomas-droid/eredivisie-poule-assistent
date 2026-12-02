@@ -23,7 +23,7 @@ jobs:
       - run: node scripts/refresh.mjs
       - run: node scripts/predict.mjs
       - run: node scripts/evaluate.mjs
-      - name: Validate eight forecasting models
+      - name: Validate nine forecasting models
         run: node scripts/smoke.mjs
       - run: |
           git config user.name 'github-actions[bot]'
