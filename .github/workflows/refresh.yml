@@ -19,10 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check scripts/refresh.mjs && node --check scripts/predict.mjs
+      - run: node --check scripts/refresh.mjs && node --check scripts/predict.mjs && node --check scripts/evaluate.mjs
       - run: node scripts/refresh.mjs
       - run: node scripts/predict.mjs
       - run: node scripts/evaluate.mjs
+      - run: node scripts/smoke.mjs
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
