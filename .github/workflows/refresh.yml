@@ -37,5 +37,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add xg-data.json live-data.json predictions.json results.json model-evaluation.json
           git diff --cached --quiet || git commit -m 'Refresh match data'
-          git pull --rebase
-          git push
+          for attempt in 1 2 3; do
+            if git push; then exit 0; fi
+            git fetch origin main
+            git rebase -X theirs origin/main || exit 1
+          done
+          exit 1
