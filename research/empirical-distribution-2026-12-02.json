@@ -1,0 +1,101 @@
+{
+  "base": [
+    868,
+    938,
+    906,
+    344
+  ],
+  "configs": [
+    {
+      "bandwidth": 0.25,
+      "prior": 0,
+      "p": [
+        908,
+        908,
+        808,
+        346
+      ]
+    },
+    {
+      "bandwidth": 0.25,
+      "prior": 20,
+      "p": [
+        896,
+        926,
+        824,
+        330
+      ]
+    },
+    {
+      "bandwidth": 0.25,
+      "prior": 80,
+      "p": [
+        858,
+        970,
+        838,
+        342
+      ]
+    },
+    {
+      "bandwidth": 0.5,
+      "prior": 0,
+      "p": [
+        866,
+        902,
+        854,
+        322
+      ]
+    },
+    {
+      "bandwidth": 0.5,
+      "prior": 20,
+      "p": [
+        850,
+        924,
+        856,
+        328
+      ]
+    },
+    {
+      "bandwidth": 0.5,
+      "prior": 80,
+      "p": [
+        870,
+        928,
+        868,
+        330
+      ]
+    },
+    {
+      "bandwidth": 1,
+      "prior": 0,
+      "p": [
+        870,
+        912,
+        858,
+        284
+      ]
+    },
+    {
+      "bandwidth": 1,
+      "prior": 20,
+      "p": [
+        870,
+        906,
+        864,
+        282
+      ]
+    },
+    {
+      "bandwidth": 1,
+      "prior": 80,
+      "p": [
+        876,
+        928,
+        874,
+        304
+      ]
+    }
+  ],
+  "method": "Gaussian kernel on prior-date forecast lambdas, empirical expected pool points with Poisson pseudo-observations; no odds; exploratory"
+}
