@@ -1,10 +1,12 @@
 {
-  "updated": "2026-12-02T22:01:35.463Z",
+  "updated": "2026-12-02T22:20:58.444Z",
   "source": "ESPN",
   "matches": [
     {
       "h": "Groningen",
       "a": "Willem II",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/156.png",
       "date": 1795806000000,
       "done": true,
       "x": 1,
@@ -14,6 +16,8 @@
     {
       "h": "Excelsior",
       "a": "Telstar",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
       "date": 1795879800000,
       "done": true,
       "x": 1,
@@ -23,6 +27,8 @@
     {
       "h": "PSV Eindhoven",
       "a": "Go Ahead Eagles",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
       "date": 1795887900000,
       "done": true,
       "x": 4,
@@ -32,6 +38,8 @@
     {
       "h": "Cambuur",
       "a": "Sparta Rotterdam",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3736.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
       "date": 1795896000000,
       "done": true,
       "x": 2,
@@ -41,6 +49,8 @@
     {
       "h": "Den Haag",
       "a": "Utrecht",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
       "date": 1795950900000,
       "done": true,
       "x": 3,
@@ -50,6 +60,8 @@
     {
       "h": "Feyenoord",
       "a": "Ajax",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
       "date": 1795959000000,
       "done": true,
       "x": 1,
@@ -59,6 +71,8 @@
     {
       "h": "For Sittard",
       "a": "Heerenveen",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
       "date": 1795959000000,
       "done": true,
       "x": 1,
@@ -68,6 +82,8 @@
     {
       "h": "Zwolle",
       "a": "AZ Alkmaar",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
       "date": 1795967100000,
       "done": true,
       "x": 1,
@@ -77,6 +93,8 @@
     {
       "h": "Nijmegen",
       "a": "Twente",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
       "date": 1795978800000,
       "done": true,
       "x": 0,
@@ -86,6 +104,8 @@
     {
       "h": "Telstar",
       "a": "Groningen",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
       "date": 1796410800000,
       "done": false,
       "x": null,
@@ -99,6 +119,8 @@
     {
       "h": "Willem II",
       "a": "Feyenoord",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/156.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
       "date": 1796484600000,
       "done": false,
       "x": null,
@@ -112,6 +134,8 @@
     {
       "h": "Sparta Rotterdam",
       "a": "Nijmegen",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
       "date": 1796492700000,
       "done": false,
       "x": null,
@@ -125,6 +149,8 @@
     {
       "h": "AZ Alkmaar",
       "a": "PSV Eindhoven",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
       "date": 1796497200000,
       "done": false,
       "x": null,
@@ -138,6 +164,8 @@
     {
       "h": "For Sittard",
       "a": "Zwolle",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
       "date": 1796500800000,
       "done": false,
       "x": null,
@@ -153,6 +181,8 @@
     {
       "h": "Heerenveen",
       "a": "Cambuur",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3736.png",
       "date": 1796555700000,
       "done": false,
       "x": null,
@@ -166,6 +196,8 @@
     {
       "h": "Ajax",
       "a": "Utrecht",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
       "date": 1796563800000,
       "done": false,
       "x": null,
@@ -179,6 +211,8 @@
     {
       "h": "Go Ahead Eagles",
       "a": "Twente",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
       "date": 1796563800000,
       "done": false,
       "x": null,
@@ -192,6 +226,8 @@
     {
       "h": "Den Haag",
       "a": "Excelsior",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
       "date": 1796571900000,
       "done": false,
       "x": null,
