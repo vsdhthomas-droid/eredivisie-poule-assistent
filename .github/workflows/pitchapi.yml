@@ -1,4 +1,4 @@
-name: PitchAPI connection test
+name: PitchAPI historical coverage test
 on:
   workflow_dispatch:
   push:
