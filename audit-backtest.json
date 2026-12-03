@@ -1,0 +1,4218 @@
+{
+  "updated": "2026-12-03T08:03:58.988Z",
+  "modelVersion": "2.0-audit1",
+  "versionHash": "f99661a4f550523a49905bf659b881d3226265295e529ef36c3d4f25cd360c9b",
+  "matches": [
+    {
+      "match": "Cambuur|Excelsior|2026-08-07",
+      "cutoff": 1785974400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1530
+    },
+    {
+      "match": "Nijmegen|Telstar|2026-08-08",
+      "cutoff": 1786060800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1530
+    },
+    {
+      "match": "Go Ahead Eagles|Willem II|2026-08-08",
+      "cutoff": 1786060800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1530
+    },
+    {
+      "match": "PSV Eindhoven|For Sittard|2026-08-08",
+      "cutoff": 1786060800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1530
+    },
+    {
+      "match": "AZ Alkmaar|Den Haag|2026-08-08",
+      "cutoff": 1786060800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1530
+    },
+    {
+      "match": "Sparta Rotterdam|Feyenoord|2026-08-09",
+      "cutoff": 1786147200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1531
+    },
+    {
+      "match": "Groningen|Utrecht|2026-08-09",
+      "cutoff": 1786147200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1531
+    },
+    {
+      "match": "Zwolle|Ajax|2026-08-09",
+      "cutoff": 1786147200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1531
+    },
+    {
+      "match": "Heerenveen|Twente|2026-08-09",
+      "cutoff": 1786147200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1531
+    },
+    {
+      "match": "Telstar|Sparta Rotterdam|2026-08-14",
+      "cutoff": 1786579200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1539
+    },
+    {
+      "match": "For Sittard|Cambuur|2026-08-15",
+      "cutoff": 1786665600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1539
+    },
+    {
+      "match": "Willem II|Nijmegen|2026-08-15",
+      "cutoff": 1786665600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1539
+    },
+    {
+      "match": "Utrecht|AZ Alkmaar|2026-08-15",
+      "cutoff": 1786665600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1539
+    },
+    {
+      "match": "Excelsior|PSV Eindhoven|2026-08-15",
+      "cutoff": 1786665600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1539
+    },
+    {
+      "match": "Ajax|Heerenveen|2026-08-16",
+      "cutoff": 1786752000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1540
+    },
+    {
+      "match": "Twente|Zwolle|2026-08-16",
+      "cutoff": 1786752000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 10,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 10,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1540
+    },
+    {
+      "match": "Den Haag|Groningen|2026-08-16",
+      "cutoff": 1786752000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1540
+    },
+    {
+      "match": "Feyenoord|Go Ahead Eagles|2026-08-16",
+      "cutoff": 1786752000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1540
+    },
+    {
+      "match": "For Sittard|AZ Alkmaar|2026-08-22",
+      "cutoff": 1787270400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1548
+    },
+    {
+      "match": "Sparta Rotterdam|Utrecht|2026-08-22",
+      "cutoff": 1787270400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1548
+    },
+    {
+      "match": "Heerenveen|Zwolle|2026-08-22",
+      "cutoff": 1787270400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1548
+    },
+    {
+      "match": "Go Ahead Eagles|Den Haag|2026-08-23",
+      "cutoff": 1787356800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1548
+    },
+    {
+      "match": "PSV Eindhoven|Groningen|2026-08-23",
+      "cutoff": 1787356800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1548
+    },
+    {
+      "match": "Cambuur|Feyenoord|2026-08-23",
+      "cutoff": 1787356800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1548
+    },
+    {
+      "match": "Groningen|For Sittard|2026-08-28",
+      "cutoff": 1787788800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1554
+    },
+    {
+      "match": "Zwolle|Nijmegen|2026-08-29",
+      "cutoff": 1787875200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1554
+    },
+    {
+      "match": "Excelsior|Sparta Rotterdam|2026-08-29",
+      "cutoff": 1787875200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 0,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 0,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1554
+    },
+    {
+      "match": "AZ Alkmaar|Go Ahead Eagles|2026-08-29",
+      "cutoff": 1787875200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1554
+    },
+    {
+      "match": "Telstar|Ajax|2026-08-30",
+      "cutoff": 1787961600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1555
+    },
+    {
+      "match": "Cambuur|Twente|2026-08-30",
+      "cutoff": 1787961600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1555
+    },
+    {
+      "match": "Willem II|Heerenveen|2026-08-30",
+      "cutoff": 1787961600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 10,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 10,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1555
+    },
+    {
+      "match": "Feyenoord|Den Haag|2026-08-30",
+      "cutoff": 1787961600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1555
+    },
+    {
+      "match": "Utrecht|PSV Eindhoven|2026-08-30",
+      "cutoff": 1787961600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1555
+    },
+    {
+      "match": "Sparta Rotterdam|Zwolle|2026-09-04",
+      "cutoff": 1788393600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1563
+    },
+    {
+      "match": "Nijmegen|Feyenoord|2026-09-05",
+      "cutoff": 1788480000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1563
+    },
+    {
+      "match": "Ajax|PSV Eindhoven|2026-09-05",
+      "cutoff": 1788480000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1563
+    },
+    {
+      "match": "Willem II|Excelsior|2026-09-05",
+      "cutoff": 1788480000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1563
+    },
+    {
+      "match": "Groningen|Twente|2026-09-06",
+      "cutoff": 1788566400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 10,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 10,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1564
+    },
+    {
+      "match": "Heerenveen|AZ Alkmaar|2026-09-06",
+      "cutoff": 1788566400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1564
+    },
+    {
+      "match": "Telstar|Cambuur|2026-09-06",
+      "cutoff": 1788566400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1564
+    },
+    {
+      "match": "Den Haag|For Sittard|2026-09-06",
+      "cutoff": 1788566400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1564
+    },
+    {
+      "match": "Nijmegen|Excelsior|2026-09-08",
+      "cutoff": 1788739200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1571
+    },
+    {
+      "match": "Utrecht|Go Ahead Eagles|2026-09-08",
+      "cutoff": 1788739200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1571
+    },
+    {
+      "match": "Twente|Telstar|2026-09-09",
+      "cutoff": 1788825600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1571
+    },
+    {
+      "match": "AZ Alkmaar|Willem II|2026-09-11",
+      "cutoff": 1788998400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1574
+    },
+    {
+      "match": "Twente|Den Haag|2026-09-12",
+      "cutoff": 1789084800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1574
+    },
+    {
+      "match": "Go Ahead Eagles|Groningen|2026-09-12",
+      "cutoff": 1789084800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1574
+    },
+    {
+      "match": "For Sittard|Ajax|2026-09-12",
+      "cutoff": 1789084800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1574
+    },
+    {
+      "match": "Cambuur|Nijmegen|2026-09-12",
+      "cutoff": 1789084800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1574
+    },
+    {
+      "match": "Excelsior|Utrecht|2026-09-13",
+      "cutoff": 1789171200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1575
+    },
+    {
+      "match": "Heerenveen|Telstar|2026-09-13",
+      "cutoff": 1789171200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1575
+    },
+    {
+      "match": "Zwolle|Feyenoord|2026-09-13",
+      "cutoff": 1789171200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1575
+    },
+    {
+      "match": "PSV Eindhoven|Sparta Rotterdam|2026-09-13",
+      "cutoff": 1789171200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1575
+    },
+    {
+      "match": "Ajax|Willem II|2026-09-15",
+      "cutoff": 1789344000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1583
+    },
+    {
+      "match": "Groningen|Zwolle|2026-09-18",
+      "cutoff": 1789603200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1584
+    },
+    {
+      "match": "Sparta Rotterdam|Heerenveen|2026-09-19",
+      "cutoff": 1789689600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1584
+    },
+    {
+      "match": "Willem II|For Sittard|2026-09-19",
+      "cutoff": 1789689600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 0,
+          "standard": 6,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 0,
+          "standard": 6,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1584
+    },
+    {
+      "match": "Ajax|Excelsior|2026-09-19",
+      "cutoff": 1789689600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1584
+    },
+    {
+      "match": "Den Haag|Cambuur|2026-09-19",
+      "cutoff": 1789689600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1584
+    },
+    {
+      "match": "Feyenoord|Utrecht|2026-09-20",
+      "cutoff": 1789776000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1585
+    },
+    {
+      "match": "Twente|PSV Eindhoven|2026-09-20",
+      "cutoff": 1789776000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1585
+    },
+    {
+      "match": "Nijmegen|Go Ahead Eagles|2026-09-20",
+      "cutoff": 1789776000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1585
+    },
+    {
+      "match": "AZ Alkmaar|Telstar|2026-09-20",
+      "cutoff": 1789776000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1585
+    },
+    {
+      "match": "PSV Eindhoven|Heerenveen|2026-10-09",
+      "cutoff": 1791417600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 4,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 4,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1593
+    },
+    {
+      "match": "For Sittard|Twente|2026-10-10",
+      "cutoff": 1791504000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1593
+    },
+    {
+      "match": "Go Ahead Eagles|Sparta Rotterdam|2026-10-10",
+      "cutoff": 1791504000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1593
+    },
+    {
+      "match": "Feyenoord|AZ Alkmaar|2026-10-10",
+      "cutoff": 1791504000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1593
+    },
+    {
+      "match": "Ajax|Nijmegen|2026-10-10",
+      "cutoff": 1791504000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1593
+    },
+    {
+      "match": "Utrecht|Willem II|2026-10-11",
+      "cutoff": 1791590400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 0,
+          "standard": 4,
+          "marketFull": 4
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 0,
+          "standard": 4,
+          "marketFull": 4
+        }
+      },
+      "historyCount": 1594
+    },
+    {
+      "match": "Telstar|Den Haag|2026-10-11",
+      "cutoff": 1791590400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1594
+    },
+    {
+      "match": "Zwolle|Cambuur|2026-10-11",
+      "cutoff": 1791590400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1594
+    },
+    {
+      "match": "Excelsior|Groningen|2026-10-11",
+      "cutoff": 1791590400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1594
+    },
+    {
+      "match": "Heerenveen|Excelsior|2026-10-16",
+      "cutoff": 1792022400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1602
+    },
+    {
+      "match": "Den Haag|PSV Eindhoven|2026-10-17",
+      "cutoff": 1792108800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1602
+    },
+    {
+      "match": "Telstar|Feyenoord|2026-10-17",
+      "cutoff": 1792108800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1602
+    },
+    {
+      "match": "Sparta Rotterdam|Willem II|2026-10-17",
+      "cutoff": 1792108800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "standard": 6,
+          "marketFull": 6
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "standard": 6,
+          "marketFull": 6
+        }
+      },
+      "historyCount": 1602
+    },
+    {
+      "match": "Twente|Utrecht|2026-10-18",
+      "cutoff": 1792195200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1603
+    },
+    {
+      "match": "Nijmegen|For Sittard|2026-10-18",
+      "cutoff": 1792195200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1603
+    },
+    {
+      "match": "Groningen|Ajax|2026-10-18",
+      "cutoff": 1792195200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1603
+    },
+    {
+      "match": "Cambuur|AZ Alkmaar|2026-10-18",
+      "cutoff": 1792195200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 0,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1603
+    },
+    {
+      "match": "Zwolle|Go Ahead Eagles|2026-10-18",
+      "cutoff": 1792195200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1603
+    },
+    {
+      "match": "Go Ahead Eagles|Telstar|2026-10-23",
+      "cutoff": 1792627200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1611
+    },
+    {
+      "match": "Utrecht|Zwolle|2026-10-24",
+      "cutoff": 1792713600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1611
+    },
+    {
+      "match": "Willem II|Cambuur|2026-10-24",
+      "cutoff": 1792713600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 0
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "standard": 4,
+          "marketFull": 0
+        }
+      },
+      "historyCount": 1611
+    },
+    {
+      "match": "Den Haag|Heerenveen|2026-10-24",
+      "cutoff": 1792713600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 6,
+          "marketFull": 6
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "standard": 6,
+          "marketFull": 6
+        }
+      },
+      "historyCount": 1611
+    },
+    {
+      "match": "For Sittard|Excelsior|2026-10-25",
+      "cutoff": 1792800000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1612
+    },
+    {
+      "match": "Nijmegen|Groningen|2026-10-25",
+      "cutoff": 1792800000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1612
+    },
+    {
+      "match": "PSV Eindhoven|Feyenoord|2026-10-25",
+      "cutoff": 1792800000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1612
+    },
+    {
+      "match": "Sparta Rotterdam|Ajax|2026-10-25",
+      "cutoff": 1792800000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 10,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 10,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1612
+    },
+    {
+      "match": "AZ Alkmaar|Twente|2026-10-25",
+      "cutoff": 1792800000000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1612
+    },
+    {
+      "match": "Ajax|AZ Alkmaar|2026-10-31",
+      "cutoff": 1793318400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "PSV Eindhoven|Willem II|2026-10-31",
+      "cutoff": 1793318400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "Cambuur|Go Ahead Eagles|2026-10-31",
+      "cutoff": 1793318400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "Feyenoord|For Sittard|2026-10-31",
+      "cutoff": 1793318400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "Heerenveen|Nijmegen|2026-10-31",
+      "cutoff": 1793318400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "Zwolle|Den Haag|2026-11-01",
+      "cutoff": 1793404800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 6,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "Excelsior|Twente|2026-11-01",
+      "cutoff": 1793404800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "Telstar|Utrecht|2026-11-01",
+      "cutoff": 1793404800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "Groningen|Sparta Rotterdam|2026-11-01",
+      "cutoff": 1793404800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1620
+    },
+    {
+      "match": "Willem II|Zwolle|2026-11-06",
+      "cutoff": 1793836800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1629
+    },
+    {
+      "match": "Excelsior|Go Ahead Eagles|2026-11-07",
+      "cutoff": 1793923200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1629
+    },
+    {
+      "match": "Den Haag|Sparta Rotterdam|2026-11-07",
+      "cutoff": 1793923200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1629
+    },
+    {
+      "match": "For Sittard|Telstar|2026-11-07",
+      "cutoff": 1793923200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 10,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 0,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 10,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1629
+    },
+    {
+      "match": "Heerenveen|Feyenoord|2026-11-08",
+      "cutoff": 1794009600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1630
+    },
+    {
+      "match": "Twente|Ajax|2026-11-08",
+      "cutoff": 1794009600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1630
+    },
+    {
+      "match": "AZ Alkmaar|Groningen|2026-11-08",
+      "cutoff": 1794009600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 6,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1630
+    },
+    {
+      "match": "Cambuur|PSV Eindhoven|2026-11-08",
+      "cutoff": 1794009600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 4,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1630
+    },
+    {
+      "match": "Utrecht|Nijmegen|2026-11-08",
+      "cutoff": 1794009600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1630
+    },
+    {
+      "match": "Telstar|Zwolle|2026-11-21",
+      "cutoff": 1795132800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Groningen|Heerenveen|2026-11-21",
+      "cutoff": 1795132800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Utrecht|Cambuur|2026-11-21",
+      "cutoff": 1795132800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Nijmegen|PSV Eindhoven|2026-11-21",
+      "cutoff": 1795132800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 0,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Feyenoord|Excelsior|2026-11-21",
+      "cutoff": 1795132800000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Twente|Willem II|2026-11-22",
+      "cutoff": 1795219200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 10,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 10,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Ajax|Den Haag|2026-11-22",
+      "cutoff": 1795219200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Sparta Rotterdam|AZ Alkmaar|2026-11-22",
+      "cutoff": 1795219200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 0,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Go Ahead Eagles|For Sittard|2026-11-22",
+      "cutoff": 1795219200000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1638
+    },
+    {
+      "match": "Groningen|Willem II|2026-11-27",
+      "cutoff": 1795719600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 6,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 6,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1647
+    },
+    {
+      "match": "Excelsior|Telstar|2026-11-28",
+      "cutoff": 1795793400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1647
+    },
+    {
+      "match": "PSV Eindhoven|Go Ahead Eagles|2026-11-28",
+      "cutoff": 1795801500000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 4,
+          "arithmetic240": 4,
+          "thomas": 4,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 4,
+          "standard": 4,
+          "marketFull": 4,
+          "xg120": 4,
+          "fixedEnsemble": 4
+        }
+      },
+      "historyCount": 1647
+    },
+    {
+      "match": "Cambuur|Sparta Rotterdam|2026-11-28",
+      "cutoff": 1795809600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 10,
+          "arithmetic240": 10,
+          "thomas": 10,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 10,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1647
+    },
+    {
+      "match": "Den Haag|Utrecht|2026-11-29",
+      "cutoff": 1795864500000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1647
+    },
+    {
+      "match": "Feyenoord|Ajax|2026-11-29",
+      "cutoff": 1795872600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 6,
+          "arithmetic240": 6,
+          "thomas": 6,
+          "ml": 6,
+          "ensemble": 6,
+          "pureStrength": 6,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1647
+    },
+    {
+      "match": "For Sittard|Heerenveen|2026-11-29",
+      "cutoff": 1795872600000,
+      "scores": {
+        "5": {
+          "arithmetic60": 10,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        },
+        "6": {
+          "arithmetic60": 10,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 10,
+          "ensemble": 10,
+          "pureStrength": 10,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 10
+        }
+      },
+      "historyCount": 1647
+    },
+    {
+      "match": "Zwolle|AZ Alkmaar|2026-11-29",
+      "cutoff": 1795880700000,
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
+      },
+      "historyCount": 1647
+    },
+    {
+      "match": "Nijmegen|Twente|2026-11-29",
+      "cutoff": 1795892400000,
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 6,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 6,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 4,
+          "ensemble": 4,
+          "pureStrength": 6,
+          "standard": 6,
+          "marketFull": 6,
+          "xg120": 0,
+          "fixedEnsemble": 6
+        }
+      },
+      "historyCount": 1648
+    }
+  ],
+  "strict": {
+    "5": {
+      "common": 98,
+      "models": [
+        {
+          "model": "fixedEnsemble",
+          "points": 322,
+          "available": 98
+        },
+        {
+          "model": "ensemble",
+          "points": 306,
+          "available": 126
+        },
+        {
+          "model": "ml",
+          "points": 294,
+          "available": 126
+        },
+        {
+          "model": "pureStrength",
+          "points": 294,
+          "available": 98
+        },
+        {
+          "model": "arithmetic60",
+          "points": 288,
+          "available": 126
+        },
+        {
+          "model": "arithmetic120",
+          "points": 276,
+          "available": 126
+        },
+        {
+          "model": "arithmetic240",
+          "points": 272,
+          "available": 126
+        },
+        {
+          "model": "thomas",
+          "points": 272,
+          "available": 126
+        },
+        {
+          "model": "xg120",
+          "points": 228,
+          "available": 98
+        }
+      ]
+    },
+    "6": {
+      "common": 98,
+      "models": [
+        {
+          "model": "fixedEnsemble",
+          "points": 322,
+          "available": 98
+        },
+        {
+          "model": "ensemble",
+          "points": 306,
+          "available": 126
+        },
+        {
+          "model": "ml",
+          "points": 294,
+          "available": 126
+        },
+        {
+          "model": "pureStrength",
+          "points": 294,
+          "available": 98
+        },
+        {
+          "model": "arithmetic60",
+          "points": 288,
+          "available": 126
+        },
+        {
+          "model": "arithmetic120",
+          "points": 276,
+          "available": 126
+        },
+        {
+          "model": "arithmetic240",
+          "points": 272,
+          "available": 126
+        },
+        {
+          "model": "thomas",
+          "points": 272,
+          "available": 126
+        },
+        {
+          "model": "xg120",
+          "points": 228,
+          "available": 98
+        }
+      ]
+    }
+  },
+  "marketScenario": {
+    "5": {
+      "common": 97,
+      "models": [
+        {
+          "model": "fixedEnsemble",
+          "points": 316,
+          "available": 98
+        },
+        {
+          "model": "ensemble",
+          "points": 300,
+          "available": 126
+        },
+        {
+          "model": "ml",
+          "points": 288,
+          "available": 126
+        },
+        {
+          "model": "pureStrength",
+          "points": 288,
+          "available": 98
+        },
+        {
+          "model": "arithmetic60",
+          "points": 282,
+          "available": 126
+        },
+        {
+          "model": "marketFull",
+          "points": 280,
+          "available": 125
+        },
+        {
+          "model": "arithmetic240",
+          "points": 272,
+          "available": 126
+        },
+        {
+          "model": "thomas",
+          "points": 272,
+          "available": 126
+        },
+        {
+          "model": "arithmetic120",
+          "points": 270,
+          "available": 126
+        },
+        {
+          "model": "standard",
+          "points": 266,
+          "available": 125
+        },
+        {
+          "model": "xg120",
+          "points": 228,
+          "available": 98
+        }
+      ]
+    },
+    "6": {
+      "common": 97,
+      "models": [
+        {
+          "model": "fixedEnsemble",
+          "points": 316,
+          "available": 98
+        },
+        {
+          "model": "ensemble",
+          "points": 300,
+          "available": 126
+        },
+        {
+          "model": "ml",
+          "points": 288,
+          "available": 126
+        },
+        {
+          "model": "pureStrength",
+          "points": 288,
+          "available": 98
+        },
+        {
+          "model": "arithmetic60",
+          "points": 282,
+          "available": 126
+        },
+        {
+          "model": "marketFull",
+          "points": 280,
+          "available": 125
+        },
+        {
+          "model": "arithmetic240",
+          "points": 272,
+          "available": 126
+        },
+        {
+          "model": "thomas",
+          "points": 272,
+          "available": 126
+        },
+        {
+          "model": "arithmetic120",
+          "points": 270,
+          "available": 126
+        },
+        {
+          "model": "standard",
+          "points": 266,
+          "available": 125
+        },
+        {
+          "model": "xg120",
+          "points": 228,
+          "available": 98
+        }
+      ]
+    }
+  },
+  "note": "Retrospective: historical odds lack observation timestamps and are scenario only; date-only results use conservative 24h availability delay; season previously inspected."
+}

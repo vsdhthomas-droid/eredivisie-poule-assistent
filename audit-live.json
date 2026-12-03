@@ -1,0 +1,127 @@
+{
+  "updated": "2026-12-03T08:03:58.987Z",
+  "ledger": [],
+  "ranking": {
+    "5": {
+      "common": 0,
+      "models": [
+        {
+          "model": "standard",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "marketFull",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "arithmetic60",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "arithmetic120",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "arithmetic240",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "thomas",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "ml",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "ensemble",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "xg120",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "fixedEnsemble",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "pureStrength",
+          "points": 0,
+          "available": 0
+        }
+      ]
+    },
+    "6": {
+      "common": 0,
+      "models": [
+        {
+          "model": "standard",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "marketFull",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "arithmetic60",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "arithmetic120",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "arithmetic240",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "thomas",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "ml",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "ensemble",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "xg120",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "fixedEnsemble",
+          "points": 0,
+          "available": 0
+        },
+        {
+          "model": "pureStrength",
+          "points": 0,
+          "available": 0
+        }
+      ]
+    }
+  },
+  "note": "Independent ledger: first run within 24h before kickoff; no historical fills."
+}
