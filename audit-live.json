@@ -1,6 +1,126 @@
 {
-  "updated": "2026-12-03T17:18:58.093Z",
-  "ledger": [],
+  "updated": "2026-12-03T20:14:12.431Z",
+  "ledger": [
+    {
+      "match": "Telstar|Groningen|2026-12-04",
+      "kickoff": 1796410800000,
+      "generated": 1796328852298,
+      "oddsObserved": 1796328716615,
+      "cutoff": 1796324400000,
+      "modelVersion": "2.0-audit1",
+      "versionHash": "f99661a4f550523a49905bf659b881d3226265295e529ef36c3d4f25cd360c9b",
+      "historyHash": "db095999285407875e14315412703f6d8f42e0272dc6c53efbe4faf045864d15",
+      "market": [
+        2.95,
+        3.8,
+        2.2
+      ],
+      "historyCount": 1656,
+      "xgCoverage": 0.9765172360153089,
+      "forecasts": {
+        "5": {
+          "arithmetic60": {
+            "a": 2,
+            "b": 3
+          },
+          "arithmetic120": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic240": {
+            "a": 2,
+            "b": 2
+          },
+          "thomas": {
+            "a": 2,
+            "b": 2
+          },
+          "ml": {
+            "a": 2,
+            "b": 2
+          },
+          "ensemble": {
+            "a": 2,
+            "b": 2
+          },
+          "pureStrength": {
+            "a": 2,
+            "b": 2
+          },
+          "standard": {
+            "a": 1,
+            "b": 2,
+            "e": 2.3449052711673337,
+            "exact": 0.07439844594432168
+          },
+          "marketFull": {
+            "a": 1,
+            "b": 2,
+            "e": 2.403662814806848,
+            "exact": 0.07626268753567145
+          },
+          "xg120": {
+            "a": 2,
+            "b": 2
+          },
+          "fixedEnsemble": {
+            "a": 2,
+            "b": 2
+          }
+        },
+        "6": {
+          "arithmetic60": {
+            "a": 2,
+            "b": 3
+          },
+          "arithmetic120": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic240": {
+            "a": 2,
+            "b": 2
+          },
+          "thomas": {
+            "a": 2,
+            "b": 2
+          },
+          "ml": {
+            "a": 2,
+            "b": 2
+          },
+          "ensemble": {
+            "a": 2,
+            "b": 2
+          },
+          "pureStrength": {
+            "a": 2,
+            "b": 2
+          },
+          "standard": {
+            "a": 1,
+            "b": 2,
+            "e": 2.3449052711673337,
+            "exact": 0.07439844594432168
+          },
+          "marketFull": {
+            "a": 1,
+            "b": 2,
+            "e": 2.403662814806848,
+            "exact": 0.07626268753567145
+          },
+          "xg120": {
+            "a": 2,
+            "b": 2
+          },
+          "fixedEnsemble": {
+            "a": 2,
+            "b": 2
+          }
+        }
+      }
+    }
+  ],
   "ranking": {
     "5": {
       "common": 0,
