@@ -19,7 +19,7 @@ export const MODEL_VERSION='2.0-audit1';
 export const MODEL_KEYS=['standard','marketFull','arithmetic60','arithmetic120','arithmetic240','thomas','ml','ensemble','xg120','fixedEnsemble','pureStrength'];
 export function score(t,a,b,x,y){threshold=t;return points(a,b,x,y)}
 export function matchKey(m){return m.h+'|'+m.a+'|'+new Date(m.date).toLocaleDateString('sv-SE',{timeZone:'Europe/Amsterdam'})}
-export function cutoffFor(m){return Date.parse(matchKey(m).split('|').at(-1)+'T00:00:00Z')-day}
+export function cutoffFor(m){return m.date-day}
 export function eligibleHistory(rows,cutoff){return rows.filter(z=>Number.isFinite(z.date)&&z.date<cutoff&&z.date+day<=cutoff&&Number.isInteger(z.x)&&Number.isInteger(z.y)&&z.x>=0&&z.y>=0)}
 export function forecastModels(past,m,market,ml){let p=predict(past,m.h,m.a,m.date,'vorm'),av=arithmetic(past,m.h,m.a,m.date,60),long=arithmetic(past,m.h,m.a,m.date,240),mlv=ml(past,m),xg=xgArithmetic(past,m.h,m.a,m.date,120),pure=pureStrength(past,m),out={};let validMarket=Array.isArray(market)&&[3,5].includes(market.length)&&market.every(v=>Number.isFinite(v)&&v>1);for(let t of [5,6]){threshold=t;let f={arithmetic60:roundForecast(...av),arithmetic120:roundForecast(...arithmetic(past,m.h,m.a,m.date,120)),arithmetic240:roundForecast(...long),thomas:roundForecast(...long),ml:roundForecast(...mlv),ensemble:roundForecast(...[0,1].map(k=>(mlv[k]+av[k]+p[k])/3))};if(pure)f.pureStrength=pure;if(validMarket){f.standard=calc(...p,market,.5)[0];f.marketFull=calc(...p,market,1)[0]}if(xg.score){f.xg120=roundForecast(...xg.score);f.fixedEnsemble=roundForecast(...[0,1].map(k=>.5*av[k]+.25*xg.score[k]+.25*long[k]))}out[t]=f}return {forecasts:out,xgCoverage:xg.coverage,historyCount:past.length}}
 export {history,trainML,html,day};
