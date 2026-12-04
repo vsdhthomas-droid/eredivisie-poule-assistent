@@ -2,10 +2,11 @@ name: Refresh Eredivisie data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '17,47 * * * *'
   push:
     paths:
       - '.github/workflows/refresh.yml'
+      - 'scripts/refresh.mjs'
       - 'scripts/refresh-xg.mjs'
       - 'scripts/predict.mjs'
       - 'scripts/smoke.mjs'
