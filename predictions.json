@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T10:21:47.576Z",
+  "updated": "2026-12-04T13:35:58.046Z",
   "predictions": [
     {
       "h": "Telstar",
@@ -14,7 +14,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -206,7 +206,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     },
     {
       "h": "Willem II",
@@ -221,7 +221,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 3,
         "b": 5,
@@ -413,7 +413,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     },
     {
       "h": "Sparta Rotterdam",
@@ -428,7 +428,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -620,7 +620,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     },
     {
       "h": "AZ Alkmaar",
@@ -635,7 +635,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -827,7 +827,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     },
     {
       "h": "For Sittard",
@@ -844,7 +844,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1036,7 +1036,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     },
     {
       "h": "Heerenveen",
@@ -1051,7 +1051,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1243,7 +1243,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     },
     {
       "h": "Ajax",
@@ -1258,7 +1258,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1450,7 +1450,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     },
     {
       "h": "Go Ahead Eagles",
@@ -1465,7 +1465,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -1657,7 +1657,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     },
     {
       "h": "Den Haag",
@@ -1674,7 +1674,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-04T10:21:47.576Z",
+      "generated": "2026-12-04T13:35:58.046Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1866,7 +1866,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-04T10:21:47.576Z"
+      "researchGenerated": "2026-12-04T13:35:58.046Z"
     }
   ],
   "archive": [
