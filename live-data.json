@@ -1,18 +1,7 @@
 {
-  "updated": "2026-12-04T23:10:49.449Z",
+  "updated": "2026-12-05T00:08:52.397Z",
   "source": "ESPN",
   "matches": [
-    {
-      "h": "Groningen",
-      "a": "Willem II",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/156.png",
-      "date": 1795806000000,
-      "done": true,
-      "x": 1,
-      "y": 1,
-      "market": null
-    },
     {
       "h": "Excelsior",
       "a": "Telstar",
