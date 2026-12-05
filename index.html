@@ -73,26 +73,17 @@ function renderRecentMatches(root,d,openMatches) {
     if(!rows.length&&title!=='Gespeelde wedstrijden') continue;
     root.append(el('h2',title));
     if(!rows.length){root.append(el('p','Geen bevestigde uitslagen in de afgelopen zeven dagen.'));continue}
-    if(title==='Gespeelde wedstrijden'){
-      for(const m of rows){
-        const id=key(m);
-        const details=el('details');
-        details.dataset.playedMatch=id;
-        details.open=openMatches.has(id);
-        const date=new Date(m.date).toLocaleDateString('nl-NL',{timeZone:'Europe/Amsterdam',day:'numeric',month:'short'});
-        details.append(el('summary',date+' · '+m.h+' – '+m.a+' · '+m.result.join(' – ')));
-        renderPlayedForecasts(details,m,id);
-        root.append(details);
-      }
-      continue;
-    }
-    const table=el('table');
     for(const m of rows) {
-      const row=el('tr');
-      for(const value of [new Date(m.date).toLocaleDateString('nl-NL',{timeZone:'Europe/Amsterdam',day:'numeric',month:'short'}),m.h+' – '+m.a,m.result?.join(' – ')||matchStatus(m)]) row.append(el('td',value));
-      table.append(row);
+      const id=key(m);
+      const details=el('details');
+      details.dataset.playedMatch=id;
+      details.open=openMatches.has(id);
+      const date=new Date(m.date).toLocaleDateString('nl-NL',{timeZone:'Europe/Amsterdam',day:'numeric',month:'short'});
+      const status=m.result?m.result.join(' – '):matchStatus(m);
+      details.append(el('summary',date+' · '+m.h+' – '+m.a+' · '+status));
+      renderPlayedForecasts(details,m,id);
+      root.append(details);
     }
-    root.append(table);
   }
 }
 function renderIndependentTest(root,t) {
