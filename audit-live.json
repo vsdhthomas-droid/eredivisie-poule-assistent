@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T20:35:11.042Z",
+  "updated": "2026-12-05T21:32:03.628Z",
   "ledger": [
     {
       "match": "Telstar|Groningen|2026-12-04",
@@ -570,6 +570,38 @@
             "a": 2,
             "b": 2
           }
+        }
+      },
+      "result": [
+        1,
+        2
+      ],
+      "scores": {
+        "5": {
+          "arithmetic60": 6,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 6,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 0
         }
       }
     },
@@ -1175,122 +1207,122 @@
   ],
   "ranking": {
     "5": {
-      "common": 3,
+      "common": 4,
       "models": [
+        {
+          "model": "standard",
+          "points": 14,
+          "available": 4
+        },
+        {
+          "model": "marketFull",
+          "points": 14,
+          "available": 4
+        },
+        {
+          "model": "arithmetic60",
+          "points": 10,
+          "available": 4
+        },
         {
           "model": "arithmetic120",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "arithmetic240",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "thomas",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "ml",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "ensemble",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "fixedEnsemble",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "pureStrength",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "xg120",
           "points": 6,
-          "available": 3
-        },
-        {
-          "model": "standard",
-          "points": 4,
-          "available": 3
-        },
-        {
-          "model": "marketFull",
-          "points": 4,
-          "available": 3
-        },
-        {
-          "model": "arithmetic60",
-          "points": 4,
-          "available": 3
+          "available": 4
         }
       ]
     },
     "6": {
-      "common": 3,
+      "common": 4,
       "models": [
+        {
+          "model": "standard",
+          "points": 14,
+          "available": 4
+        },
+        {
+          "model": "marketFull",
+          "points": 14,
+          "available": 4
+        },
+        {
+          "model": "arithmetic60",
+          "points": 10,
+          "available": 4
+        },
         {
           "model": "arithmetic120",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "arithmetic240",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "thomas",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "ml",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "ensemble",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "fixedEnsemble",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "pureStrength",
           "points": 10,
-          "available": 3
+          "available": 4
         },
         {
           "model": "xg120",
           "points": 6,
-          "available": 3
-        },
-        {
-          "model": "standard",
-          "points": 4,
-          "available": 3
-        },
-        {
-          "model": "marketFull",
-          "points": 4,
-          "available": 3
-        },
-        {
-          "model": "arithmetic60",
-          "points": 4,
-          "available": 3
+          "available": 4
         }
       ]
     }
