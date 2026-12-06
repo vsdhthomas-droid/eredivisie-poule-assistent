@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T04:15:38.052Z",
+  "updated": "2026-12-06T05:24:54.441Z",
   "predictions": [
     {
       "h": "Heerenveen",
@@ -14,7 +14,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-06T04:15:38.052Z",
+      "generated": "2026-12-06T05:24:54.441Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -206,7 +206,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-06T04:15:38.052Z"
+      "researchGenerated": "2026-12-06T05:24:54.441Z"
     },
     {
       "h": "Ajax",
@@ -221,7 +221,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-06T04:15:38.052Z",
+      "generated": "2026-12-06T05:24:54.441Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -413,7 +413,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-06T04:15:38.052Z"
+      "researchGenerated": "2026-12-06T05:24:54.441Z"
     },
     {
       "h": "Go Ahead Eagles",
@@ -428,7 +428,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-06T04:15:38.052Z",
+      "generated": "2026-12-06T05:24:54.441Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -620,7 +620,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-06T04:15:38.052Z"
+      "researchGenerated": "2026-12-06T05:24:54.441Z"
     },
     {
       "h": "Den Haag",
@@ -637,7 +637,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-06T04:15:38.052Z",
+      "generated": "2026-12-06T05:24:54.441Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -829,7 +829,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-06T04:15:38.052Z"
+      "researchGenerated": "2026-12-06T05:24:54.441Z"
     }
   ],
   "archive": [
