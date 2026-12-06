@@ -1,40 +1,7 @@
 {
-  "updated": "2026-12-05T23:26:55.165Z",
+  "updated": "2026-12-06T01:58:23.696Z",
   "source": "ESPN",
   "matches": [
-    {
-      "h": "Excelsior",
-      "a": "Telstar",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
-      "date": 1795879800000,
-      "done": true,
-      "x": 1,
-      "y": 0,
-      "market": null
-    },
-    {
-      "h": "PSV Eindhoven",
-      "a": "Go Ahead Eagles",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
-      "date": 1795887900000,
-      "done": true,
-      "x": 4,
-      "y": 0,
-      "market": null
-    },
-    {
-      "h": "Cambuur",
-      "a": "Sparta Rotterdam",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3736.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
-      "date": 1795896000000,
-      "done": true,
-      "x": 2,
-      "y": 2,
-      "market": null
-    },
     {
       "h": "Den Haag",
       "a": "Utrecht",
@@ -185,9 +152,9 @@
       "x": null,
       "y": null,
       "market": [
-        4.9,
-        4.4,
-        1.5882352941176472
+        5,
+        4.5,
+        1.5555555555555556
       ]
     },
     {
