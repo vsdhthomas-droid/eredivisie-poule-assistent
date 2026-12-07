@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T17:45:33.528Z",
+  "updated": "2026-12-07T18:46:33.242Z",
   "predictions": [
     {
       "h": "Utrecht",
@@ -14,7 +14,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-07T17:45:33.528Z",
+      "generated": "2026-12-07T18:46:33.242Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -206,7 +206,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-07T17:45:33.528Z"
+      "researchGenerated": "2026-12-07T18:46:33.242Z"
     },
     {
       "h": "Heerenveen",
@@ -221,7 +221,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-07T17:45:33.528Z",
+      "generated": "2026-12-07T18:46:33.242Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -413,7 +413,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-07T17:45:33.528Z"
+      "researchGenerated": "2026-12-07T18:46:33.242Z"
     }
   ],
   "archive": [
@@ -2311,7 +2311,8 @@
           }
         }
       },
-      "researchGenerated": "2026-12-07T17:45:33.528Z"
+      "researchGenerated": "2026-12-07T17:45:33.528Z",
+      "researchDates": {}
     }
   ]
 }
