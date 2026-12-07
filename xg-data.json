@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T22:44:52.233Z",
+  "updated": "2026-12-07T23:42:12.241Z",
   "source": "Bundled historical data and Football-Data CSV when xG available",
   "status": {
     "2021": "CSV does not provide xG columns",
@@ -9,7 +9,7 @@
     "2025": "CSV does not provide xG columns",
     "2026": "ok"
   },
-  "added": 0,
+  "added": 8,
   "matches": {
     "Cambuur|Excelsior|2026-08-07": [
       0.72,
@@ -514,6 +514,38 @@
     "Nijmegen|Twente|2026-11-29": [
       1.68,
       1.17
+    ],
+    "Telstar|Groningen|2026-12-04": [
+      0.93,
+      1.96
+    ],
+    "Willem II|Feyenoord|2026-12-05": [
+      1.06,
+      1.77
+    ],
+    "Sparta Rotterdam|Nijmegen|2026-12-05": [
+      0.25,
+      1.4
+    ],
+    "AZ Alkmaar|PSV Eindhoven|2026-12-05": [
+      2.27,
+      0.49
+    ],
+    "For Sittard|Zwolle|2026-12-05": [
+      1.38,
+      0.56
+    ],
+    "Heerenveen|Cambuur|2026-12-06": [
+      1.4,
+      1.88
+    ],
+    "Ajax|Utrecht|2026-12-06": [
+      2.58,
+      0.18
+    ],
+    "Go Ahead Eagles|Twente|2026-12-06": [
+      0.96,
+      1.9
     ]
   }
 }
