@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T23:42:12.241Z",
+  "updated": "2026-12-08T00:38:58.067Z",
   "source": "Bundled historical data and Football-Data CSV when xG available",
   "status": {
     "2021": "CSV does not provide xG columns",
@@ -9,7 +9,7 @@
     "2025": "CSV does not provide xG columns",
     "2026": "ok"
   },
-  "added": 8,
+  "added": 0,
   "matches": {
     "Cambuur|Excelsior|2026-08-07": [
       0.72,
