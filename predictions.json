@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T03:17:25.821Z",
+  "updated": "2026-12-08T04:48:25.435Z",
   "predictions": [
     {
       "h": "Utrecht",
@@ -14,7 +14,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-08T03:17:25.821Z",
+      "generated": "2026-12-08T04:48:25.435Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -206,7 +206,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-08T03:17:25.821Z"
+      "researchGenerated": "2026-12-08T04:48:25.435Z"
     },
     {
       "h": "Heerenveen",
@@ -221,7 +221,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-08T03:17:25.821Z",
+      "generated": "2026-12-08T04:48:25.435Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -413,7 +413,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-08T03:17:25.821Z"
+      "researchGenerated": "2026-12-08T04:48:25.435Z"
     },
     {
       "h": "Zwolle",
@@ -430,7 +430,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-08T03:17:25.821Z",
+      "generated": "2026-12-08T04:48:25.435Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -622,7 +622,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-08T03:17:25.821Z"
+      "researchGenerated": "2026-12-08T04:48:25.435Z"
     }
   ],
   "archive": [
