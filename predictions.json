@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T11:43:11.537Z",
+  "updated": "2026-12-08T12:50:40.843Z",
   "predictions": [
     {
       "h": "Utrecht",
@@ -14,7 +14,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-08T11:43:11.537Z",
+      "generated": "2026-12-08T12:50:40.843Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -206,7 +206,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-08T11:43:11.537Z"
+      "researchGenerated": "2026-12-08T12:50:40.843Z"
     },
     {
       "h": "Heerenveen",
@@ -221,7 +221,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-08T11:43:11.537Z",
+      "generated": "2026-12-08T12:50:40.843Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -413,7 +413,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-08T11:43:11.537Z"
+      "researchGenerated": "2026-12-08T12:50:40.843Z"
     },
     {
       "h": "Zwolle",
@@ -430,7 +430,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-08T11:43:11.537Z",
+      "generated": "2026-12-08T12:50:40.843Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -622,7 +622,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-08T11:43:11.537Z"
+      "researchGenerated": "2026-12-08T12:50:40.843Z"
     },
     {
       "h": "PSV Eindhoven",
@@ -637,7 +637,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-08T11:43:11.537Z",
+      "generated": "2026-12-08T12:50:40.843Z",
       "threshold5": {
         "a": 2,
         "b": 0,
@@ -829,7 +829,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-08T11:43:11.537Z"
+      "researchGenerated": "2026-12-08T12:50:40.843Z"
     }
   ],
   "archive": [
@@ -3145,7 +3145,8 @@
           }
         }
       },
-      "researchGenerated": "2026-12-08T11:43:11.537Z"
+      "researchGenerated": "2026-12-08T11:43:11.537Z",
+      "researchDates": {}
     }
   ]
 }
