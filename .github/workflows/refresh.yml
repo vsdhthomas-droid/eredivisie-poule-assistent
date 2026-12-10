@@ -13,6 +13,9 @@ on:
       - 'scripts/model-core.mjs'
       - 'scripts/audit-replay.mjs'
       - 'scripts/audit-test.mjs'
+      - 'lineup-model.mjs'
+      - 'lineup-snapshots.json'
+      - 'scripts/lineup-test.mjs'
 permissions:
   contents: write
 concurrency:
@@ -27,6 +30,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check scripts/refresh.mjs && node --check scripts/predict.mjs && node --check scripts/evaluate.mjs
+      - run: node scripts/lineup-test.mjs
       - run: node scripts/refresh.mjs
       - run: node scripts/refresh-xg.mjs
       - run: node scripts/pitchapi-private.mjs

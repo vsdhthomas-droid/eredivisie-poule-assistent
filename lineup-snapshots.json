@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "records": [
+    {
+      "match": "Sparta Rotterdam|Nijmegen|2026-12-05",
+      "kind": "archived",
+      "version": "lineups-trial-2026-12-05",
+      "scheduledKickoff": "2026-12-05T17:45:00.000Z",
+      "recordedAt": "2026-12-05T17:44:05.821Z",
+      "evidence": "Proefvoorspelling aantoonbaar verstuurd vóór de aftrap",
+      "pick": [
+        2,
+        1
+      ]
+    },
+    {
+      "match": "AZ Alkmaar|PSV Eindhoven|2026-12-05",
+      "kind": "archived",
+      "version": "lineups-trial-2026-12-05",
+      "scheduledKickoff": "2026-12-05T19:00:00.000Z",
+      "recordedAt": "2026-12-05T19:02:11.154Z",
+      "actualKickoff": "2026-12-05T19:10:00.000Z",
+      "kickoffSource": "https://www.psv.nl/match-center/wedstrijd/az-psv-05-12-2026?toplevel=timeline",
+      "evidence": "Proefvoorspelling aantoonbaar verstuurd vóór de aftrap",
+      "pick": [
+        1,
+        2
+      ]
+    },
+    {
+      "match": "Heerenveen|Cambuur|2026-12-06",
+      "kind": "archived",
+      "version": "lineups-trial-2026-12-05",
+      "scheduledKickoff": "2026-12-06T11:15:00.000Z",
+      "recordedAt": "2026-12-06T10:47:02.718Z",
+      "evidence": "Proefvoorspelling met tijdstempel van vastlegging vóór de aftrap",
+      "pick": [
+        2,
+        1
+      ]
+    },
+    {
+      "match": "Ajax|Utrecht|2026-12-06",
+      "kind": "archived",
+      "version": "lineups-trial-2026-12-05",
+      "scheduledKickoff": "2026-12-06T13:30:00.000Z",
+      "recordedAt": "2026-12-06T13:01:15.267Z",
+      "evidence": "Proefvoorspelling met tijdstempel van vastlegging vóór de aftrap",
+      "pick": [
+        5,
+        3
+      ]
+    },
+    {
+      "match": "Go Ahead Eagles|Twente|2026-12-06",
+      "kind": "archived",
+      "version": "lineups-trial-2026-12-05",
+      "scheduledKickoff": "2026-12-06T13:30:00.000Z",
+      "recordedAt": "2026-12-06T13:01:15.267Z",
+      "evidence": "Proefvoorspelling met tijdstempel van vastlegging vóór de aftrap",
+      "pick": [
+        1,
+        2
+      ]
+    }
+  ]
+}
