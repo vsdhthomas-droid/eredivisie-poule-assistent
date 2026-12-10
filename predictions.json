@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T08:58:38.695Z",
+  "updated": "2026-12-10T10:56:26.277Z",
   "predictions": [
     {
       "h": "Utrecht",
@@ -14,7 +14,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-10T08:58:38.695Z",
+      "generated": "2026-12-10T10:56:26.277Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -206,7 +206,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-10T08:58:38.695Z"
+      "researchGenerated": "2026-12-10T10:56:26.277Z"
     },
     {
       "h": "Heerenveen",
@@ -221,7 +221,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-10T08:58:38.695Z",
+      "generated": "2026-12-10T10:56:26.277Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -413,7 +413,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-10T08:58:38.695Z"
+      "researchGenerated": "2026-12-10T10:56:26.277Z"
     },
     {
       "h": "Zwolle",
@@ -430,7 +430,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-10T08:58:38.695Z",
+      "generated": "2026-12-10T10:56:26.277Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -622,7 +622,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-10T08:58:38.695Z"
+      "researchGenerated": "2026-12-10T10:56:26.277Z"
     },
     {
       "h": "PSV Eindhoven",
@@ -637,7 +637,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-10T08:58:38.695Z",
+      "generated": "2026-12-10T10:56:26.277Z",
       "threshold5": {
         "a": 2,
         "b": 0,
@@ -829,7 +829,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-10T08:58:38.695Z"
+      "researchGenerated": "2026-12-10T10:56:26.277Z"
     },
     {
       "h": "Groningen",
@@ -844,7 +844,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-10T08:58:38.695Z",
+      "generated": "2026-12-10T10:56:26.277Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -1036,7 +1036,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-10T08:58:38.695Z"
+      "researchGenerated": "2026-12-10T10:56:26.277Z"
     },
     {
       "h": "Willem II",
@@ -1053,7 +1053,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-10T08:58:38.695Z",
+      "generated": "2026-12-10T10:56:26.277Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -1245,7 +1245,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-10T08:58:38.695Z"
+      "researchGenerated": "2026-12-10T10:56:26.277Z"
     },
     {
       "h": "AZ Alkmaar",
@@ -1260,7 +1260,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-10T08:58:38.695Z",
+      "generated": "2026-12-10T10:56:26.277Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1452,7 +1452,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-10T08:58:38.695Z"
+      "researchGenerated": "2026-12-10T10:56:26.277Z"
     },
     {
       "h": "Ajax",
@@ -1467,7 +1467,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-10T08:58:38.695Z",
+      "generated": "2026-12-10T10:56:26.277Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1659,7 +1659,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-10T08:58:38.695Z"
+      "researchGenerated": "2026-12-10T10:56:26.277Z"
     }
   ],
   "archive": [
