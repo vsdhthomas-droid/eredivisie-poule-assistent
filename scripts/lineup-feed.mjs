@@ -72,22 +72,27 @@ async function matchHistory(match) {
   const periods = shots.data.periods;
   const attempts = periods.find(p => p.period === 'All')?.shots ?? periods.flatMap(p => p.shots);
   if (match.id !== shots.data.match_id) throw Error('Verkeerd schotbestand');
-  if (!historyByMatch.size || historyByMatch.size === 1) {
-    console.log('Checked shot fields:',periods.map(p=>[p.period,p.shots.length]),Object.keys(attempts[0]??{}).join(','));
-  }
-  for (const [teamId, total] of [[match.home_team.id,home],[match.away_team.id,away]]) {
+  const matchStats = stats.data.periods.find(p=>p.period === 'All').groups.flatMap(g=>g.items);
+  const shotCount = matchStats.find(i=>i.key === 'total_shots');
+  if (!shotCount) console.log('Checked available keys:',matchStats.map(s=>s.key).join(','));
+  for (const side of ['home','away']) {
+    const teamId = match[side + '_team'].id;
+    const team = rows.filter(p => p.team === teamId);
     const teamShots = attempts.filter(s=>s.team_id === teamId && !s.is_own_goal);
-    const shotXg = teamShots.reduce((sum,s)=>sum+s.expected_goals,0);
-    const valid = teamShots.length > 0 && teamShots.every(s=>Number.isFinite(s.expected_goals) && s.player?.id) &&
-      Math.abs(total-shotXg) < 0.015;
-    if (!valid) console.log('Check shot totals:',match.id,teamShots.length,Math.round((total-shotXg)*1000)/1000);
-    for (const player of rows.filter(p=>p.team === teamId)) {
-      if (player.shots === 0 && player.xg === null) player.xg = 0;
-      if (player.onTarget === 0 && player.xgot === null) player.xgot = 0;
-      if (!valid) continue;
-      const own = teamShots.filter(s=>s.player.id === player.id);
-      if (player.xg === null && (player.shots === null || player.shots === own.length)) {
-        player.xg = own.reduce((sum,s)=>sum+s.expected_goals,0);
+    const count = numeric(shotCount?.[side]);
+    const valid = count !== null && teamShots.length === count &&
+      teamShots.every(s=>Number.isFinite(s.expected_goals) && team.some(p=>p.id === s.player?.id));
+    if (!valid) console.log('Check shot totals:',match.id,teamShots.length,count);
+    for (const player of team) {
+      // Only a reconciled event list can show that a missing player line means no attempts.
+      if (valid) {
+        const own = teamShots.filter(s=>s.player.id === player.id);
+        if (player.shots !== null && player.shots !== own.length) continue;
+        player.xg ??= own.reduce((sum,s)=>sum+s.expected_goals,0);
+        const onTarget = own.filter(s=>s.is_on_target && !s.is_blocked);
+        if (onTarget.every(s=>Number.isFinite(s.expected_goals_on_target))) {
+          player.xgot ??= onTarget.reduce((sum,s)=>sum+s.expected_goals_on_target,0);
+        }
       }
     }
   }
@@ -154,6 +159,7 @@ async function checkFeed() {
     console.log('Checked appearances:',rows.length,'0 shots:',rows.filter(p=>p.shots===0).length,
       'unknown shots:',rows.filter(p=>p.shots===null).length,'missing xG:',rows.filter(p=>p.xg===null).length,
       'unknown on target:',rows.filter(p=>p.onTarget===null).length);
+    console.log('Checked field availability:',rows.filter(p=>p.goals!==null).length, 'goals;',rows.filter(p=>p.goalsPrevented!==null).length,'keeper values');
     const players = new Set(games.flatMap(g => g.players.map(p => p.id)));
     const totalsByPlayer = [...players].map(id=>totals(games,id,['xg','xgot','goalsPrevented']));
     console.log('Coverage:',team.name,'games', games.length, 'players',players.size,
