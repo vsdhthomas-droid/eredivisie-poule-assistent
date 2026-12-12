@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T18:41:26.544Z",
+  "updated": "2026-12-12T20:00:38.790Z",
   "source": "ESPN",
   "matches": [
     {
@@ -107,14 +107,10 @@
       "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
       "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
       "date": 1797097500000,
-      "done": false,
-      "x": null,
-      "y": null,
-      "market": [
-        1.606060606060606,
-        4.4,
-        4.7
-      ]
+      "done": true,
+      "x": 3,
+      "y": 0,
+      "market": null
     },
     {
       "h": "Zwolle",
@@ -125,13 +121,7 @@
       "done": false,
       "x": null,
       "y": null,
-      "market": [
-        2.4,
-        3.45,
-        2.85,
-        1.7407407407407407,
-        2
-      ]
+      "market": null
     },
     {
       "h": "PSV Eindhoven",
@@ -173,9 +163,9 @@
       "x": null,
       "y": null,
       "market": [
-        2.75,
+        2.8,
         3.6,
-        2.4,
+        2.35,
         1.6451612903225805,
         2.15
       ]
@@ -205,9 +195,9 @@
       "x": null,
       "y": null,
       "market": [
-        1.3389830508474576,
-        5.75,
-        6.5
+        1.3448275862068966,
+        6,
+        7
       ]
     }
   ]
