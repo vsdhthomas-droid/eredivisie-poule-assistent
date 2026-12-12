@@ -92,13 +92,41 @@
           "observedAt": "2026-12-12T15:19:09.336Z"
         }
       ]
+    },
+    {
+      "kind": "forecast",
+      "version": "lineups-v1",
+      "match": "Heerenveen|Go Ahead Eagles|2026-12-12",
+      "scheduledKickoff": "2026-12-12T17:45:00.000Z",
+      "recordedAt": "2026-12-12T17:32:49.208Z",
+      "homeXg": 2.0381349287455843,
+      "awayXg": 1.5992104088268135,
+      "coverage": {
+        "home": 10,
+        "away": 10,
+        "complete": 18,
+        "keepers": 2
+      },
+      "evidenceSha256": "cdc04e3b650c2d37c013a076df221052b341236775f99770901c723317d20d4a",
+      "sources": [
+        {
+          "url": "https://www.fotmob.com/nl/matches/go-ahead-eagles-vs-sc-heerenveen/2an5vs",
+          "observedAt": "2026-12-12T17:32:49.207Z"
+        },
+        {
+          "url": "https://www.fcupdate.nl/voetbalcompetities/nederland/eredivisie/programma-uitslagen/2026-2027/heerenveen-go-ahead-12-12/opstellingen",
+          "observedAt": "2026-12-12T17:32:49.207Z"
+        },
+        {
+          "url": "https://www.fotmob.com/teams/10228/stats/sc-heerenveen/players",
+          "observedAt": "2026-12-12T17:32:49.207Z"
+        },
+        {
+          "url": "https://www.fotmob.com/teams/6433/stats/go-ahead-eagles/players",
+          "observedAt": "2026-12-12T17:32:49.207Z"
+        }
+      ]
     }
   ],
-  "checks": {
-    "Heerenveen|Go Ahead Eagles|2026-12-12": {
-      "status": "unconfirmed",
-      "checkedAt": "2026-12-12T17:30:29.829Z",
-      "kickoff": 1797097500000
-    }
-  }
+  "checks": {}
 }
