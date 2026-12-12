@@ -48,6 +48,7 @@ function readPlayer(row) {
   const get = key => values.get(key) ?? null;
   return {
     id: row.player.id, team: row.team_id, minutes: get('minutes_played'),
+    shots: get('total_shots'), onTarget: get('ShotsOnTarget'),
     xg: get('expected_goals'), xgot: get('expected_goals_on_target_variant') ?? get('expected_goals_on_target'),
     goals: get('goals'), goalsPrevented: get('goals_prevented'),
     xgotAgainst: get('expected_goals_on_target_faced') ?? get('xgot_faced'),
@@ -67,11 +68,34 @@ async function matchHistory(match) {
     throw Error('Onvolledige teamstatistieken ' + match.id);
   }
   const rows = players.data.map(readPlayer);
+  const shots = await read(path + '/shots');
+  const periods = shots.data.periods;
+  const attempts = periods.find(p => p.period === 'All')?.shots ?? periods.flatMap(p => p.shots);
+  if (match.id !== shots.data.match_id) throw Error('Verkeerd schotbestand');
+  if (!historyByMatch.size || historyByMatch.size === 1) {
+    console.log('Checked shot fields:',periods.map(p=>[p.period,p.shots.length]),Object.keys(attempts[0]??{}).join(','));
+  }
+  for (const [teamId, total] of [[match.home_team.id,home],[match.away_team.id,away]]) {
+    const teamShots = attempts.filter(s=>s.team_id === teamId && !s.is_own_goal);
+    const shotXg = teamShots.reduce((sum,s)=>sum+s.expected_goals,0);
+    const valid = teamShots.length > 0 && teamShots.every(s=>Number.isFinite(s.expected_goals) && s.player?.id) &&
+      Math.abs(total-shotXg) < 0.015;
+    if (!valid) console.log('Check shot totals:',match.id,teamShots.length,Math.round((total-shotXg)*1000)/1000);
+    for (const player of rows.filter(p=>p.team === teamId)) {
+      if (player.shots === 0 && player.xg === null) player.xg = 0;
+      if (player.onTarget === 0 && player.xgot === null) player.xgot = 0;
+      if (!valid) continue;
+      const own = teamShots.filter(s=>s.player.id === player.id);
+      if (player.xg === null && (player.shots === null || player.shots === own.length)) {
+        player.xg = own.reduce((sum,s)=>sum+s.expected_goals,0);
+      }
+    }
+  }
   for (const id of [match.home_team.id,match.away_team.id]) {
     const active = rows.filter(p => p.team === id && p.minutes > 0);
     if (new Set(active.map(p => p.id)).size < 11) throw Error('Onvoldoende spelersdata ' + match.id);
   }
-  return {id:match.id, home, away, rows, sources:[stats.source, players.source]};
+  return {id:match.id, home, away, rows, sources:[stats.source, players.source, shots.source]};
 }
 
 async function history(matches, teamId, cutoff) {
@@ -126,6 +150,10 @@ async function checkFeed() {
   for (const side of ['home','away']) {
     const team = next[side + '_team'];
     const games = await history(matches,team.id,now);
+    const rows = games.flatMap(g=>g.players);
+    console.log('Checked appearances:',rows.length,'0 shots:',rows.filter(p=>p.shots===0).length,
+      'unknown shots:',rows.filter(p=>p.shots===null).length,'missing xG:',rows.filter(p=>p.xg===null).length,
+      'unknown on target:',rows.filter(p=>p.onTarget===null).length);
     const players = new Set(games.flatMap(g => g.players.map(p => p.id)));
     const totalsByPlayer = [...players].map(id=>totals(games,id,['xg','xgot','goalsPrevented']));
     console.log('Coverage:',team.name,'games', games.length, 'players',players.size,
