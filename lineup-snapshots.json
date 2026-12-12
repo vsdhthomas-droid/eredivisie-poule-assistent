@@ -128,5 +128,11 @@
       ]
     }
   ],
-  "checks": {}
+  "checks": {
+    "Zwolle|Excelsior|2026-12-12": {
+      "status": "unconfirmed",
+      "checkedAt": "2026-12-12T19:52:55.425Z",
+      "kickoff": 1797105600000
+    }
+  }
 }
