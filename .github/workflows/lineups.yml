@@ -1,24 +1,64 @@
-name: Check Eredivisie lineup feed
+name: Confirmed Eredivisie lineups
 on:
+  schedule:
+    - cron: '5,13,20,28,35,43,50,58 9-20 * * *'
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/lineups.yml'
       - 'scripts/lineup-feed.mjs'
+      - 'scripts/lineup-feed-test.mjs'
+      - 'scripts/protected-data.mjs'
+      - 'lineup-model.mjs'
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: confirmed-lineups
+  cancel-in-progress: false
 jobs:
-  verify:
+  lineups:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check provider coverage without publishing predictions
+      - name: Test cutoff, lineups, missing statistics and replay
+        run: node scripts/lineup-feed-test.mjs
+      - name: Freeze eligible forecasts
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: node scripts/lineup-feed.mjs
+      - name: Validate recorded rows and scoring
+        run: node scripts/lineup-test.mjs
+      - name: Save encrypted pre-match evidence
+        if: hashFiles('lineup-evidence/*.enc') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: lineup-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: lineup-evidence/*.enc
+          retention-days: 90
+          if-no-files-found: error
+      - name: Publish new forecasts and verification status
+        run: |
+          git add -- lineup-snapshots.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record pre-match lineup check'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main || exit 1
+            node scripts/lineup-test.mjs
+          done
+          exit 1
+      - name: Check provider coverage on installation
+        if: github.event_name == 'push'
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: node scripts/lineup-feed.mjs --check
