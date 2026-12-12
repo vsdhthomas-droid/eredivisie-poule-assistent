@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T15:24:51.368Z",
+  "updated": "2026-12-12T15:33:19.601Z",
   "source": "ESPN",
   "matches": [
     {
@@ -99,13 +99,7 @@
       "done": false,
       "x": null,
       "y": null,
-      "market": [
-        1.6666666666666665,
-        4.1,
-        4.6,
-        1.5714285714285714,
-        2.3
-      ]
+      "market": null
     },
     {
       "h": "Heerenveen",
