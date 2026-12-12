@@ -1,18 +1,7 @@
 {
-  "updated": "2026-12-11T23:46:49.289Z",
+  "updated": "2026-12-12T00:49:32.278Z",
   "source": "ESPN",
   "matches": [
-    {
-      "h": "Telstar",
-      "a": "Groningen",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
-      "date": 1796410800000,
-      "done": true,
-      "x": 1,
-      "y": 1,
-      "market": null
-    },
     {
       "h": "Willem II",
       "a": "Feyenoord",
