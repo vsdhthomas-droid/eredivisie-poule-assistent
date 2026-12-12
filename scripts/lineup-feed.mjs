@@ -43,7 +43,7 @@ async function checkFeed() {
   for (const starter of first) {
     const row = players.find(p => p.player.id === starter.player_id);
     if (!row) throw Error('Cannot link player to starter');
-    console.log('Position:', row.player.position_id, 'statistics:', JSON.stringify(row.stats).slice(0,1800));
+    console.log('Position:', row.player.position_id, 'statistics:', JSON.stringify(row.stats, (key, value) => (typeof value === 'number' || typeof value === 'string' && !['key','type'].includes(key)) ? typeof value : value).slice(0,2000));
   }
   if (next) {
     const sheet = await read('matches/' + next.id + '/lineups');
