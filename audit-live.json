@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T11:54:17.039Z",
+  "updated": "2026-12-12T13:41:49.616Z",
   "ledger": [
     {
       "match": "Telstar|Groningen|2026-12-04",
@@ -1805,6 +1805,246 @@
           },
           "fixedEnsemble": {
             "a": 3,
+            "b": 1
+          }
+        }
+      }
+    },
+    {
+      "match": "Groningen|Feyenoord|2026-12-13",
+      "kickoff": 1797168600000,
+      "generated": 1797082908249,
+      "oddsObserved": 1797082802113,
+      "cutoff": 1797082200000,
+      "modelVersion": "2.0-audit1",
+      "versionHash": "f99661a4f550523a49905bf659b881d3226265295e529ef36c3d4f25cd360c9b",
+      "historyHash": "54da96e06c5f72c171d34cfa369475ddcdcb3dd00ec8d00609f8867a569f1fdb",
+      "market": [
+        3.25,
+        4,
+        1.9523809523809523
+      ],
+      "historyCount": 1664,
+      "xgCoverage": 0.9595850463676505,
+      "forecasts": {
+        "5": {
+          "arithmetic60": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic120": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic240": {
+            "a": 2,
+            "b": 2
+          },
+          "thomas": {
+            "a": 2,
+            "b": 2
+          },
+          "ml": {
+            "a": 1,
+            "b": 2
+          },
+          "ensemble": {
+            "a": 2,
+            "b": 2
+          },
+          "pureStrength": {
+            "a": 2,
+            "b": 2
+          },
+          "standard": {
+            "a": 1,
+            "b": 2,
+            "e": 2.782446031679875,
+            "exact": 0.0872261172611341
+          },
+          "marketFull": {
+            "a": 1,
+            "b": 2,
+            "e": 2.6252796185132543,
+            "exact": 0.08229915162431746
+          },
+          "xg120": {
+            "a": 2,
+            "b": 2
+          },
+          "fixedEnsemble": {
+            "a": 2,
+            "b": 2
+          }
+        },
+        "6": {
+          "arithmetic60": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic120": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic240": {
+            "a": 2,
+            "b": 2
+          },
+          "thomas": {
+            "a": 2,
+            "b": 2
+          },
+          "ml": {
+            "a": 1,
+            "b": 2
+          },
+          "ensemble": {
+            "a": 2,
+            "b": 2
+          },
+          "pureStrength": {
+            "a": 2,
+            "b": 2
+          },
+          "standard": {
+            "a": 1,
+            "b": 2,
+            "e": 2.782446031679875,
+            "exact": 0.0872261172611341
+          },
+          "marketFull": {
+            "a": 1,
+            "b": 2,
+            "e": 2.6252796185132543,
+            "exact": 0.08229915162431746
+          },
+          "xg120": {
+            "a": 2,
+            "b": 2
+          },
+          "fixedEnsemble": {
+            "a": 2,
+            "b": 2
+          }
+        }
+      }
+    },
+    {
+      "match": "Willem II|Den Haag|2026-12-13",
+      "kickoff": 1797168600000,
+      "generated": 1797082908856,
+      "oddsObserved": 1797082802113,
+      "cutoff": 1797082200000,
+      "modelVersion": "2.0-audit1",
+      "versionHash": "f99661a4f550523a49905bf659b881d3226265295e529ef36c3d4f25cd360c9b",
+      "historyHash": "54da96e06c5f72c171d34cfa369475ddcdcb3dd00ec8d00609f8867a569f1fdb",
+      "market": [
+        2.65,
+        3.6,
+        2.5,
+        1.6451612903225805,
+        2.15
+      ],
+      "historyCount": 1664,
+      "xgCoverage": 0.9675001539495749,
+      "forecasts": {
+        "5": {
+          "arithmetic60": {
+            "a": 1,
+            "b": 1
+          },
+          "arithmetic120": {
+            "a": 1,
+            "b": 1
+          },
+          "arithmetic240": {
+            "a": 1,
+            "b": 2
+          },
+          "thomas": {
+            "a": 1,
+            "b": 2
+          },
+          "ml": {
+            "a": 1,
+            "b": 1
+          },
+          "ensemble": {
+            "a": 1,
+            "b": 1
+          },
+          "pureStrength": {
+            "a": 1,
+            "b": 1
+          },
+          "standard": {
+            "a": 1,
+            "b": 2,
+            "e": 2.240918210075576,
+            "exact": 0.08725458481542238
+          },
+          "marketFull": {
+            "a": 1,
+            "b": 2,
+            "e": 2.2965335024642677,
+            "exact": 0.09238947934701869
+          },
+          "xg120": {
+            "a": 2,
+            "b": 1
+          },
+          "fixedEnsemble": {
+            "a": 1,
+            "b": 1
+          }
+        },
+        "6": {
+          "arithmetic60": {
+            "a": 1,
+            "b": 1
+          },
+          "arithmetic120": {
+            "a": 1,
+            "b": 1
+          },
+          "arithmetic240": {
+            "a": 1,
+            "b": 2
+          },
+          "thomas": {
+            "a": 1,
+            "b": 2
+          },
+          "ml": {
+            "a": 1,
+            "b": 1
+          },
+          "ensemble": {
+            "a": 1,
+            "b": 1
+          },
+          "pureStrength": {
+            "a": 1,
+            "b": 1
+          },
+          "standard": {
+            "a": 1,
+            "b": 2,
+            "e": 2.240918210075576,
+            "exact": 0.08725458481542238
+          },
+          "marketFull": {
+            "a": 1,
+            "b": 2,
+            "e": 2.2965335024642677,
+            "exact": 0.09238947934701869
+          },
+          "xg120": {
+            "a": 2,
+            "b": 1
+          },
+          "fixedEnsemble": {
+            "a": 1,
             "b": 1
           }
         }
