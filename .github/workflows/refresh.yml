@@ -33,7 +33,14 @@ jobs:
       - run: node scripts/lineup-test.mjs
       - run: node scripts/refresh.mjs
       - run: node scripts/refresh-xg.mjs
-      - run: node scripts/pitchapi-private.mjs
+      - name: Select daily historical xG cache
+        run: echo "HISTORY_DAY=$(date -u +%F)" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/history.enc
+          key: pitch-history-${{ env.HISTORY_DAY }}-${{ hashFiles('scripts/pitchapi-private.mjs', 'scripts/protected-data.mjs', 'scripts/cached-history.mjs') }}
+      - run: node scripts/cached-history.mjs
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
       - run: node scripts/predict.mjs
