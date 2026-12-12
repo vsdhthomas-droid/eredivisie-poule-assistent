@@ -93,5 +93,12 @@
         }
       ]
     }
-  ]
+  ],
+  "checks": {
+    "Heerenveen|Go Ahead Eagles|2026-12-12": {
+      "status": "unconfirmed",
+      "checkedAt": "2026-12-12T17:26:22.944Z",
+      "kickoff": 1797097500000
+    }
+  }
 }
