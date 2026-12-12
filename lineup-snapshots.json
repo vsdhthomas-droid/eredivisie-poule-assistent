@@ -62,6 +62,36 @@
         1,
         2
       ]
+    },
+    {
+      "kind": "forecast",
+      "version": "lineups-v1",
+      "match": "Utrecht|For Sittard|2026-12-12",
+      "scheduledKickoff": "2026-12-12T15:30:00.000Z",
+      "recordedAt": "2026-12-12T15:19:09.343Z",
+      "homeXg": 1.495839240562987,
+      "awayXg": 1.5803148076463978,
+      "coverage": {
+        "home": 9,
+        "away": 9,
+        "complete": 16,
+        "keepers": 2
+      },
+      "evidenceSha256": "22f2f7b259849a0b101a288f3205089437a474e74f6acb6b9277629191133c99",
+      "sources": [
+        {
+          "url": "https://www.fotmob.com/nl/matches/fortuna-sittard-vs-fc-utrecht/27e7gr",
+          "observedAt": "2026-12-12T15:19:09.336Z"
+        },
+        {
+          "url": "https://www.fotmob.com/teams/9908/stats/fc-utrecht/players",
+          "observedAt": "2026-12-12T15:19:09.336Z"
+        },
+        {
+          "url": "https://www.fotmob.com/teams/6422/stats/fortuna-sittard/players",
+          "observedAt": "2026-12-12T15:19:09.336Z"
+        }
+      ]
     }
   ]
 }
