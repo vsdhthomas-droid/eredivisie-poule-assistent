@@ -6,7 +6,7 @@ import {marketParams,choose} from '../seven-core.mjs'
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
 const norm=x=>String(x??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'')
 const name=x=>typeof x==='string'?x:x?.name
-const aliases=[['AZ Alkmaar','AZ'],['NEC Nijmegen','NEC'],['PSV Eindhoven','PSV'],['FC Twente','Twente'],['Cambuur','SC Cambuur'],['Bayern München','Bayern Munich'],['Athletic Bilbao','Athletic Club'],['Inter','Inter Milan','Internazionale'],['Milan','AC Milan'],['Celta Vigo','Celta de Vigo'],['Atlético Madrid','Atletico de Madrid'],['Paris Saint-Germain','PSG']].map(g=>g.map(norm))
+const aliases=[['AZ Alkmaar','AZ'],['NEC Nijmegen','NEC'],['PSV Eindhoven','PSV'],['FC Twente','Twente'],['Cambuur','SC Cambuur'],['Werder Bremen','SV Werder Bremen'],['Bayer Leverkusen','Bayer 04 Leverkusen'],['Willem II','Willem 2','Willem II Tilburg'],['Telstar','SC Telstar'],['Sevilla','Sevilla FC'],['Racing Santander','Racing de Santander','Real Racing Club'],['Barcelona','FC Barcelona'],['Real Sociedad','Real Sociedad de Fútbol'],['Bayern München','Bayern Munich','FC Bayern München'],['Athletic Bilbao','Athletic Club'],['Inter','Inter Milan','Internazionale'],['Milan','AC Milan'],['Celta Vigo','Celta de Vigo'],['Atlético Madrid','Atletico de Madrid'],['Paris Saint-Germain','PSG']].map(g=>g.map(norm))
 const club=x=>aliases.find(g=>g.includes(norm(x)))?.[0]??norm(x)
 const leagueNames={nl:['Eredivisie'],de:['Bundesliga'],en:['Premier League'],ch:['Championship','EFL Championship'],es:['La Liga','LaLiga'],it:['Serie A'],fr:['Ligue 1']}
 const validPrice=x=>typeof x==='number'&&Number.isFinite(x)&&x>1
@@ -14,7 +14,7 @@ const timestamp=x=>typeof x==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x)?Date.parse(
 export function matchEvent(g,league,items,verifiedLeagueId=null){
  const hits=items.filter(e=>Number.isSafeInteger(e.id)&&timestamp(e.event_date)===g.t&&
  ['upcoming','notstarted','not_started'].includes(e.status)&&
- (verifiedLeagueId!==null ? (e.league_id??e.league?.id??verifiedLeagueId)===verifiedLeagueId : leagueNames[league]?.some(l=>norm(l)===norm(name(e.league)??e.league_name)))&&
+ (verifiedLeagueId!==null ? (e.league_id??e.league?.id)===verifiedLeagueId : leagueNames[league]?.some(l=>norm(l)===norm(name(e.league)??e.league_name)))&&
  club(name(e.home_team)??e.home_team_name)===club(g.h)&&club(name(e.away_team)??e.away_team_name)===club(g.a))
  return hits.length===1?hits[0]:null
 }
@@ -45,6 +45,9 @@ function test(){
  const e={id:1,event_date:new Date(t).toISOString(),status:'notstarted',league:{name:'Eredivisie'},home_team:{name:'AZ'},away_team:{name:'NEC'}}
  const p={event_id:1,last_update_at:new Date(at-60000).toISOString(),odds:{home_win:2,draw:3.5,away_win:4,over_25_goals:1.9,under_25_goals:2}}
  assert.equal(matchEvent(g,'nl',[e]),e)
+ assert.equal(matchEvent(g,'nl',[e],99),null)
+ assert.equal(matchEvent(g,'nl',[{...e,league_id:99}],99)?.id,e.id)
+ assert.equal(matchEvent(g,'nl',[{...e,league_id:98}],99),null)
  assert.equal(matchEvent(g,'nl',[e,e]),null)
  assert.equal(matchEvent(g,'de',[e]),null)
  assert.equal(matchEvent(g,'nl',[{...e,event_date:new Date(t+60000).toISOString()}]),null)
@@ -62,7 +65,7 @@ function test(){
  assert.equal(observedPlayerMetric(0),null);assert.equal(observedPlayerMetric(0,true),0)
  assert.equal(observedPlayerMetric(null),null);assert.equal(observedPlayerMetric(-.3),-.3)
  assert.deepEqual(mergeMissing([0,null,1],[9,2,3]),[0,2,1])
- console.log('PASS 20 local assertions (identity, time, complete odds, primary priority, zeros, cache merge)')
+ console.log('PASS 23 local assertions (identity, time, complete odds, primary priority, zeros, cache merge)')
 }
 async function probe(){
  const key=process.env.BZZOIRO_API_KEY;if(!key)throw Error('Missing secret')
