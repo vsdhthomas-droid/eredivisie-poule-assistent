@@ -1,0 +1,98 @@
+name: Bzzoiro 2.1 read-only diagnostic
+on:
+  push:
+    branches: [diagnose/bzzoiro-v21-20261213]
+    paths: ['.github/workflows/bzzoiro-diagnose.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check free API without publishing source data
+        env:
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse, urllib.error, datetime, math, collections, re, unicodedata
+          key=os.environ.get('BZZOIRO_API_KEY','')
+          if not key:
+              raise SystemExit('Secret unavailable')
+          base='https://sports.bzzoiro.com/api/v2/'
+          calls=0
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def get(path):
+              global calls
+              if calls>=30: raise SystemExit('Request cap')
+              calls+=1
+              req=urllib.request.Request(base+path,headers={'Authorization':'Token '+key,'Accept':'application/json'})
+              try:
+                  with opener.open(req,timeout=10) as res:
+                      obj=json.load(res)
+                  print('HTTP 200',path,flush=True)
+                  return obj
+              except urllib.error.HTTPError as e:
+                  print('HTTP',e.code,path,flush=True)
+                  if e.code in (401,403,429): raise SystemExit('Authentication, entitlement or quota blocked')
+              except Exception as e:
+                  print('Request failed',type(e).__name__,flush=True)
+              return {}
+          def walk(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values(): yield from walk(v)
+              elif isinstance(x,list):
+                  for v in x: yield from walk(v)
+          def num(v): return isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v)
+          def norm(s): return re.sub('[^a-z0-9]','',unicodedata.normalize('NFKD',str(s)).encode('ascii','ignore').decode().lower())
+          def name(o,k):
+              v=o.get(k)
+              return v.get('name','') if isinstance(v,dict) else v or o.get(k+'_name','')
+          def stamp(v):
+              try: return datetime.datetime.fromisoformat(v.replace('Z','+00:00'))
+              except (ValueError,TypeError,AttributeError): return None
+          def now(): return datetime.datetime.now(datetime.timezone.utc)
+          def metric_counts(obj):
+              keys=['expected_goals','xg','expected_goals_on_target','expected_goals_on_target_variant','xgot','goals_prevented','goals_saved_above_expected','minutes_played','goals','total_shots']
+              for k in keys:
+                  vals=[d[k] for d in walk(obj) if k in d]
+                  if vals:
+                      print(k,'fields',len(vals),'numeric',sum(num(v) for v in vals),'nonzero',sum(num(v) and v!=0 for v in vals),'zero_unverified',sum(num(v) and v==0 for v in vals))
+              # No names, prices, player records or raw payloads are printed.
+          eid=210803
+          root=f'events/{eid}/'
+          detail=get(root)
+          if not detail: raise SystemExit('Historical fixture unavailable')
+          print('Historical AZ-ADO identity matches:', 'az' in norm(name(detail,'home_team')) and 'ado' in norm(name(detail,'away_team')) and str(detail.get('event_date','')).startswith('2026-08-08'))
+          for sub in ['availability','stats','player-stats','lineups']:
+              obj=get(root+sub+'/')
+              print('Historical',sub,'nonempty',bool(obj))
+              if sub=='availability':
+                  av=obj.get('available',{}) if isinstance(obj,dict) else {}
+                  print('Capabilities', {k:av.get(k) is True for k in ['stats','lineups','shotmap','xg','player_stats']})
+              if sub in ('stats','player-stats'): metric_counts(obj)
+              if sub=='lineups': print('Confirmed',isinstance(obj,dict) and obj.get('lineup_status')=='confirmed')
+          oddskeys=['home_win','draw','away_win','over_25_goals','under_25_goals']
+          for home,away,tag in [('Atalanta','Genoa','ITA'),('Espanyol','Celta','ESP'),('Juventus','Monza','ITA')]:
+              query=urllib.parse.urlencode({'team_name':home,'date_from':'2026-12-14','date_to':'2026-12-14','status':'upcoming','limit':50})
+              listing=get('events/?'+query)
+              rows=listing if isinstance(listing,list) else listing.get('results',[]) if isinstance(listing,dict) else []
+              candidates=[e for e in rows if isinstance(e,dict) and norm(home) in norm(name(e,'home_team')) and norm(away) in norm(name(e,'away_team')) and isinstance(e.get('id'),int)]
+              print('Upcoming',tag,home,'unique match',len(candidates)==1)
+              if len(candidates)!=1: continue
+              e=candidates[0]; kickoff=stamp(e.get('event_date'))
+              if not kickoff or kickoff<=now():
+                  print('Kickoff not verified future'); continue
+              p=f"events/{e['id']}/"
+              av=get(p+'availability/')
+              o=get(p+'odds/')
+              odds=o.get('odds',{}) if isinstance(o,dict) else {}
+              updated=stamp(o.get('last_update_at')) if isinstance(o,dict) else None
+              print('Prematch complete odds',all(num(odds.get(k)) and odds[k]>1 for k in oddskeys),'source time valid',bool(updated and updated<=now()<kickoff))
+              print('Lineup status',av.get('lineup_status') if isinstance(av,dict) and av.get('lineup_status') in ('confirmed','predicted','unavailable') else 'unknown')
+          print('Requests used',calls,'of 30. Diagnostic only; no predictions or files written.')
+          PY
