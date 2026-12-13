@@ -1,0 +1,32 @@
+name: Seven leagues • data
+on:
+  push:
+    paths:
+      - '.github/workflows/seven.yml'
+      - 'scripts/seven-data.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: seven-models
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        with:
+          path: seven-cache.enc
+          key: seven-history-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: seven-history-v2-
+      - run: node scripts/seven-data.mjs
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          SEVEN_LIMIT: 5800
