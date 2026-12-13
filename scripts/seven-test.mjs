@@ -57,6 +57,10 @@ const testXI=async (...items)=>{
 assert.equal(await testXI(sheet),'unconfirmed')
 sheet.home.confirmed=true
 assert.equal(await testXI(sheet,sheet),'ok')
+sheet.home.lineup_type=sheet.away.lineup_type='standard'
+assert.equal(await testXI(sheet,sheet),'ok')
+assert.equal(await testXI({...sheet,away:{...sheet.away,confirmed:false}}),'unconfirmed')
+for(const t of ['lastStarting11','other','STANDARD'])assert.equal(await testXI({...sheet,away:{...sheet.away,lineup_type:t}}),'type_conflict')
 assert.equal(await testXI({...sheet,match_id:2}),'identity')
 assert.equal(await testXI({...sheet,home:{...sheet.home,lineup_type:'predicted'}}),'type_conflict')
 assert.equal(await testXI({...sheet,away:{...sheet.away,starters:[]}}),'incomplete')

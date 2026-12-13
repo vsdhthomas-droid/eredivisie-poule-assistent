@@ -55,12 +55,13 @@ export function attach(rows,cache){
   return r
  })
 }
+const allowedType=v=>v==null||v===''||v==='standard'
 export function starters(sheet,m){
  if(sheet?.match_id!==m.id)return null
  const ids=[]
  for(let side of ['home','away']){
   let s=sheet[side]
-  if(!s?.confirmed||s.confirmed!==true||s.lineup_type||s.starters?.length!==11||sheet[side+'_team']?.id!==m[side+'_team'].id)return null
+  if(!s?.confirmed||s.confirmed!==true||!allowedType(s.lineup_type)||s.starters?.length!==11||sheet[side+'_team']?.id!==m[side+'_team'].id)return null
   let keeper=s.starters.filter(p=>p.position_id===11)
   if(keeper.length!==1)return null
   ids.push([keeper[0].player_id,...s.starters.filter(p=>p.position_id!==11).map(p=>p.player_id).sort()])
@@ -71,11 +72,11 @@ export function inspectXI(data,m){
  const sides=['home','away'].map(k=>{
   const side=data?.[k],players=Array.isArray(side?.starters)?side.starters:[]
   const raw=side?.lineup_type
-  const label=!raw?null:/^[a-zA-Z0-9 _-]{1,32}$/.test(String(raw))?String(raw):'other'
+  const label=raw==null||raw===''?null:/^[a-zA-Z0-9 _-]{1,32}$/.test(String(raw))?String(raw):'other'
   return {confirmed:side?.confirmed===true,label,n:players.length,keepers:players.filter(p=>p?.position_id===11).length}
  })
  let status=data?.match_id!==m.id||['home','away'].some(k=>data?.[k+'_team']?.id!==m[k+'_team'].id)?'identity':
-  sides.some(s=>!s.confirmed)?'unconfirmed':sides.some(s=>s.label)?'type_conflict':sides.some(s=>s.n!==11)?'incomplete':
+  sides.some(s=>!s.confirmed)?'unconfirmed':['home','away'].some(side=>!allowedType(data?.[side]?.lineup_type))?'type_conflict':sides.some(s=>s.n!==11)?'incomplete':
   sides.some(s=>s.keepers!==1)?'keeper':starters(data,m)?'ok':'duplicates'
  return {status,sides}
 }
@@ -124,6 +125,18 @@ export function reconcile(previous,season,now){
  }
  return kept
 }
+// Coverage only. This does not change model eligibility or extrapolate missing players.
+function availability(ctx,game,xi){
+ return [game.home,game.away].map((id,i)=>{
+  const items=ctx.sets.get(ctx.lookup(id,i))||[]
+  const all=items.map(({r,i})=>r.players?.filter(p=>p[1]===id)??[])
+  const starts=xi[i].slice(1)
+  const played=starts.filter(pid=>all.some(row=>row.some(p=>p[0]===pid))).length
+  const usable=starts.filter(pid=>all.some((row,j)=>items[j].r.x?.every(Number.isFinite)&&row.some(p=>p[0]===pid&&Number.isFinite(p[3])))).length
+  const keeper=all.some(row=>row.some(p=>p[0]===xi[i][0]&&Number.isFinite(p[6])))
+  return {played,usable,keeper,missingGames:all.filter(a=>!a.length).length}
+ })
+}
 async function publish(){
  const start=Date.now(),packs=await fixtures(),cache=await cached()
  if(!packs.length)throw Error('Missing schedules')
@@ -161,7 +174,7 @@ async function publish(){
    if(!game){game={...fixture,status:m.status,locked:{}};games.push(game)}
    if(game.result||Date.now()>=game.t)continue
    const {audit,sheet}=xis.get(m.id)??{},market=joinOdds(m,odds[index])
-   const details={fixture,batchHash,market,sheet,audit}
+   const details={fixture,batchHash,market,sheet,audit:audit?{...audit}:undefined}
    const input=hash(details)
    const source=Math.max(...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0,sheet?.at||0)
    let fresh=0
@@ -175,6 +188,10 @@ async function publish(){
    }
    for(const ctx of contexts){
     const res=forecasts(ctx,game.home,game.away,sheet?.xi,season.year)
+    if(sheet&&(!res.rates[6]||!res.rates[7])){
+     audit.coverage??={}
+     audit.coverage[ctx.c]=availability(ctx,game,sheet.xi)
+    }
     game.windows[ctx.c]=[...res.count,...res.prev]
     for(const [k,r] of Object.entries(res.rates))processRate(k+ctx.c,r,{prev:res.prev,...(+k>=6&&res.partial?{partial:true}:{})})
    }

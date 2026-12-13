@@ -171,7 +171,9 @@ export function eligible(m, records, now) {
 function verified(sheet, m) {
   return sheet.match_id === m.id && ['home','away'].every(side =>
     sheet[side + '_team']?.id === m[side + '_team'].id &&
-    sheet[side]?.confirmed === true && !sheet[side].lineup_type && sheet[side].starters?.length === 11);
+    sheet[side]?.confirmed === true && [undefined,null,'','standard'].includes(sheet[side].lineup_type) && sheet[side].starters?.length === 11 &&
+    sheet[side].starters.filter(p=>p.position_id===11).length===1) &&
+    new Set(['home','away'].flatMap(side=>sheet[side].starters.map(p=>p.player_id)).filter(Boolean)).size===22;
 }
 
 const lineupPath = fixture => 'matches/' + fixture.id + '/lineups';

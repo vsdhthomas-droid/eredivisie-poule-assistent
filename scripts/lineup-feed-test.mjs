@@ -58,10 +58,17 @@ try {
   await refresh();
   assert.equal(await reason(),'schedule');
   next.status='not_started';
+  sheet.away.lineup_type=sheet.home.lineup_type='standard';
   sheet.away.confirmed=false;
   await refresh();
   assert.equal(await reason(),'unconfirmed');
   sheet.away.confirmed=true;
+  for(const label of ['lastStarting11','unknown']){
+    sheet.away.lineup_type=label;
+    await refresh();
+    assert.equal(await reason(),'unconfirmed');
+  }
+  sheet.away.lineup_type='standard';
   stats.periods[0].groups[0].items[1].home=2;
   await refresh();
   assert.equal(await reason(),'coverage');
