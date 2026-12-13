@@ -81,7 +81,7 @@ function pair(ctx,ids,items,type,strong){
  }
  return [0,1].map(i=>(v[i][0]+v[1-i][1])/2*(ctx.c[0]==='A'?mu[i]/league:1))
 }
-// The lineup model uses the original keeper series, without the model 5 exception.
+// Verified full-match zeros are allowed for team-level keeper history only (models 5 and 7). Individual player profiles remain unchanged.
 function inferZero(r,i){
  return r.keepers?.[i]==null&&r.zero5?.[i]?.minutes===90&&r.g?.[1-i]===0&&r.ot?.[1-i]===0
 }
@@ -130,7 +130,7 @@ function teamXI(items,xi){
  const ref=[...ids].map(id=>playerProfile(items,id,false,mu)).filter(Boolean)
  const typical=key=>ref.length>=10?avg(ref.map(p=>p[key]),ref.map(p=>p.minutes)):null
  return {atk:sum(list.map(p=>p.atk)),def:sum(list.map(p=>p.def))/10,stop:kp.stop,
-  normal:typical('atk')==null?null:10*typical('atk'),normalDef:typical('def'),normalKeeper:keeper(items),
+  normal:typical('atk')==null?null:10*typical('atk'),normalDef:typical('def'),normalKeeper:keeper(items,true),
   partial:list.some(p=>p.post<p.minutes)}
 }
 export function forecasts(ctx,h,a,xi,year){
