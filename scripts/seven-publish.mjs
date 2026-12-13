@@ -8,27 +8,37 @@ const day=86400000
 const espnMarket=o=>{if(!o)return null;const dec=v=>{if(v==null||v==='')return NaN;let n=Number(String(v).replace('−','-'));return Math.abs(n)>=100?(n>0?1+n/100:1+100/-n):NaN};const price=v=>dec(v?.close?.odds??v?.odds??v);let ml=o.moneyline;let vals=[price(ml?.home??o.homeTeamOdds?.moneyLine),price(ml?.draw??o.drawOdds?.moneyLine),price(ml?.away??o.awayTeamOdds?.moneyLine)];if(!vals.every(v=>Number.isFinite(v)&&v>1))return null;let total=o.total;let line=Number(o.overUnder??total?.over?.close?.line);let over=price(total?.over??o.overOdds),under=price(total?.under??o.underOdds);return line===2.5&&over>1&&under>1?[...vals,over,under]:vals};
 
 const norm=v=>(v||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/\b(sc|fc|cf|afc|ac|as|sv|vfl|vfb|calcio|rc|ud|club|bfc|afc|1899|1907|1909|1910|1900|1893|1848|04|05|09|1)\b/g,'').replace(/[^a-z0-9]/g,'')
-const aliases=[['PSV','PSV Eindhoven'],['Twente','Twente Enschede'],['NEC','NEC Nijmegen'],['AZ','AZ Alkmaar'],['Ajax','Ajax Amsterdam'],['Willem II','Willem 2'],['Excelsior','Excelsior Rotterdam'],['Cambuur','Cambuur Leeuwarden'],['Den Haag','ADO Den Haag'],['Leeds United','Leeds'],['Ipswich Town','Ipswich'],['Wolves','Wolverhampton Wanderers'],['Brighton','Brighton & Hove Albion'],['Tottenham Hotspur','Tottenham'],['West Ham','West Ham United'],['Newcastle United','Newcastle'],['Paris Saint Germain','PSG'],['Inter Milan','Inter','Internazionale'],['AC Milan','Milan'],['Bayern Munich','Bayern München'],['Koln','Cologne'],['Gladbach','Borussia Monchengladbach','Borussia M.Gladbach'],['Athletic Bilbao','Athletic Club'],['Alaves','Deportivo Alaves'],['Celta Vigo','Celta de Vigo'],['Real Betis','Real Betis Balompie'],['Real Sociedad','Real Sociedad de Futbol'],['Barcelona','Barcelona FC'],['Atletico Madrid','Atletico de Madrid']].map(g=>g.map(norm))
+const aliases=[['PSV','PSV Eindhoven'],['Twente','Twente Enschede'],['NEC','NEC Nijmegen','Nijmegen'],['AZ','AZ Alkmaar'],['Ajax','Ajax Amsterdam'],['Willem II','Willem 2'],['Excelsior','Excelsior Rotterdam'],['Cambuur','Cambuur Leeuwarden'],['Den Haag','ADO Den Haag'],['Leeds United','Leeds'],['Ipswich Town','Ipswich'],['Wolves','Wolverhampton Wanderers'],['Brighton','Brighton & Hove Albion'],['Tottenham Hotspur','Tottenham'],['West Ham','West Ham United'],['Newcastle United','Newcastle'],['Paris Saint Germain','PSG'],['Inter Milan','Inter','Internazionale'],['AC Milan','Milan'],['Bayern Munich','Bayern München'],['Koln','Cologne'],['Gladbach','Borussia Monchengladbach','Borussia M.Gladbach'],['Athletic Bilbao','Athletic Club'],['Alaves','Deportivo Alaves'],['Celta Vigo','Celta de Vigo'],['Real Betis','Real Betis Balompie'],['Real Sociedad','Real Sociedad de Futbol'],['Barcelona','Barcelona FC'],['Atletico Madrid','Atletico de Madrid']].map(g=>g.map(norm))
 const nameKey=s=>aliases.find(g=>g.includes(norm(s)))?.[0]||norm(s)
 export function joinOdds(m,all){
  const hits=all.filter(o=>o.date===Date.parse(m.time_utc)&&[m.home_team,m.away_team].every((t,i)=>o.names[i].some(s=>s&&nameKey(s)===nameKey(t.name))))
  return hits.length===1?hits[0]:null
 }
-async function markets(code,now){
+async function markets(pack,now){
+ const code=pack.espn
  const date=t=>new Date(t).toISOString().slice(0,10).replaceAll('-','')
- const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+code+'/scoreboard?limit=150&dates='+date(now)+'-'+date(now+8*day)
+ const dates=[...new Set(pack.seasons[0].matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>now&&Date.parse(m.time_utc)<now+7*day).map(m=>date(Date.parse(m.time_utc))))]
+ const entries=[]
+ for(const d of dates){
+ const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+code+'/scoreboard?dates='+d
  try{
   const result=await (await fetch(url,{signal:AbortSignal.timeout(11000)})).json()
   const at=Date.now()
-  return result.events.flatMap(e=>{
+  entries.push(...result.events.flatMap(e=>{
    const c=e.competitions[0]
    if(!c||c.status?.type?.state!=='pre'||Date.parse(e.date)<=at)return []
-   const logos=['home','away'].map(side=>c.competitors.find(z=>z.homeAway===side)?.team?.logo||null)
+   const logos=['home','away'].map(side=>{
+    const t=c.competitors.find(z=>z.homeAway===side)?.team
+    return t?.logo||t?.logos?.[0]?.href||(t?.id?'https://a.espncdn.com/i/teamlogos/soccer/500/'+t.id+'.png':null)
+   })
    const names=['home','away'].map(side=>{const t=c.competitors.find(z=>z.homeAway===side)?.team;return [t?.displayName,t?.name,t?.shortDisplayName]})
    const market=espnMarket(c.odds?.[0])
    return [{date:Date.parse(e.date),names,market,at,url,logos}]
-  })
- }catch{return []}
+  }))
+ }catch{console.log('Odds unavailable',pack.code,d)}
+ }
+ console.log('Odds',pack.code,'events',entries.length,'priced',entries.filter(e=>e.market).length)
+ return entries
 }
 export function attach(rows,cache){
  return rows.map(m=>{
@@ -94,7 +104,7 @@ async function publish(){
  let state={version,leagues:{}}
  try{state=JSON.parse(await readFile('seven.json','utf8'))}catch(e){if(e.code!=='ENOENT')throw e}
  if(state.version!==version)throw Error('Separate model archives required')
- const odds=await Promise.all(packs.map(p=>markets(p.espn,start)))
+ const odds=await Promise.all(packs.map(p=>markets(p,start)))
  const pending=packs.flatMap(p=>p.seasons[0].matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>Date.now()&&Date.parse(m.time_utc)-start<=35*60000))
  const xis=new Map()
  for(const m of pending){
