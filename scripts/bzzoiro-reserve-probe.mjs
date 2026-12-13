@@ -11,10 +11,10 @@ const club=x=>aliases.find(g=>g.includes(norm(x)))?.[0]??norm(x)
 const leagueNames={nl:['Eredivisie'],de:['Bundesliga'],en:['Premier League'],ch:['Championship','EFL Championship'],es:['La Liga','LaLiga'],it:['Serie A'],fr:['Ligue 1']}
 const validPrice=x=>typeof x==='number'&&Number.isFinite(x)&&x>1
 const timestamp=x=>typeof x==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x)?Date.parse(x):NaN
-export function matchEvent(g,league,items){
+export function matchEvent(g,league,items,verifiedLeagueId=null){
  const hits=items.filter(e=>Number.isSafeInteger(e.id)&&timestamp(e.event_date)===g.t&&
  ['upcoming','notstarted','not_started'].includes(e.status)&&
- leagueNames[league]?.some(l=>norm(l)===norm(name(e.league)??e.league_name))&&
+ (verifiedLeagueId!==null ? (e.league_id??e.league?.id??verifiedLeagueId)===verifiedLeagueId : leagueNames[league]?.some(l=>norm(l)===norm(name(e.league)??e.league_name)))&&
  club(name(e.home_team)??e.home_team_name)===club(g.h)&&club(name(e.away_team)??e.away_team_name)===club(g.a))
  return hits.length===1?hits[0]:null
 }
@@ -79,20 +79,35 @@ async function probe(){
   }catch(e){console.log('Network failure',e.name);return null}
  }
  const totals={sample:0,matched:0,complete:0,model8:0}
+ const countries={nl:'Netherlands',de:'Germany',en:'England',ch:'England',es:'Spain',it:'Italy',fr:'France'},catalogues=new Map()
  for(const [league,p] of Object.entries(state.leagues)){
   const upcoming=p.games.filter(g=>g.t>now&&!g.void&&g.status==='not_started'&&g.odds!==5).sort((a,b)=>a.t-b.t)
   // Two missing-market fixtures per competition; 24 calls maximum for six populated leagues.
   const sample=upcoming.slice(0,2),s={sample:sample.length,matched:0,complete:0,model8:0}
+  if(sample.length){
+   const country=countries[league]
+   if(!catalogues.has(country)){
+    const q=new URLSearchParams({country,is_women:'false',limit:'200'})
+    const response=await get('leagues/?'+q)
+    catalogues.set(country,Array.isArray(response)?response:response?.results??[])
+   }
+   const rows=catalogues.get(country),ls=rows.filter(l=>leagueNames[league].some(n=>norm(n)===norm(l.name))&&Number.isSafeInteger(l.id))
+   console.log(league,'league matches',ls.length)
+   const id=ls.length===1?ls[0].id:null
+   const dates=sample.map(g=>new Date(g.t).toISOString().slice(0,10)).sort()
+   const query=new URLSearchParams({league_id:String(id),date_from:dates[0],date_to:dates.at(-1),status:'upcoming',limit:'200'})
+   const list=id===null?null:await get('events/?'+query)
+   const events=Array.isArray(list)?list:list?.results??[]
+   console.log(league,'event rows',events.length,'shape',Object.keys(events[0]??{}).join(','))
   for(const g of sample){
-   const date=new Date(g.t).toISOString().slice(0,10)
-   const query=new URLSearchParams({team_name:g.h,date_from:date,date_to:date,status:'upcoming',limit:'200'})
-   const list=await get('events/?'+query)
-   const e=matchEvent(g,league,Array.isArray(list)?list:list?.results??[])
+   const e=id===null?null:matchEvent(g,league,events,id)
+   if(!e){const byTime=events.filter(e=>timestamp(e.event_date)===g.t);console.log(league,'time matches',byTime.length,'home matches',byTime.filter(e=>club(name(e.home_team)??e.home_team_name)===club(g.h)).length,'away matches',byTime.filter(e=>club(name(e.away_team)??e.away_team_name)===club(g.a)).length)}
    if(!e){console.log(league,'identity not verified');continue}
    s.matched++
    const payload=await get('events/'+e.id+'/odds/')
    const candidate=normalizeOdds(g,e,payload,Date.now())
    if(candidate){s.complete++;if(choose(candidate.rates))s.model8++}
+  }
   }
   for(const k in s)totals[k]+=s[k]
   console.log(league,JSON.stringify(s))
