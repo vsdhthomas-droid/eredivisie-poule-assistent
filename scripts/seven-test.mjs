@@ -58,7 +58,7 @@ assert.equal(await testXI(sheet),'unconfirmed')
 sheet.home.confirmed=true
 assert.equal(await testXI(sheet,sheet),'ok')
 assert.equal(await testXI({...sheet,match_id:2}),'identity')
-assert.equal(await testXI({...sheet,home:{...sheet.home,lineup_type:'predicted'}}),'unconfirmed')
+assert.equal(await testXI({...sheet,home:{...sheet.home,lineup_type:'predicted'}}),'type_conflict')
 assert.equal(await testXI({...sheet,away:{...sheet.away,starters:[]}}),'incomplete')
 assert.equal(await testXI(sheet,null),'http_429')
 const swapped=structuredClone(sheet)

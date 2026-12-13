@@ -70,10 +70,12 @@ export function starters(sheet,m){
 export function inspectXI(data,m){
  const sides=['home','away'].map(k=>{
   const side=data?.[k],players=Array.isArray(side?.starters)?side.starters:[]
-  return {confirmed:side?.confirmed===true,predicted:!!side?.lineup_type,n:players.length,keepers:players.filter(p=>p?.position_id===11).length}
+  const raw=side?.lineup_type
+  const label=!raw?null:/^[a-zA-Z0-9 _-]{1,32}$/.test(String(raw))?String(raw):'other'
+  return {confirmed:side?.confirmed===true,label,n:players.length,keepers:players.filter(p=>p?.position_id===11).length}
  })
  let status=data?.match_id!==m.id||['home','away'].some(k=>data?.[k+'_team']?.id!==m[k+'_team'].id)?'identity':
-  sides.some(s=>!s.confirmed||s.predicted)?'unconfirmed':sides.some(s=>s.n!==11)?'incomplete':
+  sides.some(s=>!s.confirmed)?'unconfirmed':sides.some(s=>s.label)?'type_conflict':sides.some(s=>s.n!==11)?'incomplete':
   sides.some(s=>s.keepers!==1)?'keeper':starters(data,m)?'ok':'duplicates'
  return {status,sides}
 }
@@ -134,7 +136,7 @@ async function publish(){
  for(const m of pending){
   const check=await readXI(m)
   xis.set(m.id,check)
-  console.log('XI check',m.id,check.audit.event,check.audit.status,new Date(check.audit.at).toISOString(),JSON.stringify(check.audit.checks.map(c=>c.sides.map(s=>[s.confirmed,s.n,s.keepers,s.predicted]))))
+  console.log('XI check',m.id,check.audit.event,check.audit.status,new Date(check.audit.at).toISOString(),JSON.stringify(check.audit.checks.map(c=>c.sides.map(s=>[s.confirmed,s.n,s.keepers,s.label]))))
  }
  await enrich(packs,cache)
  await enrich(packs,cache,true)
