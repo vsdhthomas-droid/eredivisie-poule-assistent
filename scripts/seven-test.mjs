@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict'
+import {codes,context,forecasts,keys,choose,windowOf,marketParams} from '../seven-core.mjs'
+import {freeze,starters,reconcile,joinOdds} from './seven-publish.mjs'
+import {lineupPoints} from '../lineup-model.mjs'
+const ids=['Alpha','Bravo'],now=Date.now(),xi=ids.map(t=>Array.from({length:11},(_,i)=>t+i))
+const players=xi.flatMap((list,t)=>list.map((id,i)=>[id,ids[t],90,.14,.12,0,i?null:.12,1]))
+const rows=Array.from({length:34},(_,i)=>({id:i,h:ids[i%2],a:ids[1-i%2],t:now-86400000*(i+1),year:i<7?2026:2025,g:[2,1],x:[1.65,1.31],ot:[1.45,1.6],keepers:[.12,.12],players}))
+const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-5)
+assert.equal(new Set(keys).size,57)
+for(const c of codes){
+ const ctx=context(rows,c,ids)
+ assert.equal(Object.keys(forecasts(ctx,...ids,xi,2026).rates).length,7)
+ assert.deepEqual(Object.keys(forecasts(ctx,...ids,null,2026).rates),['1','2','3','4','5'])
+ assert.deepEqual(forecasts(context(rows.slice(0,4),c,ids),...ids,xi,2026).rates,{})
+}
+const sample=windowOf(rows.reverse(),'Alpha','h','TW')
+assert.ok(sample.every(x=>x.r.h==='Alpha'))
+assert.deepEqual([sample[0].r.id,sample.at(-1).r.id],[0,28])
+assert.deepEqual([sample[0].w,sample[5].w,sample[10].w],[.1,.06,.04])
+assert.deepEqual(forecasts(context(rows,'TW',ids),...ids,xi,2026).prev,[11,11])
+assert.equal(marketParams([2,4,4]),null)
+const q=choose(marketParams([2,4,4,2,2]))
+q.probs.forEach((v,i)=>approx(v,[.5,.25,.25][i]))
+approx(q.cells.filter(([a,b])=>a+b>=3).reduce((s,c)=>s+c[2],0),.5)
+for(const out of [q,choose([1.5,1.1]),choose([6.7,5.1])]){
+ approx(out.cells.reduce((s,c)=>s+c[2],0),1)
+ assert.ok(out.best[2]>=out.exact[2])
+ for(const [a,b,e] of [out.best,out.exact])approx(e,out.cells.reduce((s,[x,y,p])=>s+p*lineupPoints(5,a,b,x,y),0))
+}
+const game={locked:{},id:1,t:now+3600000,home:'A',away:'B'}
+const attempt=(key,at,source=now-1000)=>freeze(game,key,[1.6,1.2],at,'test',source)
+assert.ok(attempt('2A5',now))
+assert.ok(!attempt('2A5',now+1)&&!attempt('3A5',game.t)&&!attempt('4T5',now,now+1))
+const m={id:1,time_utc:new Date(game.t).toISOString(),home_team:{id:'A',name:'Alpha'},away_team:{id:'B',name:'Bravo'}}
+assert.ok(reconcile([game],[{...m,status:'postponed'}],now)[0].void)
+assert.equal(reconcile([game],[],now)[0].status,'missing')
+const entry={date:game.t,names:[['Alpha'],['Bravo']]}
+assert.equal(joinOdds(m,[entry]),entry)
+assert.equal(joinOdds(m,[entry,entry]),null)
+const side=i=>({confirmed:true,starters:xi[i].map((player_id,j)=>({player_id,position_id:j?30:11}))})
+const sheet={...m,match_id:1,home:side(0),away:side(1)}
+assert.ok(starters(sheet,m))
+sheet.home.confirmed=false
+assert.equal(starters(sheet,m),null)
+console.log('Model checks passed · 57 variants, periods, market, XI, scoring, time guards')

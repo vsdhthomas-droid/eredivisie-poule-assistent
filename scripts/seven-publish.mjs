@@ -1,0 +1,160 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {gzipSync} from 'node:zlib'
+import {pathToFileURL} from 'node:url'
+import {leagues,fixtures,cached,enrich,pitch,hash,history} from './seven-data.mjs'
+import {seal} from './protected-data.mjs'
+import {version,codes,context,forecasts,marketParams,choose} from '../seven-core.mjs'
+const day=86400000
+const espnMarket=o=>{if(!o)return null;const dec=v=>{if(v==null||v==='')return NaN;let n=Number(String(v).replace('−','-'));return Math.abs(n)>=100?(n>0?1+n/100:1+100/-n):NaN};const price=v=>dec(v?.close?.odds??v?.odds??v);let ml=o.moneyline;let vals=[price(ml?.home??o.homeTeamOdds?.moneyLine),price(ml?.draw??o.drawOdds?.moneyLine),price(ml?.away??o.awayTeamOdds?.moneyLine)];if(!vals.every(v=>Number.isFinite(v)&&v>1))return null;let total=o.total;let line=Number(o.overUnder??total?.over?.close?.line);let over=price(total?.over??o.overOdds),under=price(total?.under??o.underOdds);return line===2.5&&over>1&&under>1?[...vals,over,under]:vals};
+
+const norm=v=>(v||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/\b(sc|fc|cf|afc|ac|as|sv|vfl|vfb|calcio|rc|ud|club|bfc|afc|1899|1907|1909|1910|1900|1893|1848|04|05|09|1)\b/g,'').replace(/[^a-z0-9]/g,'')
+const aliases=[['PSV','PSV Eindhoven'],['Twente','Twente Enschede'],['NEC','NEC Nijmegen'],['AZ','AZ Alkmaar'],['Ajax','Ajax Amsterdam'],['Willem II','Willem 2'],['Excelsior','Excelsior Rotterdam'],['Cambuur','Cambuur Leeuwarden'],['Den Haag','ADO Den Haag'],['Leeds United','Leeds'],['Ipswich Town','Ipswich'],['Wolves','Wolverhampton Wanderers'],['Brighton','Brighton & Hove Albion'],['Tottenham Hotspur','Tottenham'],['West Ham','West Ham United'],['Newcastle United','Newcastle'],['Paris Saint Germain','PSG'],['Inter Milan','Inter','Internazionale'],['AC Milan','Milan'],['Bayern Munich','Bayern München'],['Koln','Cologne'],['Gladbach','Borussia Monchengladbach','Borussia M.Gladbach'],['Athletic Bilbao','Athletic Club'],['Alaves','Deportivo Alaves'],['Celta Vigo','Celta de Vigo'],['Real Betis','Real Betis Balompie'],['Real Sociedad','Real Sociedad de Futbol'],['Barcelona','Barcelona FC'],['Atletico Madrid','Atletico de Madrid']].map(g=>g.map(norm))
+const nameKey=s=>aliases.find(g=>g.includes(norm(s)))?.[0]||norm(s)
+export function joinOdds(m,all){
+ const hits=all.filter(o=>o.date===Date.parse(m.time_utc)&&[m.home_team,m.away_team].every((t,i)=>o.names[i].some(s=>s&&nameKey(s)===nameKey(t.name))))
+ return hits.length===1?hits[0]:null
+}
+async function markets(code,now){
+ const date=t=>new Date(t).toISOString().slice(0,10).replaceAll('-','')
+ const url='https://site.api.espn.com/apis/site/v2/sports/soccer/'+code+'/scoreboard?limit=150&dates='+date(now)+'-'+date(now+8*day)
+ try{
+  const result=await (await fetch(url,{signal:AbortSignal.timeout(11000)})).json()
+  const at=Date.now()
+  return result.events.flatMap(e=>{
+   const c=e.competitions[0]
+   if(!c||c.status?.type?.state!=='pre'||Date.parse(e.date)<=at)return []
+   const logos=['home','away'].map(side=>c.competitors.find(z=>z.homeAway===side)?.team?.logo||null)
+   const names=['home','away'].map(side=>{const t=c.competitors.find(z=>z.homeAway===side)?.team;return [t?.displayName,t?.name,t?.shortDisplayName]})
+   const market=espnMarket(c.odds?.[0])
+   return [{date:Date.parse(e.date),names,market,at,url,logos}]
+  })
+ }catch{return []}
+}
+export function attach(rows,cache){
+ return rows.map(m=>{
+  let d=cache[m.id],r={...m}
+  if(!d)return r
+  if(d.s)r.x=d.s.v.map(v=>v[0])
+  r.players=d.p?.v
+  let teams=[m.h,m.a].map(id=>r.players?.filter(p=>p[1]===id)??[])
+  r.keepers=teams.map(t=>{
+   const keep=t.filter(p=>Number.isFinite(p[6]))
+   return keep.length&&keep.reduce((n,p)=>n+p[2],0)>=88?keep.reduce((n,p)=>n+p[6],0):null
+  })
+  r.ot=teams.map((t,i)=>d.s?.v[i][1]??(t.length>=11&&t.every(p=>p[4]!=null||p[7]===0)?t.reduce((n,p)=>n+(p[4]??0),0):null))
+  return r
+ })
+}
+export function starters(sheet,m){
+ if(sheet?.match_id!==m.id)return null
+ const ids=[]
+ for(let side of ['home','away']){
+  let s=sheet[side]
+  if(!s?.confirmed||s.confirmed!==true||s.lineup_type||s.starters?.length!==11||sheet[side+'_team']?.id!==m[side+'_team'].id)return null
+  let keeper=s.starters.filter(p=>p.position_id===11)
+  if(keeper.length!==1)return null
+  ids.push([keeper[0].player_id,...s.starters.filter(p=>p.position_id!==11).map(p=>p.player_id).sort()])
+ }
+ return ids.flat().every(Boolean)&&new Set(ids.flat()).size===22?ids:null
+}
+async function readXI(m){
+ let r=await pitch('matches/'+m.id+'/lineups')
+ let xi=starters(r.data,m)
+ if(!xi)return null
+ const second=await pitch('matches/'+m.id+'/lineups')
+ if(JSON.stringify(starters(second.data,m))!==JSON.stringify(xi))return null
+ return {xi,at:second.at,hashes:[r.hash,second.hash]}
+}
+export function freeze(game,key,rates,at,input,source,flags={}){
+ if(game.locked[key]||game.t<=at||game.t-at>day||!rates?.every(Number.isFinite)||source>at)return false
+ const p=choose(rates)
+ if(Date.now()>=game.t)return false
+ game.locked[key]={at,input,source,r:rates,b:p.best.slice(0,2),e:p.exact.slice(0,2),...flags}
+ return true
+}
+const info=m=>({id:m.id,t:Date.parse(m.time_utc),h:m.home_team.name,a:m.away_team.name,home:m.home_team.id,away:m.away_team.id})
+export function reconcile(previous,season,now){
+ const kept=[]
+ for(const old of previous){
+  const m=season.find(v=>v.id===old.id)
+  if(old.void||old.result){kept.push(old);continue}
+  if(!m){kept.push({...old,status:'missing'});continue}
+  const current=info(m)
+  if(current.t!==old.t||current.home!==old.home||current.away!==old.away||['postponed','cancelled','abandoned'].includes(m.status)){
+   kept.push({...old,void:true,status:'void'});continue
+  }
+  const done=m.status==='finished'&&old.t<now&&[m.score_home,m.score_away].every(g=>g!==null&&g!==''&&Number.isInteger(+g)&&+g>=0)
+  kept.push({...old,...(old.t<=now?{preview:{}}:{}),status:m.status,...(done?{result:[+m.score_home,+m.score_away]}:{})})
+ }
+ return kept
+}
+async function publish(){
+ const start=Date.now(),packs=await fixtures(),cache=await cached()
+ if(!packs.length)throw Error('Missing schedules')
+ let state={version,leagues:{}}
+ try{state=JSON.parse(await readFile('seven.json','utf8'))}catch(e){if(e.code!=='ENOENT')throw e}
+ if(state.version!==version)throw Error('Separate model archives required')
+ const odds=await Promise.all(packs.map(p=>markets(p.espn,start)))
+ const pending=packs.flatMap(p=>p.seasons[0].matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>Date.now()&&Date.parse(m.time_utc)-start<=35*60000))
+ const xis=new Map()
+ for(const m of pending){
+  try{const x=await readXI(m);if(x)xis.set(m.id,x)}catch{}
+ }
+ await enrich(packs,cache)
+ await enrich(packs,cache,true)
+ await mkdir('seven-evidence',{recursive:true})
+ for(const [index,pack] of packs.entries()){
+  const season=pack.seasons[0],now=Date.now()
+  const before=state.leagues[pack.code]?.games??[]
+  const games=reconcile(before,season.matches,now)
+  const rows=attach(history(pack,start),cache)
+  const teams=new Set(season.matches.flatMap(m=>[m.home_team.id,m.away_team.id]))
+  const contexts=codes.map(c=>context(rows,c,teams))
+  const used=new Set(contexts.flatMap(ctx=>[...ctx.sets.values()].flat().map(x=>x.r.id)))
+  const data=rows.filter(m=>used.has(m.id))
+  const observed=pack.seasons.map(s=>({at:s.at,hash:s.hash,season:s.year,league:pack.id}))
+  const inputs=data.map(r=>[r.id,cache[r.id]?.s?.at,cache[r.id]?.s?.hash,cache[r.id]?.p?.at,cache[r.id]?.p?.hash])
+  const base={version,league:pack.code,observed,data,inputs}
+  const batchHash=hash(base)
+  let evidence=[]
+  for(const m of season.matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>now&&Date.parse(m.time_utc)<now+7*day)){
+   const fixture=info(m)
+   let game=games.find(g=>g.id===m.id&&g.t===fixture.t&&!g.void)
+   if(!game){game={...fixture,status:m.status,locked:{}};games.push(game)}
+   if(game.result||Date.now()>=game.t)continue
+   const sheet=xis.get(m.id),market=joinOdds(m,odds[index])
+   const details={fixture,batchHash,market,sheet}
+   const input=hash(details)
+   const source=Math.max(...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0,sheet?.at||0)
+   let fresh=0
+   game.preview={};game.windows={};game.logos=market?.logos??game.logos;game.odds=market?.market?.length??0
+   game.lineup=sheet?'ok':game.t-start<=35*60000?'unconfirmed':'later'
+   const processRate=(key,r,flags={})=>{
+    if(!r||game.locked[key])return
+    const at=Date.now()
+    if(freeze(game,key,r,at,input,source,flags))fresh++
+    else if(game.t-at>day)game.preview[key]={r,...flags}
+   }
+   for(const ctx of contexts){
+    const res=forecasts(ctx,game.home,game.away,sheet?.xi,season.year)
+    game.windows[ctx.c]=[...res.count,...res.prev]
+    for(const [k,r] of Object.entries(res.rates))processRate(k+ctx.c,r,{prev:res.prev,...(+k>=6&&res.partial?{partial:true}:{})})
+   }
+   processRate('8',marketParams(market?.market))
+   if(fresh)evidence.push({input,details,locks:game.locked})
+   game.checked=Date.now()
+  }
+  if(evidence.length)await writeFile('seven-evidence/'+pack.code+'.enc',seal(gzipSync(JSON.stringify({base,evidence})),'seven-v2-proof'))
+  const last=rows.filter(r=>r.year===season.year).slice(0,14).map(r=>{
+   const m=season.matches.find(v=>v.id===r.id)
+   return {...info(m),result:r.g,status:'finished',locked:{}}
+  })
+  const future=games.filter(g=>g.t>now&&!g.void&&g.status==='not_started')
+  const complete=data.filter(r=>r.x?.every(Number.isFinite)).length
+  console.log('Summary',pack.code,'games',future.length,'history',data.length,'xg',complete,'xgot',data.filter(r=>r.ot?.every(Number.isFinite)).length,'markets',future.filter(g=>g.odds===5).length,'locks',future.reduce((n,g)=>n+Object.keys(g.locked).length,0))
+  state.leagues[pack.code]={at:now,year:season.year,games,last,history:data.length,xg:complete,source:pack.id}
+ }
+ state.updated=Date.now()
+ await writeFile('seven.json',JSON.stringify(state))
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)await publish()
