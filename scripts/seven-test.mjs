@@ -73,3 +73,74 @@ assert.equal(await testXI(swapped),'duplicates')
 swapped.away.starters[1].position_id=11
 assert.equal(await testXI(swapped),'keeper')
 console.log('XI checks passed')
+
+import {attach} from './seven-publish.mjs'
+import {collectKeeperProof,zeroEvidence,rule5} from './seven-keeper.mjs'
+{
+ const past={id:'m_old',h:ids[0],a:ids[1],t:now-15*86400000,g:[2,0],year:2025}
+ const raw={p:{v:structuredClone(players)},s:{v:[[1.2,1.3],[.4,0]]}}
+ raw.p.v[0][6]=null
+ const historical=i=>({...side(i),lineup_type:'standard',substitutes:[{player_id:'backup'+i,position_id:0}]})
+ const data={match_id:past.id,home_team:{id:past.h},away_team:{id:past.a},home:historical(0),away:historical(1)}
+ const cache={m_old:raw}
+ const proof=async (d=raw,body=data,match=past)=>{
+  const copy=structuredClone(d)
+  delete copy.xi5
+  const mock={m_old:copy}
+  let count=0
+  const read=async path=>{
+   count++
+   assert.equal(path,'matches/m_old/lineups')
+   return {data:body,at:now,hash:'f'.repeat(64)}
+  }
+  await collectKeeperProof([match],mock,read)
+  if(copy.xi5){
+   await collectKeeperProof([match],mock,read)
+   assert.equal(count,1)
+  }
+  return copy
+ }
+ cache.m_old=await proof()
+ const [withProof]=attach([past],cache)
+ assert.equal(withProof.keepers[0],null)
+ assert.equal(withProof.zero5[0].player,xi[0][0])
+ assert.equal(withProof.zero5[0].rule,rule5)
+ assert.equal(withProof.zero5[1],null)
+ for(const change of [
+  d=>d.p.v[0][2]=89,d=>d.p.v[0][0]='unknown',d=>d.s.v[1][1]=null,
+  d=>d.s.v[1][1]=.01,d=>d.p.v.push(['backup0',ids[0],1]),
+  d=>d.p.v[0][6]=0,d=>d.p.v[0][6]=-.17,d=>d.xi5.teams.reverse()
+ ]){
+  const copy=structuredClone(cache.m_old)
+  change(copy)
+  assert.equal(zeroEvidence(past,copy,0),null)
+ }
+ for(const change of [
+  v=>v.home.confirmed=false,v=>v.home.starters[0].subbed_out=true,
+  v=>v.home.substitutes[0].subbed_in=true,v=>v.home.starters.pop(),
+  v=>v.match_id='m_other',v=>v.away_team.id='wrong',v=>delete v.home.substitutes
+ ]){
+  const altered=structuredClone(data)
+  change(altered)
+  assert.equal(zeroEvidence(past,await proof(raw,altered),0),null)
+ }
+ assert.equal(zeroEvidence({...past,g:[2,1]},cache.m_old,0),null)
+ const away={...past,g:[0,1]},rev=structuredClone(raw)
+ rev.s.v.reverse()
+ rev.p.v[0][6]=.12
+ rev.p.v[11][6]=null
+ assert.equal(zeroEvidence(away,await proof(rev,data,away),1).player,xi[1][0])
+ for(const c of codes){
+  const calc=row=>forecasts(context(rows.map(r=>r.id===14?row:r),c,ids),...ids,xi,2026)
+  const before=calc({...withProof,zero5:undefined})
+  const after=calc(withProof)
+  const measured=calc({...withProof,zero5:undefined,keepers:[0,.12]})
+  const affected=['A15','AW','T10','T15','TW'].includes(c)
+  assert.equal(!!before.rates[5],!affected)
+  assert.ok(after.rates[5])
+  assert.deepEqual(after.rates[5],measured.rates[5])
+  assert.deepEqual(after.derived,[Number(affected),0])
+  for(const n of [1,2,3,4,6,7])assert.deepEqual(before.rates[n],after.rates[n])
+ }
+ console.log('Keeper checks passed · direct evidence, substitutions, strict coverage, all periods, model isolation')
+}

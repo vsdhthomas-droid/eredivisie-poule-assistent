@@ -81,13 +81,17 @@ function pair(ctx,ids,items,type,strong){
  }
  return [0,1].map(i=>(v[i][0]+v[1-i][1])/2*(ctx.c[0]==='A'?mu[i]/league:1))
 }
-function keeper(items){
- const kp=items.map(({r,i})=>r.keepers?.[i])
+// The lineup model uses the original keeper series, without the model 5 exception.
+function inferZero(r,i){
+ return r.keepers?.[i]==null&&r.zero5?.[i]?.minutes===90&&r.g?.[1-i]===0&&r.ot?.[1-i]===0
+}
+function keeper(items,model5=false){
+ const kp=items.map(({r,i})=>model5&&inferZero(r,i)?0:r.keepers?.[i])
  return kp.every(finite)?clamp(sum(items.map(({w},j)=>w*kp[j]))*.5,-.35,.35):null
 }
 function finishing(base,a){
  if(!base)return null
- const stats=a.map(v=>[values(v,'g'),values(v,'x'),values(v,'ot'),keeper(v)])
+ const stats=a.map(v=>[values(v,'g'),values(v,'x'),values(v,'ot'),keeper(v,true)])
  if(stats.some(([g,x,o,k])=>!g||!x||!o||!finite(k)))return null
  return stats.map(([g,x,o,k],i)=>{
   const opp=stats[1-i]
@@ -137,6 +141,7 @@ export function forecasts(ctx,h,a,xi,year){
  const add=(id,v)=>{if(v?.every(finite))out.rates[id]=v.map(x=>round(clamp(x)))}
  const x=pair(ctx,ids,items,'x',false),strength=pair(ctx,ids,items,'x',true)
  add(1,pair(ctx,ids,items,'g',false));add(2,x);add(3,pair(ctx,ids,items,'g',true));add(4,strength);add(5,finishing(x,items))
+ if(out.rates[5])out.derived=items.map(v=>v.filter(({r,i})=>inferZero(r,i)).length)
  if(xi&&x){
   const t=items.map((s,i)=>teamXI(s,xi[i]))
   if(t.every(Boolean)){

@@ -114,6 +114,7 @@ function detail(g,k){
  '<div class="bar">'+q.probs.map((v,i)=>'<span style="width:'+100*v+'%"></span>').join('')+'</div><div class="probs">'+q.probs.map((v,i)=>'<span>'+['Thuis','Gelijk','Uit'][i]+' <b>'+perc(v)+'</b></span>').join('')+'</div>'+
  '<div class="stats">'+[['Verwachte goals',q.goals.map(n=>dec(n)).join(' – ')],['Meest waarschijnlijke stand',q.mode.slice(0,2).join(' – ')+' · '+perc(q.mode[2])],['Hoogste verwachte punten',shown(q.best)+' · '+dec(q.best[2])+' pt'],['Verwachte punten bij modus',dec(q.exact[2])+' pt'],['Status',v.at?'Vastgelegd '+day(v.at)+' '+hour(v.at):'Voorlopig']].map(([l,s])=>'<div><span>'+l+'</span><b>'+s+'</b></div>').join('')+'</div>'+
  (v.prev?'<p class="muted">Uit het vorige seizoen · '+v.prev[0]+' duels thuisploeg en '+v.prev[1]+' duels uitploeg.</p>':'')+
+ (v.derived?.some(n=>n>0)?'<p class="muted">Voorkomen doelpunten · aantal afgeleide nulwaarden per ploeg (thuis / uit) '+v.derived.join(' / ')+'. Alleen bij 90 minuten voor de basiskeeper, 0,00 xGOT tegen en geen tegendoelpunten.</p>':'')+
  (v.partial?'<p>Onvolledige schotgegevens. Voor die minuten telt alleen xG.</p>':'')+
  '<details><summary>Scorekansen bekijken</summary><div class="matrix"><b>T / U</b>'+[0,1,2,3,4,5].map(x=>'<b>'+fmt(x)+'</b>').join('')+
  Array.from({length:6},(_,h)=>'<b>'+fmt(h)+'</b>'+Array.from({length:6},(_,a)=>{

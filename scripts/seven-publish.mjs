@@ -2,6 +2,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 import {pathToFileURL} from 'node:url'
 import {leagues,fixtures,cached,enrich,pitch,hash,history} from './seven-data.mjs'
+import {zeroEvidence,rule5} from './seven-keeper.mjs'
 import {seal} from './protected-data.mjs'
 import {version,codes,context,forecasts,marketParams,choose} from '../seven-core.mjs'
 const day=86400000
@@ -51,6 +52,8 @@ export function attach(rows,cache){
    const keep=t.filter(p=>Number.isFinite(p[6]))
    return keep.length&&keep.reduce((n,p)=>n+p[2],0)>=88?keep.reduce((n,p)=>n+p[6],0):null
   })
+  const zero=[0,1].map(i=>zeroEvidence(m,d,i))
+  if(zero.some(Boolean))r.zero5=zero
   r.ot=teams.map((t,i)=>d.s?.v[i][1]??(t.length>=11&&t.every(p=>p[4]!=null||p[7]===0)?t.reduce((n,p)=>n+(p[4]??0),0):null))
   return r
  })
@@ -165,7 +168,9 @@ async function publish(){
   const data=rows.filter(m=>used.has(m.id))
   const observed=pack.seasons.map(s=>({at:s.at,hash:s.hash,season:s.year,league:pack.id}))
   const inputs=data.map(r=>[r.id,cache[r.id]?.s?.at,cache[r.id]?.s?.hash,cache[r.id]?.p?.at,cache[r.id]?.p?.hash])
-  const base={version,league:pack.code,observed,data,inputs}
+  const derived=data.flatMap(r=>(r.zero5??[]).filter(Boolean))
+  if(derived.length)console.log('Keeper zeros',pack.code,derived.length)
+  const base={version,rule5,league:pack.code,observed,data,inputs}
   const batchHash=hash(base)
   let evidence=[]
   for(const m of season.matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>now&&Date.parse(m.time_utc)<now+7*day)){
@@ -176,7 +181,7 @@ async function publish(){
    const {audit,sheet}=xis.get(m.id)??{},market=joinOdds(m,odds[index])
    const details={fixture,batchHash,market,sheet,audit:audit?{...audit}:undefined}
    const input=hash(details)
-   const source=Math.max(...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0,sheet?.at||0)
+   const source=Math.max(...derived.map(z=>z.at),...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0,sheet?.at||0)
    let fresh=0
    game.preview={};game.windows={};game.logos=market?.logos??game.logos;game.odds=market?.market?.length??0
    game.lineup=sheet?'ok':game.t-start<=35*60000?'unconfirmed':'later'
@@ -193,7 +198,7 @@ async function publish(){
      audit.coverage[ctx.c]=availability(ctx,game,sheet.xi)
     }
     game.windows[ctx.c]=[...res.count,...res.prev]
-    for(const [k,r] of Object.entries(res.rates))processRate(k+ctx.c,r,{prev:res.prev,...(+k>=6&&res.partial?{partial:true}:{})})
+    for(const [k,r] of Object.entries(res.rates))processRate(k+ctx.c,r,{prev:res.prev,...(+k===5?{rule5,derived:res.derived}:{}),...(+k>=6&&res.partial?{partial:true}:{})})
    }
    processRate('8',marketParams(market?.market))
    if(fresh)evidence.push({input,details,locks:game.locked})

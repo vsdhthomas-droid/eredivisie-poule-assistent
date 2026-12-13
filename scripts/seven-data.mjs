@@ -1,5 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
+import {collectKeeperProof} from './seven-keeper.mjs'
 import {seal,unseal} from './protected-data.mjs'
 import {setTimeout as wait} from 'node:timers/promises'
 import {pathToFileURL} from 'node:url'
@@ -105,11 +106,14 @@ async function gather(m,cache,players){
  cache[key][field]={v,at:r.at,hash:r.hash}
 }
 export async function enrich(packs,cache,players=false){
+ const selected=[]
  const byLeague=packs.map(pack=>{
   const rows=history(pack,Date.now()),ids=new Set(pack.seasons[0].matches.flatMap(m=>[m.home_team.id,m.away_team.id]))
   const need=new Set()
   for(let id of ids)for(let k of ['h','a'])for(let m of rows.filter(z=>z[k]===id).slice(0,15))need.add(m.id)
-  return rows.filter(m=>need.has(m.id)&&!cache[m.id]?.[players?'p':'s'])
+  const recent=rows.filter(m=>need.has(m.id))
+  if(players)selected.push(...recent)
+  return recent.filter(m=>!cache[m.id]?.[players?'p':'s'])
  })
  const todo=[]
  for(let i=0;i<Math.max(0,...byLeague.map(v=>v.length));i++)for(const g of byLeague)if(g[i])todo.push(g[i])
@@ -121,6 +125,7 @@ export async function enrich(packs,cache,players=false){
    try{await gather(m,cache,players)}catch(e){if(++failures<=3)console.log('input skipped',e.message.slice(0,45))}
   }
  }))
+ if(players&&!halt)console.log('Keeper proof',JSON.stringify(await collectKeeperProof(selected,cache,pitch)))
  const all=Object.values(cache)
  console.log('Calls',requests,'teams',all.filter(c=>c.s?.v.every(v=>v[0]!=null)).length,'xgot',all.filter(c=>c.s?.v.every(v=>v[1]!=null)).length,'players',all.filter(c=>c.p).length,'errors',failures)
  await writeFile(path,seal(JSON.stringify(cache),purpose))
