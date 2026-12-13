@@ -1,0 +1,20 @@
+name: Bzzoiro cross-provider history diagnosis
+on:
+  push:
+    branches: [diagnose/bzzoiro-v21-20261213]
+    paths: ['.github/workflows/bzzoiro-identity-history.yml', 'scripts/bzzoiro-identity-history-probe.mjs']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/bzzoiro-identity-history-probe.mjs
+        env:
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
