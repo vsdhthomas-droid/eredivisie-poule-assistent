@@ -1,0 +1,21 @@
+name: Bzzoiro reserve-source regression
+on:
+  push:
+    branches: [diagnose/bzzoiro-v21-20261213]
+    paths: ['.github/workflows/bzzoiro-reserve-probe.yml', 'scripts/bzzoiro-reserve-probe.mjs']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/seven-test.mjs
+      - run: node scripts/seven-ranking-test.mjs
+      - run: node scripts/bzzoiro-reserve-probe.mjs --probe
+        env:
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
