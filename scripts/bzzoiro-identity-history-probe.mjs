@@ -79,7 +79,7 @@ function lineupNames(bl,e){
   const team=x.team_id??x.team?.id
   if(team===e.home_team_id)side='h'
   else if(team===e.away_team_id)side='a'
-  const id=x.player_id??x.player?.id??(Number.isSafeInteger(x.player)?x.player:null)
+  const id=x.player_id??x.player?.id??(Number.isSafeInteger(x.player)?x.player:null)??(Object.hasOwn(x,'position')&&Object.hasOwn(x,'jersey_number')?x.id:null)
   const n=bName(x)
   if(Number.isSafeInteger(id)&&n&&side){
    const key=playerKey(side,n)
@@ -88,6 +88,7 @@ function lineupNames(bl,e){
   }
   for(const [k,v] of Object.entries(x))visit(v,k==='home'?'h':k==='away'?'a':side)
  }
+ if(bl.lineups?.home?.team_id!==e.home_team_id||bl.lineups?.away?.team_id!==e.away_team_id)return new Map()
  visit(bl.lineups)
  for(const id of conflicts)byId.delete(id)
  return byId
