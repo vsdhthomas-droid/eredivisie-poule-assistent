@@ -7,19 +7,23 @@ Op het startscherm kun je kiezen tussen de Eredivisie, Bundesliga, Premier Leagu
 - **Wedstrijden** toont de volgende zeven dagen en recente eindstanden. De hele wedstrijdkaart opent de vergelijking, de 1X2-kansen, de scorematrix en bij vastgelegde keuzes het bronmoment en de invoerhash.
 - **Vergelijk** toont alle 57 uitvoeringen per wedstrijd. A gebruikt alle competitieduels van het team, T alleen thuis voor de thuisclub en uit voor de uitclub. In W krijgen drie blokken van vijf van nieuw naar oud 50%, 30% en 20%. Het vorige seizoen vult alleen dezelfde competitie aan. Bij onvoldoende duels, ook na promotie, ontbreekt die uitvoering.
 - **Modellen** beschrijft de acht methoden. Voor 1 t/m 7 gelden A5/A10/A15/AW en T5/T10/T15/TW. Pure Odds staat los van deze periodes. De omzetting van de marktkansen naar scorekansen gebruikt een Poisson-verdeling, iteratief afgestemd op beide markten. Model 6 en 7 gebruiken team-xGA in duels waarin de speler speelde als benadering voor verdedigen. Dat is geen meting van de individuele bijdrage per actie. Alleen twee overeenkomende bevestigde opstellingen binnen 35 minuten voor aftrap zijn geldig.
-- **Ranking** telt per methode de bewaarde keuzes en gerealiseerde 5+-punten op. De eerste geldige keuze in de laatste 24 uur wordt vastgelegd. De meest waarschijnlijke letterlijke stand en de keuze met de hoogste verwachte punten gebruiken dezelfde verdeling. Eerdere voorvertoningen blijven buiten de telling. Een ontbrekende keuze kost geen punten. Gelijke dekking neemt het snijvlak van alle uitvoeringen met ten minste één beoordeelde keuze.
+- **Ranking** telt per methode de bewaarde keuzes en gerealiseerde 5+-punten op. De eerste geldige keuze in de laatste 24 uur wordt vastgelegd. De meest waarschijnlijke letterlijke stand en de keuze met de hoogste verwachte punten gebruiken dezelfde verdeling. Eerdere voorvertoningen blijven buiten de telling. Een ontbrekende keuze kost geen punten. Alleen afgeronde duels met geldige, tijdige keuzes van alle 57 uitvoeringen tellen mee. De groep blijft vast, ook als een model nog geen enkele geldige keuze heeft. Incomplete wedstrijden blijven beschikbaar onder Wedstrijden.
+
+### Controle van 13 december 2026
+
+Beide versies accepteren bij bevestigde opstellingen een leeg type of exact `standard`. Een voorspeld of onbekend type blokkeert de invoer. Twee overeenkomende controles met 22 unieke spelers en één keeper per team zijn vereist. Bij [Mainz–Freiburg](https://github.com/vsdhthomas-droid/eredivisie-poule-assistent/actions/runs/49120925053) slaagden beide controles vóór de aftrap. De aanpassing startte de run. Daarmee is de tijdigheid van het vaste schema nog niet aangetoond. Er waren 39 van 57 keuzes en het duel telt dus niet mee. De eerdere ontbrekende keuzes zijn niet aangevuld.
 
 ### Gegevens en controle
 
 PitchAPI levert het programma, de uitslagen, wedstrijd- en spelersstatistieken en bevestigde opstellingen. ESPN levert beschikbare logo’s en 1X2 plus over/under 2,5. Koppeling vereist dezelfde aftrap en beide teams. De controles in `seven.yml` zijn afhankelijk van de starttijd van GitHub Actions en van bronbeschikbaarheid. Elke competitie vermeldt het laatste ophaalmoment. `seven.json` bevat de openbare modeluitvoer. Broninvoer voor vastgelegde keuzes blijft versleuteld in de bijbehorende run, met een bewaartermijn van maximaal 90 dagen.
 
-Lokale controles zonder externe verzoeken omvatten `node scripts/seven-test.mjs`, `node scripts/smoke.mjs`, `node scripts/lineup-test.mjs` en `node scripts/lineup-feed-test.mjs`. Controleer bij de eerste nieuwe definitieve uitslagen of dekking en punten overeenkomen met de bewaarde keuzes. De nieuwe ranking drukt geen conclusie uit over de eerdere schaduwtest.
+Lokale controles zonder externe verzoeken omvatten `node scripts/seven-ranking-test.mjs`, `node scripts/classic-comparison-test.mjs`, `node scripts/seven-test.mjs`, `node scripts/smoke.mjs`, `node scripts/lineup-test.mjs` en `node scripts/lineup-feed-test.mjs`. Controleer bij de eerste nieuwe definitieve uitslagen of dekking en punten overeenkomen met de bewaarde keuzes. De nieuwe ranking drukt geen conclusie uit over de eerdere schaduwtest.
 
 ## Klassieke app
 
 ## Opstellingenmodel
 
-Kies **Opstellingenmodel** bij Wedstrijden om een aparte prognose te zien. De bestaande automatische modelkeuze verandert niet. De score maximaliseert verwachte poulepunten met de actieve 5+/6+-regel. Er is geen 90/10-correctie. De algemene ranking blijft vergelijkbaar; de specifieke ranking onder **Ranking** toont dekking, punten per duel en een vergelijking per referentiemodel op dezelfde duels.
+Kies **Opstellingenmodel** bij Wedstrijden om een aparte prognose te zien. De automatische keuze gebruikt de gezamenlijke ranking van volledig gedekte wedstrijden en kiest uit de beschikbare referentiemodellen. De score maximaliseert verwachte poulepunten met de actieve 5+/6+-regel. Er is geen 90/10-correctie. De klassieke ranking, de grafiek, het weekrapport en de modelvergelijking gebruiken dezelfde elf vooraf vastgelegde referenties uit het onafhankelijke archief plus het Opstellingenmodel. De bronbestanden en de afzonderlijke schaduwtest blijven intact.
 
 ### Bevroren gegevens invoeren (versie 1)
 
