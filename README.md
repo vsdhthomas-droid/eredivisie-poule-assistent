@@ -1,4 +1,22 @@
 # eredivisie-poule-assistent
+
+## Poule Assistent 2.0 · 13 december 2026
+
+Op het startscherm kun je kiezen tussen de Eredivisie, Bundesliga, Premier League, Championship, La Liga, Serie A en Ligue 1. De laatst gekozen competitie blijft op dit apparaat staan. Via **Klassiek** (`?classic=1`) bereik je de bestaande app. De oude elf referenties en hun archief, gewichten, opstellingen en schaduwtest staan apart van de 2.0-ranking.
+
+- **Wedstrijden** toont de volgende zeven dagen en recente eindstanden. De hele wedstrijdkaart opent de vergelijking, de 1X2-kansen, de scorematrix en bij vastgelegde keuzes het bronmoment en de invoerhash.
+- **Vergelijk** toont alle 57 uitvoeringen per wedstrijd. A gebruikt alle competitieduels van het team, T alleen thuis voor de thuisclub en uit voor de uitclub. In W krijgen drie blokken van vijf van nieuw naar oud 50%, 30% en 20%. Het vorige seizoen vult alleen dezelfde competitie aan. Bij onvoldoende duels, ook na promotie, ontbreekt die uitvoering.
+- **Modellen** beschrijft de acht methoden. Voor 1 t/m 7 gelden A5/A10/A15/AW en T5/T10/T15/TW. Pure Odds staat los van deze periodes. De omzetting van de marktkansen naar scorekansen gebruikt een Poisson-verdeling, iteratief afgestemd op beide markten. Model 6 en 7 gebruiken team-xGA in duels waarin de speler speelde als benadering voor verdedigen. Dat is geen meting van de individuele bijdrage per actie. Alleen twee overeenkomende bevestigde opstellingen binnen 35 minuten voor aftrap zijn geldig.
+- **Ranking** telt per methode de bewaarde keuzes en gerealiseerde 5+-punten op. De eerste geldige keuze in de laatste 24 uur wordt vastgelegd. De meest waarschijnlijke letterlijke stand en de keuze met de hoogste verwachte punten gebruiken dezelfde verdeling. Eerdere voorvertoningen blijven buiten de telling. Een ontbrekende keuze kost geen punten. Gelijke dekking neemt het snijvlak van alle uitvoeringen met ten minste één beoordeelde keuze.
+
+### Gegevens en controle
+
+PitchAPI levert het programma, de uitslagen, wedstrijd- en spelersstatistieken en bevestigde opstellingen. ESPN levert beschikbare logo’s en 1X2 plus over/under 2,5. Koppeling vereist dezelfde aftrap en beide teams. De controles in `seven.yml` zijn afhankelijk van de starttijd van GitHub Actions en van bronbeschikbaarheid. Elke competitie vermeldt het laatste ophaalmoment. `seven.json` bevat de openbare modeluitvoer. Broninvoer voor vastgelegde keuzes blijft versleuteld in de bijbehorende run, met een bewaartermijn van maximaal 90 dagen.
+
+Lokale controles zonder externe verzoeken omvatten `node scripts/seven-test.mjs`, `node scripts/smoke.mjs`, `node scripts/lineup-test.mjs` en `node scripts/lineup-feed-test.mjs`. Controleer bij de eerste nieuwe definitieve uitslagen of dekking en punten overeenkomen met de bewaarde keuzes. De nieuwe ranking drukt geen conclusie uit over de eerdere schaduwtest.
+
+## Klassieke app
+
 ## Opstellingenmodel
 
 Kies **Opstellingenmodel** bij Wedstrijden om een aparte prognose te zien. De bestaande automatische modelkeuze verandert niet. De score maximaliseert verwachte poulepunten met de actieve 5+/6+-regel. Er is geen 90/10-correctie. De algemene ranking blijft vergelijkbaar; de specifieke ranking onder **Ranking** toont dekking, punten per duel en een vergelijking per referentiemodel op dezelfde duels.

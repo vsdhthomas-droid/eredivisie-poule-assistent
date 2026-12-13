@@ -1,0 +1,235 @@
+import {version,codes,models,keys,keyFor,choose,shown,fmt,size} from './seven-core.mjs'
+import {lineupPoints} from './lineup-model.mjs'
+const leagues={nl:['Eredivisie','Nederland'],de:['Bundesliga','Duitsland'],en:['Premier League','Engeland'],ch:['Championship','Engeland'],es:['La Liga','Spanje'],it:['Serie A','Italië'],fr:['Ligue 1','Frankrijk']}
+const icons={
+ games:'M3 5h18v15H3z M3 10h18 M8 3v4 M16 3v4 M8 15h1 M14 15h1',
+ compare:'M4 20v-8h4v8z M10 20V4h4v16z M16 20V8h4v12z',
+ rank:'M7 3h10v6a5 5 0 0 1-10 0z M7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5 M12 14v6 M8 20h8',
+ info:'M12 3a9 9 0 1 1-9 9 9 9 0 0 1 9-9 M12 11v5 M12 7v.5',
+ refresh:'M20 5v6h-6 M4 19v-6h6 M20 11a8 8 0 0 0-14-4 M4 13a8 8 0 0 0 14 4',
+ arrow:'M9 5l7 7-7 7',close:'M5 5l14 14 M19 5L5 19',down:'M6 9l6 6 6-6',
+ copy:'M9 9h11v12H9z M5 15H3V3h11v2'}
+const icon=(name)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>'
+const host=document.getElementById('v2'),shadow=host.attachShadow({mode:'open'}),root=document.createElement('div')
+shadow.innerHTML='<link rel="stylesheet" href="./seven.css">'
+shadow.appendChild(root)
+const $=q=>root.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,v=>'&#'+v.charCodeAt(0)+';')
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('pa2.'+k))??d}catch{return d}}
+const write=(k,v)=>{try{localStorage.setItem('pa2.'+k,JSON.stringify(v))}catch{}}
+let state=read('feed',null),cached=!!state,problem='',busy=false
+let league=read('league','nl'),model=read('model',1),code=read('code','A10'),method=read('method','b'),tab='games',view='next',rankScope='league',rankFilter='common',selected=0
+if(!Object.hasOwn(leagues,league))league='nl'
+if(!models[model-1])model=1
+if(!codes.includes(code))code='A10'
+if(!['b','e'].includes(method))method='b'
+const label={b:'Poulepunten',e:'Exacte stand'},tabs={games:'Wedstrijden',compare:'Vergelijk',rank:'Ranking',info:'Modellen'}
+const stamp=(t,opts)=>new Date(t).toLocaleString('nl-NL',{timeZone:'Europe/Amsterdam',...opts})
+const hour=t=>stamp(t,{hour:'2-digit',minute:'2-digit'}),day=t=>stamp(t,{day:'numeric',month:'short'}),date=t=>stamp(t,{weekday:'long',day:'numeric',month:'long'})
+const dec=(n,k=2)=>n.toFixed(k).replace('.',','),perc=n=>dec(n*100,1)+'%'
+const memory=new Map()
+function calc(row){
+ const k=row.r.join()
+ if(!memory.has(k)){if(memory.size>600)memory.clear();memory.set(k,choose(row.r))}
+ return memory.get(k)
+}
+const pick=out=>method==='b'?out.best:out.exact
+const key=()=>keyFor(model,code),leagueData=()=>state?.leagues?.[league]
+function lock(g,k){let q=g.locked?.[k];return q&&q.at<g.t&&q.source<=q.at?q:null}
+function row(g,k){return lock(g,k)||(g.t>Date.now()&&g.status==='not_started'?g.preview?.[k]:null)}
+const games=()=>leagueData()?.games||[]
+function group(){
+ const live=games().filter(g=>!g.void&&g.status!=='missing')
+ const next=live.filter(g=>g.t>Date.now()&&g.status==='not_started').sort((a,b)=>a.t-b.t)
+ const played=live.filter(g=>g.t<=Date.now()||g.result)
+ for(let g of leagueData()?.last||[])if(!played.some(m=>m.id===g.id))played.push(g)
+ return {next,played:played.sort((a,b)=>b.t-a.t)}
+}
+function reason(g,k){
+ const n=+k[0],c=k.slice(1)
+ if(g.t<=Date.now()||g.result)return 'Geen tijdige keuze'
+ if(n===8)return g.odds===3?'Over/under 2,5 ontbreekt':'Geen volledige odds'
+ const totals=g.windows?.[c]
+ if(totals&&Math.min(...totals.slice(0,2))<size(c))return 'Te weinig duels ('+totals.slice(0,2).join(' / ')+')'
+ if(n>=6)return g.lineup==='later'?'Basiself rond '+hour(g.t-1800000):g.lineup!=='ok'?'Wacht op beide basiselftallen':'Onvolledige spelersdata'
+ if(n===5)return 'Schot- of keepersdata ontbreken'
+ return 'Onvolledige brongegevens'
+}
+const segment=(type,opts,val)=>'<div class="seg">'+opts.map(([k,n])=>'<button data-'+type+'="'+k+'" aria-pressed="'+(k===val)+'">'+n+'</button>').join('')+'</div>'
+const select=(field,items,current,title)=>'<label class="select"><select aria-label="'+title+'" data-field="'+field+'">'+items.map(([k,s])=>'<option value="'+k+'" '+(String(current)===String(k)?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>'+icon('down')+'</label>'
+const modelsSelect=()=>select('model',models.map(([s],i)=>[i+1,(i+1)+' · '+s]),model,'Model')
+const methods=()=>segment('method',Object.entries(label),method)
+function period(){
+ return segment('scope',[['A','Alle duels'],['T','Thuis / uit']],code[0])+segment('size',[['5','5'],['10','10'],['15','15'],['W','50/30/20']],code.slice(1))
+}
+function filters(){
+ return '<div class="filters">'+modelsSelect()+(model===8?'<div class="muted hint">Alleen 1X2 en over/under 2,5. Geen periode nodig.</div>':period())+methods()+'</div>'
+}
+function crest(g,i){
+ let url=g.logos?.[i],name=i?g.a:g.h
+ let id=[...name].reduce((a,c)=>a+c.charCodeAt(0),11)
+ return '<span class="crest" style="--h:'+id%360+'"><span>'+esc(name.replace(/^(FC |SC |AC |AS )/i,'').slice(0,2).toUpperCase())+'</span>'+
+ (url&&/^https:\/\/a\.espncdn\.com\//.test(url)?'<img alt="" src="'+esc(url)+'" loading="lazy">':'')+'</span>'
+}
+function card(g,i){
+ const k=key(),v=row(g,k),f=v?pick(calc(v)):null,result=g.result,p=result||f,locked=lock(g,k)
+ const line=result?(locked?'Keuze '+shown(f)+' · '+lineupPoints(5,...f.slice(0,2),...result)+' pt':'Geen tijdige keuze'):g.t<=Date.now()?'Wacht op eindstand':!f?reason(g,k):locked?'Vastgelegd · '+hour(locked.at):'Voorlopig'
+ return '<button class="card" data-open="'+i+'"><div class="time">'+(result?'EIND':hour(g.t))+'</div><div class="teams">'+[g.h,g.a].map((s,j)=>'<div>'+crest(g,j)+'<span>'+esc(s)+'</span><b>'+(result?result[j]:f?fmt(f[j]):'–')+'</b></div>').join('')+'</div>'+icon('arrow')+
+ '<div class="caption"><span class="'+(locked?'green':'')+'">'+line+'</span>'+(v&&!result&&g.t>Date.now()?'<span>'+dec(f[2])+' verw. pt</span>':'')+'</div></button>'
+}
+let current=[]
+function schedule(){
+ const {next,played}=group()
+ current=view==='next'?next:played
+ let last='',html=segment('view',[['next','Komend · '+next.length],['played','Gespeeld · '+played.length]],view)
+ const skipped=games().filter(g=>g.void||g.status==='missing')
+ if(skipped.length)html+='<details><summary>Uitgesteld of ontbrekend · '+skipped.length+'</summary>'+skipped.map(g=>'<p>'+esc(g.h)+' – '+esc(g.a)+' · '+day(g.t)+' · '+(g.void?'Gewijzigd of vervallen':'Ontbreekt bij de bron')+'</p>').join('')+'<small>Deze duels zijn uitgesloten van de ranking.</small></details>'
+ if(!current.length)return html+'<div class="blank">'+(!leagueData()?'Deze competitie heeft nog geen gegevens.':view==='next'?'Geen geplande duels in de komende zeven dagen.':'Geen gespeelde duels beschikbaar.')+'</div>'
+ let n=current.filter(g=>row(g,key())).length
+ html+='<div class="meta"><span>'+n+' van '+current.length+' met keuze</span>'+(n&&view==='next'?'<button data-copy="1">'+icon('copy')+' Kopieer</button>':'')+'</div>'
+ for(let [i,g] of current.entries()){
+  if(last!==date(g.t)){if(last)html+='</div>';last=date(g.t);html+='<h3>'+last+'</h3><div class="grid">'}
+  html+=card(g,i)
+ }
+ return html+'</div><small>Alle tijden zijn Nederlands. Tik op een wedstrijd voor de kansen en modelvergelijking.</small>'
+}
+function detail(g,k){
+ const v=row(g,k)
+ if(!v)return '<div class="blank">'+reason(g,k)+'</div>'
+ const q=calc(v),p=pick(q),points=g.result?lineupPoints(5,...p.slice(0,2),...g.result):null
+ return '<div class="focus"><small>'+models[+k[0]-1][0]+' · '+(k.slice(1)||'markt')+'</small><div class="number">'+shown(p)+'</div><div>'+label[method]+' · '+dec(p[2])+' verwachte punten</div>'+
+ (points!=null?'<p>Eindstand '+g.result.join(' – ')+' · '+points+' pt</p>':'')+'</div>'+
+ '<div class="bar">'+q.probs.map((v,i)=>'<span style="width:'+100*v+'%"></span>').join('')+'</div><div class="probs">'+q.probs.map((v,i)=>'<span>'+['Thuis','Gelijk','Uit'][i]+' <b>'+perc(v)+'</b></span>').join('')+'</div>'+
+ '<div class="stats">'+[['Verwachte goals',q.goals.map(n=>dec(n)).join(' – ')],['Meest waarschijnlijke stand',q.mode.slice(0,2).join(' – ')+' · '+perc(q.mode[2])],['Hoogste verwachte punten',shown(q.best)+' · '+dec(q.best[2])+' pt'],['Verwachte punten bij modus',dec(q.exact[2])+' pt'],['Status',v.at?'Vastgelegd '+day(v.at)+' '+hour(v.at):'Voorlopig']].map(([l,s])=>'<div><span>'+l+'</span><b>'+s+'</b></div>').join('')+'</div>'+
+ (v.prev?'<p class="muted">Uit het vorige seizoen · '+v.prev[0]+' duels thuisploeg en '+v.prev[1]+' duels uitploeg.</p>':'')+
+ (v.partial?'<p>Onvolledige schotgegevens. Voor die minuten telt alleen xG.</p>':'')+
+ '<details><summary>Scorekansen bekijken</summary><div class="matrix"><b>T / U</b>'+[0,1,2,3,4,5].map(x=>'<b>'+fmt(x)+'</b>').join('')+
+ Array.from({length:6},(_,h)=>'<b>'+fmt(h)+'</b>'+Array.from({length:6},(_,a)=>{
+ let prob=q.cells.reduce((n,[x,y,z])=>n+(Math.min(5,x)===h&&Math.min(5,y)===a?z:0),0)
+ return '<span style="background:rgba(60,221,167,'+Math.min(.6,prob*4)+')">'+dec(prob*100,1)+'</span>'
+ }).join('')).join('')+'</div><small>Percentages · thuis in de rijen, uit in de kolommen. Voor de puntentelling blijven de afzonderlijke uitslagen boven vijf behouden.</small></details>'+
+ (v.input?'<details><summary>Bewijs vóór aftrap</summary><p>Bronmoment '+day(v.source)+' '+hour(v.source)+' · Aftrap '+day(g.t)+' '+hour(g.t)+' · v'+version+'</p><small>SHA-256 van de invoer</small><code>'+esc(v.input)+'</code></details>':'')
+}
+function comparison(g){
+ let all=keys.filter(k=>row(g,k)).length
+ return '<h3>Alle modellen · '+all+' / 57</h3><div class="compare">'+models.map(([name],i)=>{
+  let ks=i===7?['8']:codes.map(c=>keyFor(i+1,c))
+  return '<div><b>'+(i+1)+' · '+name+'</b><div class="variants">'+ks.map(k=>{
+    const v=row(g,k),q=v?pick(calc(v)):null
+    return '<button data-variant="'+k+'" aria-pressed="'+(k===key())+'"><small>'+(k.slice(1)||'Markt')+'</small>'+(q?shown(q):'–')+(g.result&&q?'<small>'+lineupPoints(5,q[0],q[1],...g.result)+' pt</small>':'')+'</button>'
+  }).join('')+'</div>'}).join('')+'</div>'
+}
+function match(g){
+ return '<h2>'+esc(g.h)+' – '+esc(g.a)+'</h2><p class="muted">'+date(g.t)+' · '+hour(g.t)+(g.result?' · Eindstand '+g.result.join(' – '):'')+'</p>'+methods()+detail(g,key())+comparison(g)
+}
+function compare(){
+ const {next,played}=group()
+ current=[...next,...played.filter(v=>Object.keys(v.locked||{}).length)]
+ if(selected>=current.length)selected=0
+ return !current.length?'<div class="blank">Geen vergelijkbare wedstrijden.</div>':select('selected',current.map((g,i)=>[i,day(g.t)+' · '+g.h+' – '+g.a]),selected,'Wedstrijd')+match(current[selected])
+}
+function ranking(){
+ let pools=Object.entries(state.leagues).filter(([id])=>rankScope==='all'||id===league)
+ const all=pools.flatMap(([id,p])=>p.games.filter(g=>!g.void&&g.result).map(g=>({...g,idLeague:id})))
+ const covered=keys.filter(k=>all.some(g=>lock(g,k)))
+ const common=all.filter(g=>covered.every(k=>lock(g,k)))
+ let rows=covered.map(k=>{
+  const data=(rankFilter==='common'?common:all).filter(g=>lock(g,k))
+  let totals={},pts=0,exact=0,draws=0
+  for(const g of data){
+   const q=lock(g,k)[method],p=lineupPoints(5,q[0],q[1],...g.result)
+   pts+=p;exact+=Number(p===10);draws+=Number(q[0]===q[1])
+   const o=totals[g.idLeague]??={s:0,n:0};o.s+=p;o.n++
+  }
+  let rates=Object.values(totals).map(t=>t.s/t.n)
+  return {k,pts,exact,draws,n:data.length,per:data.length?pts/data.length:0,macro:rates.length?rates.reduce((a,b)=>a+b)/rates.length:0}
+ }).sort((a,b)=>b.per-a.per||b.n-a.n)
+ return '<h2>Ranking 2.0</h2>'+segment('rank',[['league',leagues[league][0]],['all','Alle competities']],rankScope)+methods()+
+ segment('filter',[['common','Gelijke dekking'],['coverage','Alle beschikbare']],rankFilter)+
+ '<p class="muted">'+common.length+' gezamenlijke wedstrijden · '+all.length+' afgerond sinds de start van 2.0 · '+covered.length+'/57 uitvoeringen met een score.</p>'+
+ (!rows.length||rankFilter==='common'&&!common.length?'<div class="blank">'+(!covered.length?'De ranking begint zodra een vooraf vastgelegde voorspelling een officiële eindstand heeft.':'Nog geen gezamenlijke duels voor alle beschikbare uitvoeringen. Kies Alle beschikbare voor de afzonderlijke resultaten.')+'</div>':
+ '<div class="sheet">'+rows.map((r,i)=>'<div class="rank"><strong>'+(i+1)+'</strong><div><b>'+models[+r.k[0]-1][0]+' · '+(r.k.slice(1)||'Markt')+'</b><small>'+r.pts+' pt · '+r.n+'/'+all.length+' duels · '+r.exact+'× 10 pt · '+r.draws+' gelijk voorspeld'+(rankScope==='all'?' · gem. over competities '+dec(r.macro):'')+'</small></div><b>'+dec(r.per)+'<small>pt/duel</small></b></div>').join('')+'</div>')+
+ '<small>Gelijke dekking gebruikt alleen de duels die alle opgenomen uitvoeringen hebben voorspeld. Bij afzonderlijke dekking kunnen de duels verschillen. 5+ telt volgens de bestaande pouleregel.</small>'
+}
+function info(){
+ return '<h2>De acht modellen</h2><p>7 modellen × 8 uitvoeringen en één onafhankelijk oddsmodel. Kies een model om de wedstrijden te bekijken.</p><div class="compare">'+models.map(([name,desc],i)=>'<button data-model="'+(i+1)+'"><b>'+(i+1)+' · '+name+'</b><small>'+desc+'</small></button>').join('')+'</div>'+
+ '<h3>Periodes</h3><p>A gebruikt alle competitieduels. T gebruikt alleen thuisduels van de thuisclub en uitduels van de uitclub. Kies 5, 10 of 15 wedstrijden. Bij W wegen de laatste vijf voor 50% mee, de vijf daarvoor voor 30% en de oudste vijf voor 20%.</p>'+
+ '<p>Bij te weinig wedstrijden vullen we aan uit het vorige seizoen van dezelfde competitie. Is dat onvoldoende, dan blijft de keuze open. Bij A corrigeren we voor thuisvoordeel. Bij T zit de locatie in de selectie.</p>'+
+ '<h3>Van kansen naar punten</h3><p>Exacte stand kiest de waarschijnlijkste afzonderlijke uitslag. Poulepunten kiest de stand met de hoogste verwachte opbrengst onder 0/4/6/10 en de 5+-regel. Voorlopige keuzes tellen niet mee. De eerste geldige keuze binnen 24 uur voor aftrap wordt vastgelegd. De opstellingsmodellen vereisen twee bevestigde elftallen in de laatste 35 minuten.</p>'+
+ '<p>De competitiegegevens komen van PitchAPI, odds van ESPN. Beschikbaarheid kan per wedstrijd verschillen. De klassieke app bevat de oorspronkelijke modellen, instellingen en schaduwtest.</p><a class="classic" href="?classic=1">Klassieke app openen →</a>'
+}
+const leaguePicker=()=>'<div class="league"><div class="field"><div></div></div><small>Competitie</small>'+select('league',Object.entries(leagues).map(([id,[n,c]])=>[id,n+' · '+c]),league,'Competitie')+'<span>'+leagues[league][1]+' · '+(leagueData()?leagueData().year+'/'+String(leagueData().year+1).slice(-2):'Laden')+'</span></div>'
+function render(){
+ let ld=leagueData(),last=ld?.at,stale=last&&Date.now()-last>90*60000
+ let content=tab==='info'?info():!state?'<div class="blank">'+(problem?'Wedstrijdgegevens niet bereikbaar. Probeer opnieuw.':'Wedstrijden laden…')+'</div>':tab==='rank'?ranking():tab==='compare'?compare():filters()+schedule()
+ root.innerHTML='<main><header><img src="./icon.svg" width="36" height="36" alt=""><b>Poule Assistent</b><a href="?classic=1">Klassiek</a><button data-refresh="1" aria-label="Ververs" '+(busy?'disabled':'')+'>'+icon('refresh')+'</button></header>'+
+ leaguePicker()+'<div class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(problem?' · '+problem:'')+'</div>'+content+
+ '<footer>Gemaakt door Thomas van Santen de Hoog · v'+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
+ const opt=$('[data-field=league] option:checked')
+ if(opt)opt.textContent=leagues[league][0]
+ root.querySelectorAll('.crest img').forEach(im=>im.onerror=()=>im.remove())
+}
+let opened=null
+function open(g){
+ opened=g
+ let dlg=$('dialog')
+ dlg.innerHTML='<button data-close="1" aria-label="Sluiten">'+icon('close')+'</button>'+match(g)
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0
+ dlg.onclose=()=>{opened=null;render()}
+}
+function change(){
+ for(let [k,v] of Object.entries({league,code,model,method}))write(k,v)
+ if(opened)open(opened);else render()
+}
+root.addEventListener('change',ev=>{
+ const name=ev.target.dataset.field,v=ev.target.value
+ if(name==='league'){league=v;selected=0;rankScope='league'}
+ if(name==='model')model=+v
+ if(name==='selected')selected=+v
+ change()
+})
+root.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.close){$('dialog').close();return}
+ if(d.refresh){await refresh();return}
+ if(d.open!=null){open(current[+d.open]);return}
+ if(d.copy){
+  const txt=current.flatMap(g=>{const v=row(g,key());return v?[g.h+' – '+g.a+'  '+shown(pick(calc(v)))]:[]}).join('\n')
+  try{await navigator.clipboard.writeText(txt);b.textContent='Gekopieerd'}catch{window.prompt('Kopieer de voorspellingen',txt)}
+  return
+ }
+ if(d.tab){tab=d.tab;window.scrollTo(0,0)}
+ if(d.model){model=+d.model;tab='games';window.scrollTo(0,0)}
+ if(d.variant){model=+d.variant[0];code=d.variant.slice(1)||code;if(!opened)window.scrollTo(0,0)}
+ if(d.scope)code=d.scope+code.slice(1)
+ if(d.size)code=code[0]+d.size
+ if(d.method)method=d.method
+ if(d.view)view=d.view
+ if(d.rank)rankScope=d.rank
+ if(d.filter)rankFilter=d.filter
+ change()
+})
+async function refresh(){
+ if(busy||opened)return
+ busy=true
+ if($('[data-refresh]'))$('[data-refresh]').disabled=true
+ let loaded=false
+ for(const prefix of ['./','https://raw.githubusercontent.com/vsdhthomas-droid/eredivisie-poule-assistent/main/']){
+  try{
+   const r=await fetch(prefix+'seven.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)})
+   if(!r.ok)continue
+   const d=await r.json()
+   if(d.version!==version||!d.leagues||!d.updated||d.updated<(state?.updated||0))continue
+   state=d;write('feed',state);cached=false;problem='';loaded=true
+   if(Date.now()-d.updated<2*60000)break
+  }catch{}
+ }
+ if(!loaded)problem='Verversen mislukt'
+ busy=false
+ if(!opened)render()
+}
+render()
+refresh()
+setInterval(()=>{if(!document.hidden&&!opened)refresh()},120000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!opened)refresh()})
