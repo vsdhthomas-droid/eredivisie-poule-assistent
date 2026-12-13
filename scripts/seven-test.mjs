@@ -140,7 +140,12 @@ import {collectKeeperProof,zeroEvidence,rule5} from './seven-keeper.mjs'
   assert.ok(after.rates[5])
   assert.deepEqual(after.rates[5],measured.rates[5])
   assert.deepEqual(after.derived,[Number(affected),0])
-  for(const n of [1,2,3,4,6,7])assert.deepEqual(before.rates[n],after.rates[n])
+  for(const n of [1,2,3,4,6])assert.deepEqual(before.rates[n],after.rates[n])
+  assert.equal(!!before.rates[7],!affected)
+  assert.ok(after.rates[7])
+  assert.deepEqual(after.rates[7],measured.rates[7])
+  const invalid=calc({...withProof,ot:[1.3,.01]})
+  if(affected)assert.equal(invalid.rates[7],undefined)
  }
- console.log('Keeper checks passed · direct evidence, substitutions, strict coverage, all periods, model isolation')
+ console.log('Keeper checks passed · direct evidence, substitutions, strict coverage, all periods, model 7 verified zero parity; other models unchanged')
 }
