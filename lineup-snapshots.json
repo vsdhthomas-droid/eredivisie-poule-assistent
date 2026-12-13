@@ -126,6 +126,39 @@
           "observedAt": "2026-12-12T17:32:49.207Z"
         }
       ]
+    },
+    {
+      "kind": "forecast",
+      "version": "lineups-v1",
+      "match": "AZ Alkmaar|Nijmegen|2026-12-13",
+      "scheduledKickoff": "2026-12-13T15:45:00.000Z",
+      "recordedAt": "2026-12-13T15:14:33.963Z",
+      "homeXg": 2.2779288195848113,
+      "awayXg": 1.356074055553671,
+      "coverage": {
+        "home": 10,
+        "away": 7,
+        "complete": 15,
+        "keepers": 1
+      },
+      "evidenceSha256": "542ee6205aa4d2192b07e6d9cfd552fa00a508eca89379fd3b753f29d5cb58cb",
+      "sources": [
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_1IbtoV/lineups",
+          "observedAt": "2026-12-13T15:14:33.962Z",
+          "sha256": "335d00bfb2462c9918724d7fb13343ad3e18e37983a607bba4a79d30dd86f446"
+        },
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_1oJmMv/shots",
+          "observedAt": "2026-12-13T15:14:27.200Z",
+          "sha256": "cdb840f0785a71f9f50744f3b8f334deca92f2c502205bc4e574c964e36b547a"
+        },
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_4GYonl/shots",
+          "observedAt": "2026-12-13T15:14:33.635Z",
+          "sha256": "c20ce11a925ff461883ee529becacc8ab65cf1a2c1bc141d8317934cee43ae77"
+        }
+      ]
     }
   ],
   "checks": {
