@@ -8,7 +8,7 @@ const list=x=>Array.isArray(x)?x:Array.isArray(x?.results)?x.results:[]
 const fin=x=>typeof x==='number'&&Number.isFinite(x)
 const time=x=>typeof x==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x)?Date.parse(x):NaN
 const label=s=>String(s??'').replace(/[^\p{L}\p{N} .&'-]/gu,'').slice(0,60)
-const aliases=[['AZ Alkmaar','AZ'],['NEC Nijmegen','NEC'],['ADO Den Haag','ADO'],['Bayern München','Bayern Munich'],['Werder Bremen','SV Werder Bremen'],['Bayer Leverkusen','Bayer 04 Leverkusen'],['Eintracht Frankfurt','Eintracht Frankfurt'],['Willem II','Willem 2','Willem II Tilburg'],['Telstar','SC Telstar'],['Sevilla','Sevilla FC'],['Racing Santander','Racing de Santander','Real Racing Club'],['Barcelona','FC Barcelona'],['Real Sociedad','Real Sociedad de Fútbol']].map(g=>g.map(norm))
+const aliases=[['AZ Alkmaar','AZ'],['NEC Nijmegen','NEC'],['ADO Den Haag','ADO'],['Bayern München','Bayern Munich','FC Bayern München'],['Werder Bremen','SV Werder Bremen'],['Bayer Leverkusen','Bayer 04 Leverkusen'],['Eintracht Frankfurt','Eintracht Frankfurt'],['Willem II','Willem 2','Willem II Tilburg'],['Telstar','SC Telstar'],['Sevilla','Sevilla FC'],['Racing Santander','Racing de Santander','Real Racing Club'],['Barcelona','FC Barcelona'],['Real Sociedad','Real Sociedad de Fútbol']].map(g=>g.map(norm))
 const club=x=>aliases.find(g=>g.includes(norm(x)))?.[0]??norm(x)
 const eventName=(e,s)=>name(e?.[s+'_team'])??e?.[s+'_team_name']
 const exactTeam=(a,b)=>!!norm(a)&&club(a)===club(b)
@@ -68,6 +68,28 @@ function playerRows(x){
 const pName=r=>name(r?.player)??r?.player_name
 const bName=r=>name(r?.player)??r?.player_name??r?.name
 const playerKey=(s,n)=>norm(n)?s+'|'+norm(n):null
+function lineupNames(bl,e){
+ const byId=new Map(), conflicts=new Set()
+ if(bl?.lineup_status!=='confirmed'||bl?.beta!==false||bl?.event_id!==e.id)return byId
+ function visit(x,side=null){
+  if(!x||typeof x!=='object')return
+  if(Array.isArray(x)){for(const v of x)visit(v,side);return}
+  const team=x.team_id??x.team?.id
+  if(team===e.home_team_id)side='h'
+  else if(team===e.away_team_id)side='a'
+  const id=x.player_id??x.player?.id
+  const n=bName(x)
+  if(Number.isSafeInteger(id)&&n&&side){
+   const key=playerKey(side,n)
+   if(byId.has(id)&&byId.get(id)!==key)conflicts.add(id)
+   byId.set(id,key)
+  }
+  for(const [k,v] of Object.entries(x))visit(v,k==='home'?'h':k==='away'?'a':side)
+ }
+ visit(bl.lineups)
+ for(const id of conflicts)byId.delete(id)
+ return byId
+}
 function uniquePairs(a,b){
  const map=(rows)=>{const m=new Map();for(const r of rows){if(!r.key)continue;const l=m.get(r.key)??[];l.push(r);m.set(r.key,l)}return m}
  const x=map(a),y=map(b)
@@ -105,11 +127,17 @@ async function historical(){
   const pside=r=>r.team_id===m.home_team.id?'h':r.team_id===m.away_team.id?'a':null
   const bside=r=>r.team_id===e.home_team_id?'h':r.team_id===e.away_team_id?'a':null
   const pa=pr.map(r=>({key:pside(r)&&playerKey(pside(r),pName(r)),r}))
-  const ba=br.map(r=>({key:bside(r)&&playerKey(bside(r),bName(r)),r}))
+  const ids=lineupNames(bl,e)
+  const ba=br.map(r=>{const key=ids.get(r.player_id);return {key:key?.startsWith(bside(r)+'|')?key:null,r}})
+  console.log('LINEUP MAP',day,JSON.stringify({namedIds:ids.size,shape:Object.keys(bl?.lineups??{}),homeKeys:Object.keys(bl?.lineups?.home??{}),awayKeys:Object.keys(bl?.lineups?.away??{})}))
   const pairs=uniquePairs(pa,ba)
   const res={day,pitchPlayed:pr.length,bzzPlayed:br.length,exactUniqueNamePairs:pairs.length,pitchNameAvailable:pa.filter(v=>v.key).length,bzzNameAvailable:ba.filter(v=>v.key).length}
   console.log('HISTORICAL',JSON.stringify(res))
   console.log('SCHEMA',JSON.stringify({pitchPlayer:Object.keys(pr[0]?.player??{}),bzzPlayer:Object.keys(br[0]??{}),pitchXI:Object.keys(pl??{}),bzzXI:Object.keys(bl??{}),bzzRowNameKeys:Object.keys(br[0]?.player??{}),bzzHome:Object.keys(bl?.home??{}),pitchHome:Object.keys(pl?.home??{})}))
+  const confirmed=pl?.home?.confirmed===true&&pl?.away?.confirmed===true&&bl?.lineup_status==='confirmed'
+  const pKeepers=new Set([...(pl?.home?.starters??[]),...(pl?.away?.starters??[])].filter(r=>r.position_id===11).map(r=>r.player_id))
+  const keeperPairs=pairs.filter(([a])=>pKeepers.has(a.r.player?.id))
+  console.log('STARTER KEEPER MATCH',day,JSON.stringify({confirmed,pitchStartingKeepers:pKeepers.size,paired:keeperPairs.length,primaryMissingReserveNonzero:keeperPairs.filter(([a,b])=>!fin(pm(a.r,'goals_prevented'))&&fin(b.r.goals_prevented)&&b.r.goals_prevented!==0).length,bothNumeric:keeperPairs.filter(([a,b])=>fin(pm(a.r,'goals_prevented'))&&fin(b.r.goals_prevented)).length}))
   for(const k of ['minutes_played','expected_goals','expected_goals_on_target','goals_prevented','goals','total_shots']){
    const pv=pairs.map(([a])=>pm(a.r,k)??(k==='expected_goals_on_target'?pm(a.r,'expected_goals_on_target_variant'):null))
    const bv=pairs.map(([,b])=>b.r[k])
