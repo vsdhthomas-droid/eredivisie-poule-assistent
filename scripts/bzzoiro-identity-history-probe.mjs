@@ -66,9 +66,11 @@ function playerRows(x){
  return []
 }
 const pName=r=>name(r?.player)??r?.player_name
-const bName=r=>name(r?.player)??r?.player_name??r?.name
+const bName=r=>name(r?.player)??r?.player_name??r?.name??r?.full_name??r?.player_full_name??r?.display_name??r?.short_name??r?.player_short_name
 const playerKey=(s,n)=>norm(n)?s+'|'+norm(n):null
 function lineupNames(bl,e){
+ const one=bl?.lineups?.home?.players?.[0]
+ console.log('LINEUP STRUCTURE',JSON.stringify({confirmed:bl?.lineup_status==='confirmed',betaIsFalse:bl?.beta===false,eventIdMatch:bl?.event_id===e.id,homeIdMatch:bl?.lineups?.home?.team_id===e.home_team_id,playerKeys:Object.keys(one??{}),nestedPlayerKeys:Object.keys(typeof one?.player==='object'?one.player??{}:{}),idType:typeof one?.player_id,playerType:typeof one?.player,nameType:typeof bName(one)}))
  const byId=new Map(), conflicts=new Set()
  if(bl?.lineup_status!=='confirmed'||bl?.beta!==false||bl?.event_id!==e.id)return byId
  function visit(x,side=null){
@@ -77,7 +79,7 @@ function lineupNames(bl,e){
   const team=x.team_id??x.team?.id
   if(team===e.home_team_id)side='h'
   else if(team===e.away_team_id)side='a'
-  const id=x.player_id??x.player?.id
+  const id=x.player_id??x.player?.id??(Number.isSafeInteger(x.player)?x.player:null)
   const n=bName(x)
   if(Number.isSafeInteger(id)&&n&&side){
    const key=playerKey(side,n)
@@ -146,6 +148,6 @@ async function historical(){
   console.log('KEEPER INPUT',day,JSON.stringify({pitchPlayersNumeric:pr.filter(r=>fin(pm(r,'goals_prevented'))).length,bzzPlayersNumeric:br.filter(r=>fin(r.goals_prevented)).length,bzzPlayersNonzero:br.filter(r=>fin(r.goals_prevented)&&r.goals_prevented!==0).length,bzzAbove90:br.filter(r=>r.minutes_played>90).length,pitchConfirmed:pl?.home?.confirmed===true&&pl?.away?.confirmed===true,bzzConfirmed:bl?.lineup_status==='confirmed'}))
  }
 }
-await upcoming()
+if(process.argv.includes('--odds'))await upcoming()
 await historical()
 console.log('REQUESTS',calls,'of 30; no writes or predictions')
