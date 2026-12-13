@@ -1,0 +1,33 @@
+name: Check AZ-NEC goalkeeper inputs
+on:
+  push:
+    branches: ['diagnose/model5-az-nec-20261213']
+    paths:
+      - '.github/workflows/diagnose-model5.yml'
+      - 'scripts/diagnose-model5.mjs'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    if: github.repository == 'vsdhthomas-droid/eredivisie-poule-assistent' && github.ref == 'refs/heads/diagnose/model5-az-nec-20261213'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: seven-proof-49108581212-1
+          run-id: 49108581212
+          github-token: ${{ github.token }}
+          path: proof
+      - name: Check frozen windows and inspect only missing keeper fields
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          SEVEN_LIMIT: 15
+        run: node scripts/diagnose-model5.mjs
