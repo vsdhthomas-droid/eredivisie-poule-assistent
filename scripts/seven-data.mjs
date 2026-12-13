@@ -37,10 +37,11 @@ export async function fixtures(){
  const now=new Date(),yr=now.getUTCFullYear()-(now.getUTCMonth()<6?1:0)
  for(const [code,name,country,espn,rounds] of leagues){
   const found=list.filter(l=>norm(l.name)===norm(name))
-  const candidates=found.filter(l=>norm(l.country?.name??l.country??l.country_name)===norm(country))
+  const countries={nl:['nl','nld','ned'],de:['de','deu','ger'],en:['uk','gb','eng','gbr','gbeng'],ch:['uk','gb','eng','gbr','gbeng'],es:['es','esp'],it:['it','ita'],fr:['fr','fra']}
+  const candidates=found.filter(l=>countries[code].includes(norm(l.country_code))||norm(l.country?.name??l.country??l.country_name)===norm(country))
   const id=(candidates.length===1?candidates[0]:found.length===1?found[0]:null)?.id
   if(!valid(id)){
-   console.log(code,'unmapped',found.length,JSON.stringify(found.map(l=>[l.name,l.country?.name??l.country??l.country_name,l.id])).slice(0,320),Object.keys(list[0]||{}))
+   console.log(code,'unmapped',found.length,JSON.stringify(found.map(l=>[l.name,l.country_code,l.id])).slice(0,320),Object.keys(list[0]||{}))
    continue
   }
   try{
