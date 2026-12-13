@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T23:45:27.345Z",
+  "updated": "2026-12-13T01:00:39.303Z",
   "predictions": [
     {
       "h": "PSV Eindhoven",
@@ -14,7 +14,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-12T23:45:27.345Z",
+      "generated": "2026-12-13T01:00:39.303Z",
       "threshold5": {
         "a": 2,
         "b": 0,
@@ -206,7 +206,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-12T23:45:27.345Z"
+      "researchGenerated": "2026-12-13T01:00:39.303Z"
     },
     {
       "h": "Groningen",
@@ -221,7 +221,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-12T23:45:27.345Z",
+      "generated": "2026-12-13T01:00:39.303Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -413,7 +413,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-12T23:45:27.345Z"
+      "researchGenerated": "2026-12-13T01:00:39.303Z"
     },
     {
       "h": "Willem II",
@@ -430,7 +430,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-12T23:45:27.345Z",
+      "generated": "2026-12-13T01:00:39.303Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -622,7 +622,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-12T23:45:27.345Z"
+      "researchGenerated": "2026-12-13T01:00:39.303Z"
     },
     {
       "h": "AZ Alkmaar",
@@ -637,7 +637,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-12T23:45:27.345Z",
+      "generated": "2026-12-13T01:00:39.303Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -829,7 +829,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-12T23:45:27.345Z"
+      "researchGenerated": "2026-12-13T01:00:39.303Z"
     },
     {
       "h": "Ajax",
@@ -844,7 +844,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-12T23:45:27.345Z",
+      "generated": "2026-12-13T01:00:39.303Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1036,7 +1036,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-12T23:45:27.345Z"
+      "researchGenerated": "2026-12-13T01:00:39.303Z"
     }
   ],
   "archive": [

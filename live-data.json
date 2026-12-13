@@ -1,51 +1,7 @@
 {
-  "updated": "2026-12-12T23:45:27.345Z",
+  "updated": "2026-12-13T01:00:39.303Z",
   "source": "ESPN",
   "matches": [
-    {
-      "h": "Willem II",
-      "a": "Feyenoord",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/156.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
-      "date": 1796484600000,
-      "done": true,
-      "x": 1,
-      "y": 0,
-      "market": null
-    },
-    {
-      "h": "Sparta Rotterdam",
-      "a": "Nijmegen",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
-      "date": 1796492700000,
-      "done": true,
-      "x": 0,
-      "y": 3,
-      "market": null
-    },
-    {
-      "h": "AZ Alkmaar",
-      "a": "PSV Eindhoven",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
-      "date": 1796497200000,
-      "done": true,
-      "x": 1,
-      "y": 2,
-      "market": null
-    },
-    {
-      "h": "For Sittard",
-      "a": "Zwolle",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
-      "date": 1796500800000,
-      "done": true,
-      "x": 0,
-      "y": 0,
-      "market": null
-    },
     {
       "h": "Heerenveen",
       "a": "Cambuur",
@@ -199,6 +155,17 @@
         6,
         7
       ]
+    },
+    {
+      "h": "Telstar",
+      "a": "Willem II",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/156.png",
+      "date": 1797620400000,
+      "done": false,
+      "x": null,
+      "y": null,
+      "market": null
     }
   ]
 }
