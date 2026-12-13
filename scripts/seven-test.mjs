@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {codes,context,forecasts,keys,choose,windowOf,marketParams} from '../seven-core.mjs'
-import {freeze,starters,reconcile,joinOdds} from './seven-publish.mjs'
+import {freeze,starters,reconcile,joinOdds,readXI} from './seven-publish.mjs'
 import {lineupPoints} from '../lineup-model.mjs'
 const ids=['Alpha','Bravo'],now=Date.now(),xi=ids.map(t=>Array.from({length:11},(_,i)=>t+i))
 const players=xi.flatMap((list,t)=>list.map((id,i)=>[id,ids[t],90,.14,.12,0,i?null:.12,1]))
@@ -43,3 +43,29 @@ assert.ok(starters(sheet,m))
 sheet.home.confirmed=false
 assert.equal(starters(sheet,m),null)
 console.log('Model checks passed · 57 variants, periods, market, XI, scoring, time guards')
+const testXI=async (...items)=>{
+ let n=0
+ const {audit,sheet:confirmed}=await readXI(m,async()=>{
+  const data=items[n++]
+  if(!data)throw Error('status 429')
+  return {data,at:Date.now(),hash:'test'+n}
+ })
+ assert.equal(!!confirmed,audit.status==='ok')
+ assert.equal(n,items.length)
+ return audit.status
+}
+assert.equal(await testXI(sheet),'unconfirmed')
+sheet.home.confirmed=true
+assert.equal(await testXI(sheet,sheet),'ok')
+assert.equal(await testXI({...sheet,match_id:2}),'identity')
+assert.equal(await testXI({...sheet,home:{...sheet.home,lineup_type:'predicted'}}),'unconfirmed')
+assert.equal(await testXI({...sheet,away:{...sheet.away,starters:[]}}),'incomplete')
+assert.equal(await testXI(sheet,null),'http_429')
+const swapped=structuredClone(sheet)
+swapped.away.starters[1].player_id='changed'
+assert.equal(await testXI(sheet,swapped),'changed')
+swapped.away.starters[1].player_id=sheet.home.starters[0].player_id
+assert.equal(await testXI(swapped),'duplicates')
+swapped.away.starters[1].position_id=11
+assert.equal(await testXI(swapped),'keeper')
+console.log('XI checks passed')

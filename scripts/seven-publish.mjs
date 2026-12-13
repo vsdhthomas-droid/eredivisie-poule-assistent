@@ -67,13 +67,37 @@ export function starters(sheet,m){
  }
  return ids.flat().every(Boolean)&&new Set(ids.flat()).size===22?ids:null
 }
-async function readXI(m){
- let r=await pitch('matches/'+m.id+'/lineups')
- let xi=starters(r.data,m)
- if(!xi)return null
- const second=await pitch('matches/'+m.id+'/lineups')
- if(JSON.stringify(starters(second.data,m))!==JSON.stringify(xi))return null
- return {xi,at:second.at,hashes:[r.hash,second.hash]}
+export function inspectXI(data,m){
+ const sides=['home','away'].map(k=>{
+  const side=data?.[k],players=Array.isArray(side?.starters)?side.starters:[]
+  return {confirmed:side?.confirmed===true,predicted:!!side?.lineup_type,n:players.length,keepers:players.filter(p=>p?.position_id===11).length}
+ })
+ let status=data?.match_id!==m.id||['home','away'].some(k=>data?.[k+'_team']?.id!==m[k+'_team'].id)?'identity':
+  sides.some(s=>!s.confirmed||s.predicted)?'unconfirmed':sides.some(s=>s.n!==11)?'incomplete':
+  sides.some(s=>s.keepers!==1)?'keeper':starters(data,m)?'ok':'duplicates'
+ return {status,sides}
+}
+export async function readXI(m,read=pitch){
+ const audit={run:process.env.GITHUB_RUN_ID||null,event:process.env.GITHUB_EVENT_NAME||'offline',attempt:process.env.GITHUB_RUN_ATTEMPT||'1',checks:[],at:Date.now()}
+ const result=(status,sheet)=>({audit:{...audit,status,at:Date.now()},sheet})
+ let xi
+ try{
+  for(let i=0;i<2;i++){
+   if(Date.now()>=Date.parse(m.time_utc))return result('late')
+   const r=await read('matches/'+m.id+'/lineups')
+   const check=inspectXI(r.data,m)
+   audit.checks.push({...check,at:r.at,hash:r.hash})
+   if(r.at>=Date.parse(m.time_utc))return result('late')
+   if(check.status!=='ok')return result(check.status)
+   const ids=starters(r.data,m)
+   if(i===1&&JSON.stringify(ids)!==JSON.stringify(xi))return result('changed')
+   xi=ids
+  }
+  return result('ok',{xi,at:audit.checks[1].at,hashes:audit.checks.map(c=>c.hash)})
+ }catch(e){
+  const msg=e?.message||''
+  return result(msg==='budget'?'budget':/^status [0-9]{3}$/.test(msg)?'http_'+msg.slice(-3):'source')
+ }
 }
 export function freeze(game,key,rates,at,input,source,flags={}){
  if(game.locked[key]||game.t<=at||game.t-at>day||!rates?.every(Number.isFinite)||source>at)return false
@@ -108,7 +132,9 @@ async function publish(){
  const pending=packs.flatMap(p=>p.seasons[0].matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>Date.now()&&Date.parse(m.time_utc)-start<=35*60000))
  const xis=new Map()
  for(const m of pending){
-  try{const x=await readXI(m);if(x)xis.set(m.id,x)}catch{}
+  const check=await readXI(m)
+  xis.set(m.id,check)
+  console.log('XI check',m.id,check.audit.event,check.audit.status,new Date(check.audit.at).toISOString(),JSON.stringify(check.audit.checks.map(c=>c.sides.map(s=>[s.confirmed,s.n,s.keepers,s.predicted]))))
  }
  await enrich(packs,cache)
  await enrich(packs,cache,true)
@@ -132,8 +158,8 @@ async function publish(){
    let game=games.find(g=>g.id===m.id&&g.t===fixture.t&&!g.void)
    if(!game){game={...fixture,status:m.status,locked:{}};games.push(game)}
    if(game.result||Date.now()>=game.t)continue
-   const sheet=xis.get(m.id),market=joinOdds(m,odds[index])
-   const details={fixture,batchHash,market,sheet}
+   const {audit,sheet}=xis.get(m.id)??{},market=joinOdds(m,odds[index])
+   const details={fixture,batchHash,market,sheet,audit}
    const input=hash(details)
    const source=Math.max(...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0,sheet?.at||0)
    let fresh=0
@@ -152,6 +178,13 @@ async function publish(){
    }
    processRate('8',marketParams(market?.market))
    if(fresh)evidence.push({input,details,locks:game.locked})
+   if(audit&&Date.now()<game.t){
+    const recorded=Object.keys(game.locked).filter(k=>/^[67]/.test(k))
+    const added=recorded.filter(k=>game.locked[k].input===input)
+    game.xiChecks??=[]
+    game.xiChecks.push({...audit,recorded,added})
+    console.log('XI output',m.id,'new',added.length,'total',recorded.length,'of 16')
+   }
    game.checked=Date.now()
   }
   if(evidence.length)await writeFile('seven-evidence/'+pack.code+'.enc',seal(gzipSync(JSON.stringify({base,evidence})),'seven-v2-proof'))
