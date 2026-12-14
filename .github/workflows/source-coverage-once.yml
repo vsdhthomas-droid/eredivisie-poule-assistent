@@ -1,0 +1,31 @@
+name: Seven leagues - one-time source coverage audit
+on:
+  push:
+    branches: ['diagnose/source-coverage-20261214']
+    paths: ['.github/workflows/source-coverage-once.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.repository == 'vsdhthomas-droid/eredivisie-poule-assistent' && github.run_attempt == 1 && github.event.before == '8509d58c406c35abd37b7ebe65efb10204b50fd5'
+    timeout-minutes: 12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Verify fixed sample and script without provider access
+        run: |
+          echo "6bd364a65c218b0142a73eab3c17cf357a791c4134b2829848cfbf70f41a0366  research/source-coverage.mjs" | sha256sum --check
+          node --check research/source-coverage.mjs
+          node research/source-coverage.mjs
+      - name: Aggregate only - no predictions or saved provider responses
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          API_FOOTBALL_API_KEY: ${{ secrets.API_FOOTBALL_API_KEY }}
+        run: node --permission --allow-fs-read=./research/source-coverage.mjs --allow-fs-read=./seven.json research/source-coverage.mjs 2>/dev/null
