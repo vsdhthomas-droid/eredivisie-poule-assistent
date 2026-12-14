@@ -1,0 +1,64 @@
+name: P09 AZ-NEC one-time read-only replay
+on:
+  push:
+    branches: ['diagnose/p09-az-nec-20261214']
+    paths: ['.github/workflows/p09-az-nec-once.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: github.repository == 'vsdhthomas-droid/eredivisie-poule-assistent' && github.run_attempt == 1 && github.event.before == '8d8c9fa5c13b277054c91cf5413601b26c7bc377'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Validate code and test read-only isolation before accessing private input
+        run: |
+          set -euo pipefail
+          echo "28f562b86fc92f66c5b9f9f9f32c1c6bfcbe378beae604e651f292955a67a072  research/p09-az-nec.py" | sha256sum --check
+          python3 -I research/p09-az-nec.py
+          python3 -I offline/checks/isolate.py guard
+      - name: Restore exactly the encrypted run cache, no prefix fallback and no save
+        id: frozen
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: seven-cache.enc
+          key: seven-history-v2-49126033285-1
+          fail-on-cache-miss: true
+      - name: Stage only pinned encrypted evidence and verified pre-kickoff record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXACT: ${{ steps.frozen.outputs.cache-hit }}
+          MATCHED: ${{ steps.frozen.outputs.cache-matched-key }}
+        run: |
+          set -euo pipefail
+          test "$EXACT" = true
+          test "$MATCHED" = seven-history-v2-49126033285-1
+          test -f seven-cache.enc && test ! -L seven-cache.enc
+          mv seven-cache.enc offline/input/cache.enc
+          gh api repos/vsdhthomas-droid/eredivisie-poule-assistent/actions/artifacts/16680998500/zip > "$RUNNER_TEMP/proof.zip"
+          echo "a3b1fb0be56501c12f2f5a72bcd6a43df1b62f604dd636c7e7b3a515cd4d01fc  $RUNNER_TEMP/proof.zip" | sha256sum --check
+          python3 -I - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path
+          import os
+          with ZipFile(Path(os.environ['RUNNER_TEMP'])/'proof.zip') as z:
+              hits=[e for e in z.infolist() if e.filename=='nl.enc']
+              if len(hits)!=1 or not 0<hits[0].file_size<100000000: raise SystemExit('invalid evidence')
+              Path('offline/input/nl.enc').write_bytes(z.read(hits[0]))
+          PY
+          gh api -H 'Accept: application/vnd.github.raw+json' 'repos/vsdhthomas-droid/eredivisie-poule-assistent/contents/seven.json?ref=21d45de5a3ef53ebf737bc9de4fef036d4a5574f' > offline/input/feed
+          test "$(git hash-object offline/input/feed)" = ccd897637013f33da4e717d058a39ccce3066c24
+      - name: One isolated historical comparison, counts only
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          set -euo pipefail
+          ulimit -c 0
+          python3 -I offline/checks/isolate.py measure 2>/dev/null
