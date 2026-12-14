@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T22:28:34.226Z",
+  "updated": "2026-12-14T23:53:47.830Z",
   "predictions": [
     {
       "h": "Telstar",
@@ -16,7 +16,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-14T22:28:34.226Z",
+      "generated": "2026-12-14T23:53:47.830Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -208,7 +208,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-14T22:28:34.226Z"
+      "researchGenerated": "2026-12-14T23:53:47.830Z"
     },
     {
       "h": "Excelsior",
@@ -223,7 +223,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-14T22:28:34.226Z",
+      "generated": "2026-12-14T23:53:47.830Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -415,7 +415,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-14T22:28:34.226Z"
+      "researchGenerated": "2026-12-14T23:53:47.830Z"
     },
     {
       "h": "For Sittard",
@@ -432,7 +432,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-14T22:28:34.226Z",
+      "generated": "2026-12-14T23:53:47.830Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -624,7 +624,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-14T22:28:34.226Z"
+      "researchGenerated": "2026-12-14T23:53:47.830Z"
     },
     {
       "h": "Utrecht",
@@ -639,7 +639,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-14T22:28:34.226Z",
+      "generated": "2026-12-14T23:53:47.830Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -802,13 +802,13 @@
         "xg120": {
           "5": {
             "a": 2,
-            "b": 2
+            "b": 1
           },
           "6": {
             "a": 2,
-            "b": 2
+            "b": 1
           },
-          "coverage": 0.8791705556554954
+          "coverage": 0.9397012064701863
         },
         "fixedEnsemble": {
           "5": {
@@ -831,7 +831,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-14T22:28:34.226Z"
+      "researchGenerated": "2026-12-14T23:53:47.830Z"
     }
   ],
   "archive": [
