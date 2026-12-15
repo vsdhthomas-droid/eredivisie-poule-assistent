@@ -48,24 +48,29 @@ function group(){
  return {next,played:played.sort((a,b)=>b.t-a.t)}
 }
 function reason(g,k){
- const n=+k[0],c=k.slice(1)
- if(g.t<=Date.now()||g.result)return 'Geen tijdige keuze'
- if(n===8)return g.odds===3?'Over/under 2,5 ontbreekt':'Geen volledige odds'
+ const n=+k[0],c=k.slice(1),past=g.t<=Date.now()||!!g.result
+ const missing=past?'Geen tijdige keuze':'Onvoldoende gegevens'
+ if(n===8)return g.odds===3?'Over/under 2,5 ontbreekt':past?'Geen tijdige oddskeuze':'Geen volledige odds'
  const totals=g.windows?.[c]
- if(totals&&Math.min(...totals.slice(0,2))<size(c))return 'Te weinig duels ('+totals.slice(0,2).join(' / ')+')'
- if(n>=6){
+ if(totals?.slice(0,2).length===2&&totals.slice(0,2).every(Number.isInteger)&&Math.min(...totals.slice(0,2))<size(c))
+  return 'Te weinig duels ('+totals.slice(0,2).join(' / ')+')'
+ if(n===6||n===7){
   const check=g.xiChecks?.at(-1)
-  if(g.lineup==='later')return g.t-Date.now()<=35*60000?'Wacht op opstellingscontrole':'Basiself rond '+hour(g.t-1800000)
-  if(check?.status==='type_conflict')return 'Type opstelling afgewezen'
-  if(check?.status==='changed')return 'Opstelling gewijzigd'
-  if(check&& !['ok','unconfirmed'].includes(check.status))return 'Controle niet geslaagd'
-  if(g.lineup!=='ok')return 'Wacht op beide basiselftallen'
-  const coverage=check?.coverage?.[c]
-  if(coverage?.some(s=>s.usable<10))return 'Basiself bevestigd · te weinig spelersdata'
-  return 'Basiself bevestigd · onvolledige statistieken'
+  if(!check)return past?'Geen opstellingscontrole vastgelegd':g.t-Date.now()<=35*60000?'Wacht op opstellingscontrole':'Controlevenster vanaf '+hour(g.t-35*60000)
+  if(check.status==='type_conflict')return 'Type opstelling afgewezen'
+  if(check.status==='changed')return 'Opstelling gewijzigd'
+  if(check.status==='unconfirmed')return past?'Laatste controle zonder twee bevestigde basiselftallen':'Wacht op beide basiselftallen'
+  if(check.status!=='ok')return 'Opstellingscontrole niet geslaagd'
+  const coverage=check.coverage?.[c]
+  if(Array.isArray(coverage)){
+   if(coverage.some(s=>s?.missingGames>0))return 'Basiself bevestigd · spelershistorie ontbreekt'
+   if(coverage.some(s=>s?.keeper===false))return 'Basiself bevestigd · gegevens van de basiskeeper ontbreken'
+   if(coverage.some(s=>Number.isInteger(s?.usable)&&s.usable<10))return 'Basiself bevestigd · te weinig gegevens over veldspelers'
+  }
+  return 'Basiself bevestigd · '+missing.toLowerCase()
  }
- if(n===5)return 'Schot- of keepersdata ontbreken'
- return 'Onvolledige brongegevens'
+ if(n===5&&!past)return 'Onvoldoende schot- of keepersgegevens'
+ return missing
 }
 const segment=(type,opts,val)=>'<div class="seg">'+opts.map(([k,n])=>'<button data-'+type+'="'+k+'" aria-pressed="'+(k===val)+'">'+n+'</button>').join('')+'</div>'
 const select=(field,items,current,title)=>'<label class="select"><select aria-label="'+title+'" data-field="'+field+'">'+items.map(([k,s])=>'<option value="'+k+'" '+(String(current)===String(k)?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>'+icon('down')+'</label>'
@@ -93,7 +98,7 @@ let current=[]
 function schedule(){
  const {next,played}=group()
  current=view==='next'?next:played
- let last='',html=segment('view',[['next','Komend · '+next.length],['played','Gespeeld · '+played.length]],view)
+ let last='',html=segment('view',[['next','Komend · '+next.length],['played','Archief · '+played.length]],view)
  const skipped=games().filter(g=>g.void||g.status==='missing')
  if(skipped.length)html+='<details><summary>Uitgesteld of ontbrekend · '+skipped.length+'</summary>'+skipped.map(g=>'<p>'+esc(g.h)+' – '+esc(g.a)+' · '+day(g.t)+' · '+(g.void?'Gewijzigd of vervallen':'Ontbreekt bij de bron')+'</p>').join('')+'<small>Deze duels zijn uitgesloten van de ranking.</small></details>'
  if(!current.length)return html+'<div class="blank">'+(!leagueData()?'Deze competitie heeft nog geen gegevens.':view==='next'?'Geen geplande duels in de komende zeven dagen.':'Geen gespeelde duels beschikbaar.')+'</div>'
@@ -125,20 +130,23 @@ function detail(g,k){
 }
 function archiveDetail(g){
  const v=lock(g,key())
- return v?'<div class="focus"><small>'+models[model-1][0]+' · '+(model===8?'Markt':code)+'</small><div class="number">'+shown(v[method])+'</div><small>Vastgelegd '+day(v.at)+' '+hour(v.at)+'</small></div>':'<div class="blank">Geen tijdige keuze</div>'
+ return v?'<div class="focus"><small>'+models[model-1][0]+' · '+(model===8?'Markt':code)+'</small><div class="number">'+shown(v[method])+'</div><small>Vastgelegd '+day(v.at)+' '+hour(v.at)+'</small></div>':'<div class="blank">'+reason(g,key())+'</div>'
 }
 function comparison(g){
- let all=keys.filter(k=>row(g,k)).length
- return '<h3>Alle modellen · '+all+' / 57</h3><div class="compare">'+models.map(([name],i)=>{
+ let all=keys.filter(k=>row(g,k)).length,previews=all-countLocks(g)
+ return '<h3>Alle modellen</h3>'+(previews?'<p class="muted">'+previews+' voorlopig. Deze keuzes tellen nog niet mee.</p>':'')+'<div class="compare">'+models.map(([name],i)=>{
   let ks=i===7?['8']:codes.map(c=>keyFor(i+1,c))
-  return '<div><b>'+(i+1)+' · '+name+'</b><div class="variants">'+ks.map(k=>{
+  return '<div><b>'+(i+1)+' · '+name+'</b><small>Vastgelegd · '+ks.filter(k=>lock(g,k)).length+'/'+ks.length+'</small><div class="variants">'+ks.map(k=>{
     const v=row(g,k),q=v?.at?v[method]:v?pick(calc(v),v):null
     return '<button data-variant="'+k+'" aria-pressed="'+(k===key())+'"><small>'+(k.slice(1)||'Markt')+'</small>'+(q?shown(q):'–')+(eligible(g)&&q?'<small>'+lineupPoints(5,q[0],q[1],...g.result)+' pt</small>':'')+'</button>'
-  }).join('')+'</div>'}).join('')+'</div>'
+  }).join('')+'</div></div>'}).join('')+'</div>'
 }
 function match(g){
  const excluded=g.t<=Date.now()&&!eligible(g)
- const info=excluded?'<p class="muted">'+(g.result?'Buiten de ranking':'Nog niet beoordeeld')+' · '+countLocks(g)+'/57 tijdige keuzes. Alleen de vastgelegde voorspellingen zijn zichtbaar.</p>':''
+ const status=eligible(g)?'Telt mee':g.result?'Buiten de ranking':excluded?'Wacht op eindstand':'Voor de aftrap'
+ const check=g.xiChecks?.at(-1)
+ const at=Number.isSafeInteger(check?.at)&&check.at<g.t?' · Laatste opstellingscontrole om '+hour(check.at):''
+ const info='<p class="muted" data-coverage>'+status+' · '+countLocks(g)+'/57 tijdig vastgelegd'+at+'</p>'
  return '<h2>'+esc(g.h)+' – '+esc(g.a)+'</h2><p class="muted">'+date(g.t)+' · '+hour(g.t)+(g.result?' · Eindstand '+g.result.join(' – '):'')+'</p>'+info+methods()+(excluded?archiveDetail(g):detail(g,key()))+comparison(g)
 }
 function compare(){
@@ -147,12 +155,18 @@ function compare(){
  if(selected>=current.length)selected=0
  return !current.length?'<div class="blank">Nog geen wedstrijd met 57 van de 57 vastgelegde keuzes. Losse voorspellingen staan bij Wedstrijden.</div>':select('selected',current.map((g,i)=>[i,day(g.t)+' · '+g.h+' – '+g.a]),selected,'Wedstrijd')+match(current[selected])
 }
+function emptyRanking(all){
+ const best=all.reduce((max,g)=>Math.max(max,countLocks(g)),0)
+ return '<div class="blank"><b>Nog geen ranking</b><p>'+
+  (all.length?'Bij het meest complete duel zijn '+best+' van de 57 keuzes tijdig vastgelegd.':'Er zijn nog geen afgeronde duels in deze selectie.')+
+  '</p>Een duel telt pas mee als alle 57 keuzes vóór de aftrap zijn vastgelegd en de eindstand bekend is. Een ontbrekende keuze kost geen punten.</div>'
+}
 function ranking(){
  let pools=Object.entries(state.leagues).filter(([id])=>rankScope==='all'||id===league)
  const {rows,all,common}=results(pools,method)
- return '<h2>Ranking 2.0</h2>'+segment('rank',[['league',leagues[league][0]],['all','Alle competities']],rankScope)+methods()+
+ return '<h2>Ranking 2.1</h2>'+segment('rank',[['league',leagues[league][0]],['all','Alle competities']],rankScope)+methods()+
  '<p class="muted">'+common.length+' van '+all.length+' afgeronde duels tellen mee · '+(all.length-common.length)+' uitgesloten.</p>'+
- (!rows.length?'<div class="blank">Nog geen afgerond duel met alle 57 voorspellingen vóór de aftrap. De ranking start bij het eerste volledige duel.</div>':
+ (!rows.length?emptyRanking(all):
  '<div class="sheet">'+rows.map((r,i)=>'<div class="rank"><strong>'+(i+1)+'</strong><div><b>'+models[+r.k[0]-1][0]+' · '+(r.k.slice(1)||'Markt')+'</b><small>'+r.pts+' pt · '+r.n+' duels · '+r.exact+'× 10 pt · '+r.draws+' gelijk voorspeld'+(rankScope==='all'?' · gem. over competities '+dec(r.macro):'')+'</small></div><b>'+dec(r.per)+'<small>pt/duel</small></b></div>').join('')+'</div>')+
  '<small>Alle 57 uitvoeringen worden op dezelfde gespeelde wedstrijden beoordeeld. Voor beide scorekeuzes geldt dezelfde selectie en de 5+-regel.</small>'
 }
@@ -169,7 +183,7 @@ function render(){
  let content=tab==='info'?info():!state?'<div class="blank">'+(problem?'Wedstrijdgegevens niet bereikbaar. Probeer opnieuw.':'Wedstrijden laden…')+'</div>':tab==='rank'?ranking():tab==='compare'?compare():filters()+schedule()
  root.innerHTML='<main><header><img src="./icon.svg" width="36" height="36" alt=""><b>Poule Assistent</b><a href="?classic=1">Klassiek</a><button data-refresh="1" aria-label="Ververs" '+(busy?'disabled':'')+'>'+icon('refresh')+'</button></header>'+
  leaguePicker()+'<div class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(problem?' · '+problem:'')+'</div>'+content+
- '<footer>Gemaakt door Thomas van Santen de Hoog · v'+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
+ '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
  const opt=$('[data-field=league] option:checked')
  if(opt)opt.textContent=leagues[league][0]
  root.querySelectorAll('.crest img').forEach(im=>im.onerror=()=>im.remove())
