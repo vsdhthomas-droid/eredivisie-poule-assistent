@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T23:53:47.830Z",
+  "updated": "2026-12-15T01:58:08.727Z",
   "source": "ESPN",
   "matches": [
     {
@@ -152,6 +152,81 @@
         2.95,
         3.7,
         2.1
+      ]
+    },
+    {
+      "h": "Nijmegen",
+      "a": "Den Haag",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/147.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2726.png",
+      "date": 1797765300000,
+      "done": false,
+      "x": null,
+      "y": null,
+      "market": [
+        1.4444444444444444,
+        4.8,
+        5.5
+      ]
+    },
+    {
+      "h": "Feyenoord",
+      "a": "Twente",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/152.png",
+      "date": 1797773400000,
+      "done": false,
+      "x": null,
+      "y": null,
+      "market": [
+        2.1,
+        3.7,
+        2.95
+      ]
+    },
+    {
+      "h": "Cambuur",
+      "a": "Groningen",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3736.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/145.png",
+      "date": 1797773400000,
+      "done": false,
+      "x": null,
+      "y": null,
+      "market": [
+        2.55,
+        3.7,
+        2.4
+      ]
+    },
+    {
+      "h": "Go Ahead Eagles",
+      "a": "Ajax",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/139.png",
+      "date": 1797781500000,
+      "done": false,
+      "x": null,
+      "y": null,
+      "market": [
+        4.5,
+        4.4,
+        1.5882352941176472
+      ]
+    },
+    {
+      "h": "PSV Eindhoven",
+      "a": "Zwolle",
+      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
+      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
+      "date": 1797793200000,
+      "done": false,
+      "x": null,
+      "y": null,
+      "market": [
+        1.1111111111111112,
+        9.5,
+        14
       ]
     }
   ]
