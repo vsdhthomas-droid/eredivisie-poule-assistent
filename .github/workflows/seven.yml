@@ -10,6 +10,9 @@ on:
       - 'scripts/seven-data.mjs'
       - 'scripts/seven-publish.mjs'
       - 'scripts/seven-test.mjs'
+      - 'scripts/seven-cross.mjs'
+      - 'scripts/seven-cross-test.mjs'
+      - 'seven-ranking.mjs'
       - 'scripts/seven-watch.mjs'
       - 'scripts/seven-watch-test.mjs'
       - 'scripts/seven-sync.sh'
@@ -39,6 +42,7 @@ jobs:
       - run: node scripts/seven-test.mjs
       - run: node scripts/seven-ranking-test.mjs
       - run: node scripts/seven-watch-test.mjs
+      - run: node scripts/seven-cross-test.mjs
       - name: Publish updates and watch upcoming lineups
         run: |
           git config user.name 'github-actions[bot]'
@@ -46,6 +50,7 @@ jobs:
           node scripts/seven-publish.mjs
         env:
           SEVEN_WATCH: '1'
+          BZZOIRO_API_KEY: ${{ secrets.BZZOIRO_API_KEY }}
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
           SEVEN_LIMIT: ${{ github.event_name == 'push' && '850' || '75' }}
       - uses: actions/upload-artifact@v4
