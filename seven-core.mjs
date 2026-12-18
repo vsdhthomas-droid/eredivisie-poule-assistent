@@ -121,19 +121,55 @@ function playerProfile(items,id,goalie,mu){
  return {atk:(x+3*mu[0]/10)/(minutes+3)+(.2*ot+.1*g)/(post+3),
   def:clamp((def+5*mu[1])/(exposure+5)/Math.max(.15,mu[1]),.6,1.4),minutes,post}
 }
-function teamXI(items,xi){
+export function noShot(p){
+ return p[2]>0&&p[3]==null&&p[6]==null&&p[7]===0&&[p[4],p[5]].every(x=>x==null||x===0)
+}
+// Rebuild each XI window in isolation. Never modify the history used by other models.
+export function fieldWindow(items,xi,recovery){
+ const counts={zero:0,bzz:0}
+ const rows=items.map(item=>{
+  const {r,i}=item
+  if(!r.players)return item
+  const players=r.players.map(p=>{
+   if(p[1]!==[r.h,r.a][i]||!xi.slice(1).includes(p[0])||p[3]!=null||p[6]!=null||!(p[2]>0))return p
+   const extra=recovery.values?.find(v=>v.match===r.id&&v.team===p[1]&&v.id===p[0]&&v.minutes===p[2])
+   const zero=noShot(p)
+   if(!zero&&!(extra&&finite(extra.x)&&extra.x>=0&&(extra.x>0||extra.shots===0)))return p
+   const copy=p.slice()
+   copy[3]=zero?0:extra.x
+   if(zero||extra.shots===0)counts.zero++
+   if(!zero)counts.bzz++
+   return copy
+  })
+  return {...item,r:{...r,players}}
+ })
+ return {rows,counts}
+}
+function teamXI(items,xi,recovery){
  const mu=values(items,'x')
  if(!mu||!xi||xi.length!==11||new Set(xi).size!==11||items.some(s=>!s.r.players))return null
  const list=xi.slice(1).map(id=>playerProfile(items,id,false,mu)),kp=playerProfile(items,xi[0],true,mu)
- if(!kp||list.some(p=>!p))return null
+ if(!kp||list.filter(p=>!p).length>1)return null
+ let estimate
+ const missing=list.indexOf(null)
+ if(missing>=0){
+  const role=id=>recovery?.roles?.find(v=>v.id===id)?.role
+  const position=role(xi[missing+1])
+  if(!position)return null
+  const peers=list.filter((p,j)=>p&&role(xi[j+1])===position)
+  if(!peers.length)return null
+  const mean=k=>avg(peers.map(p=>p[k]),peers.map(p=>p.minutes))
+  list[missing]={atk:mean('atk'),def:mean('def'),minutes:0,post:0}
+  estimate={position,peers:peers.length}
+ }
  const ids=new Set(items.flatMap(({r,i})=>r.players.filter(p=>p[1]===(i?r.a:r.h)&&!finite(p[6])).map(p=>p[0])))
  const ref=[...ids].map(id=>playerProfile(items,id,false,mu)).filter(Boolean)
  const typical=key=>ref.length>=10?avg(ref.map(p=>p[key]),ref.map(p=>p.minutes)):null
- return {atk:sum(list.map(p=>p.atk)),def:sum(list.map(p=>p.def))/10,stop:kp.stop,
+ return {estimate,atk:sum(list.map(p=>p.atk)),def:sum(list.map(p=>p.def))/10,stop:kp.stop,
   normal:typical('atk')==null?null:10*typical('atk'),normalDef:typical('def'),normalKeeper:keeper(items),
   partial:list.some(p=>p.post<p.minutes)}
 }
-export function forecasts(ctx,h,a,xi,year){
+export function forecasts(ctx,h,a,xi,year,recovery){
  const ids=[h,a],items=ids.map((id,i)=>ctx.sets.get(ctx.lookup(id,i))||[])
  const count=items.map(s=>s.length),prev=items.map(s=>s.filter(x=>x.r.year!==year).length)
  const out={count,prev,rates:{}}
@@ -143,8 +179,14 @@ export function forecasts(ctx,h,a,xi,year){
  add(1,pair(ctx,ids,items,'g',false));add(2,x);add(3,pair(ctx,ids,items,'g',true));add(4,strength);add(5,finishing(x,items))
  if(out.rates[5])out.derived=items.map(v=>v.filter(({r,i})=>inferZero(r,i)).length)
  if(xi&&x){
-  const t=items.map((s,i)=>teamXI(s,xi[i]))
-  if(t.every(Boolean)){
+  const windows=items.map((s,i)=>recovery&&xi[i]?fieldWindow(s,xi[i],recovery):{rows:s})
+  const t=windows.map(({rows},i)=>teamXI(rows,xi[i],recovery))
+  if(t.every(Boolean)&&t.filter(v=>v.estimate).length<=1){
+   if(recovery){
+    const side=t.findIndex(v=>v.estimate)
+    out.field={method:'2.1.3',zero:sum(windows.map(w=>w.counts.zero)),bzz:sum(windows.map(w=>w.counts.bzz))}
+    if(side>=0)out.estimate={side,...t[side].estimate}
+   }
    const mu=ctx.x.mu
    add(6,t.map((p,i)=>p.atk*t[1-i].def*(ctx.c[0]==='A'?mu[i]/(sum(mu)/2):1)-t[1-i].stop))
    if(t.every(v=>finite(v.normal)&&finite(v.normalKeeper))&&strength)

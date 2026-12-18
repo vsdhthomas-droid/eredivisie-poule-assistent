@@ -1,3 +1,4 @@
+import {fieldSource,playersOf} from './seven-field.mjs'
 import {crossSource} from './seven-cross.mjs'
 import {validCrossXI} from '../seven-ranking.mjs'
 import {setTimeout as sleep} from 'node:timers/promises'
@@ -9,7 +10,7 @@ import {pathToFileURL} from 'node:url'
 import {remaining,leagues,fixtures,cached,enrich,pitch,hash,history} from './seven-data.mjs'
 import {zeroEvidence,rule5} from './seven-keeper.mjs'
 import {seal} from './protected-data.mjs'
-import {version,codes,context,forecasts,marketParams,choose} from '../seven-core.mjs'
+import {fieldWindow,version,codes,context,forecasts,marketParams,choose} from '../seven-core.mjs'
 const day=86400000
 const espnMarket=o=>{if(!o)return null;const dec=v=>{if(v==null||v==='')return NaN;let n=Number(String(v).replace('−','-'));return Math.abs(n)>=100?(n>0?1+n/100:1+100/-n):NaN};const price=v=>dec(v?.close?.odds??v?.odds??v);let ml=o.moneyline;let vals=[price(ml?.home??o.homeTeamOdds?.moneyLine),price(ml?.draw??o.drawOdds?.moneyLine),price(ml?.away??o.awayTeamOdds?.moneyLine)];if(!vals.every(v=>Number.isFinite(v)&&v>1))return null;let total=o.total;let line=Number(o.overUnder??total?.over?.close?.line);let over=price(total?.over??o.overOdds),under=price(total?.under??o.underOdds);return line===2.5&&over>1&&under>1?[...vals,over,under]:vals};
 
@@ -91,7 +92,7 @@ export function inspectXI(data,m){
 export async function readXI(m,read=pitch,verify=null){
  const audit={run:process.env.GITHUB_RUN_ID||null,event:process.env.GITHUB_EVENT_NAME||'offline',attempt:process.env.GITHUB_RUN_ATTEMPT||'1',checks:[],at:Date.now()}
  const result=(status,sheet)=>({audit:{...audit,status,at:Date.now()},sheet})
- let xi,links
+ let xi,links,startersMeta
  try{
   for(let i=0;i<2;i++){
    if(Date.now()>=Date.parse(m.time_utc))return result('late')
@@ -125,8 +126,9 @@ export async function readXI(m,read=pitch,verify=null){
    }
    if(i===1&&JSON.stringify(ids)!==JSON.stringify(xi))return result('changed')
    xi=ids
+   if(i)startersMeta=playersOf(r.data)
   }
-  return result('ok',{xi,links,at:audit.checks[1].cross?.at??audit.checks[1].at,hashes:audit.checks.map(c=>c.hash)})
+  return result('ok',{xi,links,startersMeta,at:audit.checks[1].cross?.at??audit.checks[1].at,hashes:audit.checks.map(c=>c.hash)})
  }catch(e){
   const msg=e?.message||''
   return result(msg==='budget'?'budget':/^status [0-9]{3}$/.test(msg)?'http_'+msg.slice(-3):'source')
@@ -156,9 +158,10 @@ export function reconcile(previous,season,now){
  return kept
 }
 // Coverage only. This does not change model eligibility or extrapolate missing players.
-function availability(ctx,game,xi){
+function availability(ctx,game,xi,recovery){
  return [game.home,game.away].map((id,i)=>{
-  const items=ctx.sets.get(ctx.lookup(id,i))||[]
+  const raw=ctx.sets.get(ctx.lookup(id,i))||[]
+  const items=recovery?fieldWindow(raw,xi[i],recovery).rows:raw
   const all=items.map(({r,i})=>r.players?.filter(p=>p[1]===id)??[])
   const starts=xi[i].slice(1)
   const played=starts.filter(pid=>all.some(row=>row.some(p=>p[0]===pid))).length
@@ -232,7 +235,7 @@ async function publish(){
    processRate('8',marketParams(market?.market))
    if(fresh)evidence.push({input,details,locks:game.locked})
    if(nextCheck(game,Date.now())<=start+65*60000)
-    entries.push({g:game,league:pack.code,contexts,base,fixture,batchHash,source,market})
+    entries.push({g:game,league:pack.code,pack,contexts,base,fixture,batchHash,source,market})
    game.checked=Date.now()
   }
   if(evidence.length)await writeFile('seven-evidence/'+pack.code+'.enc',seal(gzipSync(JSON.stringify({base,evidence})),'seven-v2-proof'))
@@ -267,9 +270,10 @@ async function publish(){
  }
  let flushed=false
  if(!entries.some(e=>nextCheck(e.g,Date.now())<=Date.now())){await flush();flushed=true}
+ const prepare=fieldSource(process.env.BZZOIRO_API_KEY)
  const cross=crossSource(process.env.BZZOIRO_API_KEY)
  const read=(m,league)=>readXI(m,pitch,(p,fixture)=>cross(p,fixture,league))
- await watch(entries,{sleep,remaining,calendar,read,save,flush:async()=>{await flush();flushed=true},
+ await watch(entries,{sleep,remaining,calendar,read,prepare,save,flush:async()=>{await flush();flushed=true},
   until:follow?start+65*60000:Date.now()+1000})
  if(!flushed)await flush()
 }
@@ -279,7 +283,7 @@ export function applyXI(e,audit,sheet,year){
  if(Date.now()>=g.t||g.void||g.result||g.status!=='not_started')return
  const details={fixture,batchHash,market,sheet,audit:structuredClone(audit)}
  const input=hash(details)
- const observed=Math.max(source,...audit.proof.map(p=>p.at),sheet?.at||0)
+ const observed=Math.max(source,...audit.proof.map(p=>p.at),sheet?.at||0,sheet?.recovery?.at||0)
  if(audit.verification&&audit.phase==='final'){
   if(!validCrossXI(g,audit,observed)){audit.status='invalid_proof';sheet=null}
   else audit.input=input
@@ -287,15 +291,19 @@ export function applyXI(e,audit,sheet,year){
  if(sheet&&audit.phase==='final'&&audit.checks.length===2&&
     audit.checks.every(c=>c.status==='ok'&&c.at>=g.t-1800000&&c.at<g.t)&&
     audit.checks[0].at<audit.checks[1].at&&audit.checks[1].at<=observed){
+  if(sheet.recovery){
+   audit.fieldMethod='2.1.3'
+   audit.fieldSources={supplemented:sheet.recovery.values.length,limited:!!sheet.recovery.incomplete}
+  }
   for(const ctx of contexts){
-   const res=forecasts(ctx,g.home,g.away,sheet.xi,year)
+   const res=forecasts(ctx,g.home,g.away,sheet.xi,year,sheet.recovery)
    if(!res.rates[6]||!res.rates[7]){
     audit.coverage??={}
-    audit.coverage[ctx.c]=availability(ctx,g,sheet.xi)
+    audit.coverage[ctx.c]=availability(ctx,g,sheet.xi,sheet.recovery)
    }
    for(const n of [6,7]){
     const key=n+ctx.c
-    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{...(audit.verification?{verification:audit.verification}:{}),prev:res.prev,...(res.partial?{partial:true}:{})}))
+    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{...(res.field?{field:res.field}:{}),...(res.estimate?{estimate:res.estimate}:{}),...(audit.verification?{verification:audit.verification}:{}),prev:res.prev,...(res.partial?{partial:true}:{})}))
      audit.added.push(key)
    }
   }

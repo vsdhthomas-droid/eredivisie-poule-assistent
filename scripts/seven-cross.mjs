@@ -1,5 +1,6 @@
 // Existing P-08 team aliases and strict event lookup. Only free football endpoints.
 import {createHash} from 'node:crypto'
+export {club,name,norm,leagueNames,country,list,samePlayer,positive,timestamp,date,field,digest}
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
 const norm=x=>String(x??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'')
 const name=x=>typeof x==='string'?x:x?.name

@@ -40,9 +40,10 @@ export function lock(g,k){
  return q
 }
 export const completed=(g,now=Date.now())=>!!g.id&&!g.void&&g.status==='finished'&&stamp(g.t)&&g.t<now&&score(g.result)
-export const covered=g=>keys.every(k=>lock(g,k))
+const strict=(g,k)=>{const q=lock(g,k);return q&&!q.estimate}
+export const covered=g=>keys.every(k=>strict(g,k))
 export const eligible=(g,now=Date.now())=>completed(g,now)&&covered(g)
-export const countLocks=g=>keys.filter(k=>lock(g,k)).length
+export const countLocks=g=>keys.filter(k=>strict(g,k)).length
 export function results(pools,method,now=Date.now()){
  const all=[],seen=new Set()
  for(const [idLeague,p] of pools)for(const g of p.games){

@@ -1,4 +1,4 @@
-import {lock,eligible,results,countLocks,covered} from './seven-ranking.mjs?v=2.1.2'
+import {lock,eligible,results,countLocks,covered} from './seven-ranking.mjs?v=2.1.3'
 import {version,codes,models,keys,keyFor,choose,shown,fmt,size} from './seven-core.mjs'
 import {lineupPoints} from './lineup-model.mjs'
 const leagues={nl:['Eredivisie','Nederland'],de:['Bundesliga','Duitsland'],en:['Premier League','Engeland'],ch:['Championship','Engeland'],es:['La Liga','Spanje'],it:['Serie A','Italië'],fr:['Ligue 1','Frankrijk']}
@@ -92,7 +92,9 @@ function reason(g,k){
   if(Array.isArray(coverage)){
    if(coverage.some(s=>s?.missingGames>0))return 'Basiself bevestigd · spelershistorie ontbreekt'
    if(coverage.some(s=>s?.keeper===false))return 'Basiself bevestigd · gegevens van de basiskeeper ontbreken'
-   if(coverage.some(s=>Number.isInteger(s?.usable)&&s.usable<10))return 'Basiself bevestigd · te weinig gegevens over veldspelers'
+   if(n===7&&lock(g,'6'+c))return 'Basiself bevestigd · onvoldoende referentiegegevens voor model 7'
+   const gaps=coverage.reduce((a,s)=>a+10-s.usable,0)
+   if(gaps>0)return 'Basiself bevestigd · '+gaps+(gaps===1?' veldspelerprofiel ontbreekt':' veldspelersprofielen ontbreken')
   }
   return 'Basiself bevestigd · '+missing.toLowerCase()
  }
@@ -115,11 +117,22 @@ function crest(g,i){
  return '<span class="crest" style="--h:'+id%360+'"><span>'+esc(name.replace(/^(FC |SC |AC |AS )/i,'').slice(0,2).toUpperCase())+'</span>'+
  (url&&/^https:\/\/a\.espncdn\.com\//.test(url)?'<img alt="" src="'+esc(url)+'" loading="lazy">':'')+'</span>'
 }
+function fieldNote(g,v){
+ const notes=[]
+ if(v?.estimate){
+  const e=v.estimate
+  notes.push('Schatting · '+esc(e.side?g.a:g.h)+' · '+esc(e.position)+' · 1 speler op basis van '+e.peers+' medespeler'+(e.peers===1?'':'s')+' · buiten ranking')
+ }
+ if(v?.field?.bzz)notes.push('Spelergegevens aangevuld via Bzzoiro')
+ if(v?.field?.zero)notes.push('0 xG bij bewezen nul schoten')
+ return notes.join(' · ')
+}
 function card(g,i){
  const k=key(),v=row(g,k),f=v&&g.result?v[method]:v?pick(calc(v),v):null,result=g.result,p=result||f,locked=lock(g,k)
  const line=result?(!eligible(g)?'Buiten ranking · '+countLocks(g)+'/57':locked?'Keuze '+shown(f)+' · '+lineupPoints(5,...f.slice(0,2),...result)+' pt':'Geen tijdige keuze'):g.t<=Date.now()?'Wacht op eindstand':!f?reason(g,k):locked?'Vastgelegd · '+hour(locked.at):'Voorlopig'
  return '<button class="card" data-open="'+i+'"><div class="time">'+(result?'EIND':hour(g.t))+'</div><div class="teams">'+[g.h,g.a].map((s,j)=>'<div>'+crest(g,j)+'<span>'+esc(s)+'</span><b>'+(result?result[j]:f?fmt(f[j]):'–')+'</b></div>').join('')+'</div>'+icon('arrow')+
  '<div class="caption"><span class="'+(locked?'green':'')+'">'+line+'</span>'+(v&&!result&&g.t>Date.now()?'<span>'+dec(f[2])+' verw. pt</span>':'')+'</div>'+
+ (fieldNote(g,v)?'<div class="caption" data-field-note>'+fieldNote(g,v)+'</div>':'')+
  (g.t>Date.now()&&g.t-Date.now()<=3600000&&line!==lineupStatus(g)?'<div class="caption" data-xi>'+lineupStatus(g)+'</div>':'')+'</button>'
 }
 let current=[]
@@ -148,45 +161,47 @@ function detail(g,k){
  '<div class="stats">'+[['Verwachte goals',q.goals.map(n=>dec(n)).join(' – ')],['Meest waarschijnlijke stand',q.mode.slice(0,2).join(' – ')+' · '+perc(q.mode[2])],['Hoogste verwachte punten',shown(q.best)+' · '+dec(q.best[2])+' pt'],['Verwachte punten bij modus',dec(q.exact[2])+' pt'],['Status',v.at?'Vastgelegd '+day(v.at)+' '+hour(v.at):'Voorlopig']].map(([l,s])=>'<div><span>'+l+'</span><b>'+s+'</b></div>').join('')+'</div>'+
  (v.prev?'<p class="muted">Uit het vorige seizoen · '+v.prev[0]+' duels thuisploeg en '+v.prev[1]+' duels uitploeg.</p>':'')+
  (v.derived?.some(n=>n>0)?'<p class="muted">Voorkomen doelpunten · aantal afgeleide nulwaarden per ploeg (thuis / uit) '+v.derived.join(' / ')+'. Alleen bij 90 minuten voor de basiskeeper, 0,00 xGOT tegen en geen tegendoelpunten.</p>':'')+
+ (fieldNote(g,v)?'<p data-field-note>'+fieldNote(g,v)+'</p>':'')+
  (v.partial?'<p>Onvolledige schotgegevens. Voor die minuten telt alleen xG.</p>':'')+
  '<details><summary>Scorekansen bekijken</summary><div class="matrix"><b>T / U</b>'+[0,1,2,3,4,5].map(x=>'<b>'+fmt(x)+'</b>').join('')+
  Array.from({length:6},(_,h)=>'<b>'+fmt(h)+'</b>'+Array.from({length:6},(_,a)=>{
  let prob=q.cells.reduce((n,[x,y,z])=>n+(Math.min(5,x)===h&&Math.min(5,y)===a?z:0),0)
  return '<span style="background:rgba(60,221,167,'+Math.min(.6,prob*4)+')">'+dec(prob*100,1)+'</span>'
  }).join('')).join('')+'</div><small>Percentages · thuis in de rijen, uit in de kolommen. Voor de puntentelling blijven de afzonderlijke uitslagen boven vijf behouden.</small></details>'+
- (v.input?'<details><summary>Bewijs vóór aftrap</summary><p>Bronmoment '+day(v.source)+' '+hour(v.source)+' · Aftrap '+day(g.t)+' '+hour(g.t)+' · v'+version+'</p><small>SHA-256 van de invoer</small><code>'+esc(v.input)+'</code></details>':'')
+ (v.input?'<details><summary>Bewijs vóór aftrap</summary><p>Bronmoment '+day(v.source)+' '+hour(v.source)+' · Aftrap '+day(g.t)+' '+hour(g.t)+' · v'+version+(v.field?' · veldspelers '+esc(v.field.method):'')+'</p><small>SHA-256 van de invoer</small><code>'+esc(v.input)+'</code></details>':'')
 }
 function archiveDetail(g){
  const v=lock(g,key())
- return v?'<div class="focus"><small>'+models[model-1][0]+' · '+(model===8?'Markt':code)+'</small><div class="number">'+shown(v[method])+'</div><small>Vastgelegd '+day(v.at)+' '+hour(v.at)+'</small></div>':'<div class="blank">'+reason(g,key())+'</div>'
+ return v?'<div class="focus"><small>'+models[model-1][0]+' · '+(model===8?'Markt':code)+'</small><div class="number">'+shown(v[method])+'</div><small>Vastgelegd '+day(v.at)+' '+hour(v.at)+'</small><p>'+fieldNote(g,v)+'</p></div>':'<div class="blank">'+reason(g,key())+'</div>'
 }
 function comparison(g){
- let all=keys.filter(k=>row(g,k)).length,previews=all-countLocks(g)
+ let all=keys.filter(k=>row(g,k)).length,previews=all-keys.filter(k=>lock(g,k)).length
  return '<h3>Alle modellen</h3>'+(previews?'<p class="muted">'+previews+' voorlopig. Deze keuzes tellen nog niet mee.</p>':'')+'<div class="compare">'+models.map(([name],i)=>{
   let ks=i===7?['8']:codes.map(c=>keyFor(i+1,c))
   return '<div><b>'+(i+1)+' · '+name+'</b><small>Vastgelegd · '+ks.filter(k=>lock(g,k)).length+'/'+ks.length+'</small><div class="variants">'+ks.map(k=>{
     const v=row(g,k),q=v?.at?v[method]:v?pick(calc(v),v):null
-    return '<button data-variant="'+k+'" aria-pressed="'+(k===key())+'"><small>'+(k.slice(1)||'Markt')+'</small>'+(q?shown(q):'–')+(eligible(g)&&q?'<small>'+lineupPoints(5,q[0],q[1],...g.result)+' pt</small>':'')+'</button>'
+    return '<button data-variant="'+k+'" aria-pressed="'+(k===key())+'"><small>'+(k.slice(1)||'Markt')+'</small>'+(q?shown(q):'–')+(v?.estimate?'<small>Schatting</small>':'')+(eligible(g)&&q?'<small>'+lineupPoints(5,q[0],q[1],...g.result)+' pt</small>':'')+'</button>'
   }).join('')+'</div></div>'}).join('')+'</div>'
 }
 function match(g){
  const excluded=g.t<=Date.now()&&!eligible(g)
  const status=eligible(g)?'Telt mee':g.result?'Buiten de ranking':excluded?'Wacht op eindstand':'Voor de aftrap'
- const at='<br>'+lineupStatus(g)
- const info='<p class="muted" data-coverage>'+status+' · '+countLocks(g)+'/57 tijdig vastgelegd'+at+'</p><div class="meta"><small role="status" data-fetch>'+fetchStatus()+'</small><button data-refresh="1" aria-label="Ververs wedstrijd">Ververs</button></div>'
+ const estimated=keys.filter(k=>lock(g,k)?.estimate).length
+ const at=(estimated?' · '+estimated+' met schatting buiten ranking':'')+'<br>'+lineupStatus(g)
+ const info='<p class="muted" data-coverage>'+status+' · '+countLocks(g)+'/57 tijdig vastgelegd zonder schatting'+at+'</p><div class="meta"><small role="status" data-fetch>'+fetchStatus()+'</small><button data-refresh="1" aria-label="Ververs wedstrijd">Ververs</button></div>'
  return '<h2>'+esc(g.h)+' – '+esc(g.a)+'</h2><p class="muted">'+date(g.t)+' · '+hour(g.t)+(g.result?' · Eindstand '+g.result.join(' – '):'')+'</p>'+info+methods()+(excluded?archiveDetail(g):detail(g,key()))+comparison(g)
 }
 function compare(){
  const {next,played}=group()
  current=[...next.filter(covered),...played.filter(g=>eligible(g))]
  if(selected>=current.length)selected=0
- return !current.length?'<div class="blank">Nog geen wedstrijd met 57 van de 57 vastgelegde keuzes. Losse voorspellingen staan bij Wedstrijden.</div>':select('selected',current.map((g,i)=>[i,day(g.t)+' · '+g.h+' – '+g.a]),selected,'Wedstrijd')+match(current[selected])
+ return !current.length?'<div class="blank">Nog geen wedstrijd met 57 van de 57 vastgelegde keuzes zonder schatting. Losse voorspellingen staan bij Wedstrijden.</div>':select('selected',current.map((g,i)=>[i,day(g.t)+' · '+g.h+' – '+g.a]),selected,'Wedstrijd')+match(current[selected])
 }
 function emptyRanking(all){
  const best=all.reduce((max,g)=>Math.max(max,countLocks(g)),0)
  return '<div class="blank"><b>Nog geen ranking</b><p>'+
   (all.length?'Bij het meest complete duel zijn '+best+' van de 57 keuzes tijdig vastgelegd.':'Er zijn nog geen afgeronde duels in deze selectie.')+
-  '</p>Een duel telt pas mee als alle 57 keuzes vóór de aftrap zijn vastgelegd en de eindstand bekend is. Een ontbrekende keuze kost geen punten.</div>'
+  '</p>Een duel telt pas mee als alle 57 keuzes zonder schatting vóór de aftrap zijn vastgelegd en de eindstand bekend is. Een ontbrekende keuze kost geen punten.</div>'
 }
 function ranking(){
  let pools=Object.entries(state.leagues).filter(([id])=>rankScope==='all'||id===league)
@@ -201,7 +216,8 @@ function info(){
  return '<h2>De acht modellen</h2><p>7 modellen × 8 uitvoeringen en één onafhankelijk oddsmodel. Kies een model om de wedstrijden te bekijken.</p><div class="compare">'+models.map(([name,desc],i)=>'<button data-model="'+(i+1)+'"><b>'+(i+1)+' · '+name+'</b><small>'+desc+'</small></button>').join('')+'</div>'+
  '<h3>Periodes</h3><p>A gebruikt alle competitieduels. T gebruikt alleen thuisduels van de thuisclub en uitduels van de uitclub. Kies 5, 10 of 15 wedstrijden. Bij W wegen de laatste vijf voor 50% mee, de vijf daarvoor voor 30% en de oudste vijf voor 20%.</p>'+
  '<p>Bij te weinig wedstrijden vullen we aan uit het vorige seizoen van dezelfde competitie. Is dat onvoldoende, dan blijft de keuze open. Bij A corrigeren we voor thuisvoordeel. Bij T zit de locatie in de selectie.</p>'+
- '<h3>Van kansen naar punten</h3><p>Exacte stand kiest de waarschijnlijkste afzonderlijke uitslag. Poulepunten kiest de stand met de hoogste verwachte opbrengst onder 0/4/6/10 en de 5+-regel. Alleen gespeelde wedstrijden met alle 57 tijdig vastgelegde keuzes tellen mee in de analyse en ranking. Ontbreekt er één, dan blijft het duel alleen in het archief. De eerste geldige keuze binnen 24 uur voor aftrap wordt vastgelegd. De opstellingsmodellen vereisen twee bevestigde elftallen in de laatste 35 minuten.</p>'+
+ '<h3>Veldspelers in model 6 en 7</h3><p>Bij ontbrekende xG gebruiken we binnen dezelfde periode ook Bzzoiro. Nul schoten geeft 0 xG. Ontbreekt daarna precies één veldspelerprofiel bij beide teams samen, dan gebruiken we het naar minuten gewogen gemiddelde van basisspelers van dezelfde ploeg in dezelfde linie. Deze keuze krijgt het label Schatting en telt niet mee voor de 57. Keepers worden nooit geschat.</p>'+
+ '<h3>Van kansen naar punten</h3><p>Exacte stand kiest de waarschijnlijkste afzonderlijke uitslag. Poulepunten kiest de stand met de hoogste verwachte opbrengst onder 0/4/6/10 en de 5+-regel. Alleen gespeelde wedstrijden met alle 57 tijdig vastgelegde keuzes tellen mee in de analyse en ranking. Ontbreekt er één, dan blijft het duel alleen in het archief. De eerste geldige keuze binnen 24 uur voor aftrap wordt vastgelegd. De opstellingsmodellen vereisen twee bevestigde elftallen in de laatste 30 minuten.</p>'+
  '<p>De competitiegegevens komen van PitchAPI, odds van ESPN. Beschikbaarheid kan per wedstrijd verschillen. De klassieke app bevat de oorspronkelijke modellen, instellingen en schaduwtest.</p><a class="classic" href="?classic=1">Klassieke app openen →</a>'
 }
 const leaguePicker=()=>'<div class="league"><div class="field"><div></div></div><small>Competitie</small>'+select('league',Object.entries(leagues).map(([id,[n,c]])=>[id,n+' · '+c]),league,'Competitie')+'<span>'+leagues[league][1]+' · '+(leagueData()?leagueData().year+'/'+String(leagueData().year+1).slice(-2):'Laden')+'</span></div>'
@@ -210,7 +226,7 @@ function render(){
  let content=tab==='info'?info():!state?'<div class="blank">'+(problem?'Wedstrijdgegevens niet bereikbaar. Probeer opnieuw.':'Wedstrijden laden…')+'</div>':tab==='rank'?ranking():tab==='compare'?compare():filters()+schedule()
  root.innerHTML='<main><header><img src="./icon.svg" width="36" height="36" alt=""><b>Poule Assistent</b><a href="?classic=1">Klassiek</a><button data-refresh="1" aria-label="Ververs" '+(busy?'disabled':'')+'>'+icon('refresh')+'</button></header>'+
  leaguePicker()+'<div role="status" class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(fetchStatus()?'<br>'+fetchStatus():'')+'</div>'+content+
- '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.2 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
+ '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.3 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
  const opt=$('[data-field=league] option:checked')
  if(opt)opt.textContent=leagues[league][0]
  root.querySelectorAll('.crest img').forEach(im=>im.onerror=()=>im.remove())
@@ -243,7 +259,7 @@ root.addEventListener('click',async ev=>{
  if(d.refresh){await refresh(true);return}
  if(d.open!=null){open(current[+d.open]);return}
  if(d.copy){
-  const txt=current.flatMap(g=>{const v=row(g,key());return v?[g.h+' – '+g.a+'  '+shown(pick(calc(v),v))]:[]}).join('\n')
+  const txt=current.flatMap(g=>{const v=row(g,key());return v?[g.h+' – '+g.a+'  '+shown(pick(calc(v),v))+(v.estimate?' (schatting)':'')]:[]}).join('\n')
   try{await navigator.clipboard.writeText(txt);b.textContent='Gekopieerd'}catch{window.prompt('Kopieer de voorspellingen',txt)}
   return
  }

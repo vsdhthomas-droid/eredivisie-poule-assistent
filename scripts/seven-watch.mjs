@@ -5,6 +5,8 @@ export function nextCheck(g,now){
  const last=g.xiChecks?.at(-1)
  const target=g.t-30*minute
  if(!last)return Math.max(now,g.t-60*minute)
+ // Allow one new double check before kickoff when an older release left gaps.
+ if(last.status==='ok'&&last.phase==='final'&&last.coverage&&!last.fieldMethod)return now
  if(last.status==='ok')return last.phase==='early'||last.at<target?Math.max(now,target):Infinity
  // A previous run's failure may be retried, but not repeatedly within seconds.
  const due=last.at+5*minute
@@ -17,7 +19,7 @@ export function identify(rows,g){
  return hits.length===1&&m.status==='not_started'&&Date.parse(m.time_utc)===g.t&&
   m.home_team?.id===g.home&&m.away_team?.id===g.away?m:null
 }
-export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,read,save,flush,until}){
+export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,read,prepare,save,flush,until}){
  const stopped=new Set()
  const active=()=>entries.filter(e=>!stopped.has(e))
  while(remaining()>=4){
@@ -46,6 +48,9 @@ export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,rea
     results.push({e,audit,sheet,early})
    }
    if(!results.length)continue
+   if(prepare)await Promise.all(results.map(async({e,audit,sheet,early})=>{
+    if(!early&&sheet&&audit.status==='ok'&&clock()<e.g.t)await prepare(e,sheet)
+   }))
    const after=await calendar(league)
    for(const {e,audit,sheet,early} of results){
     const g=e.g
