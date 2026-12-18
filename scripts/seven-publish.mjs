@@ -1,7 +1,10 @@
+import {setTimeout as sleep} from 'node:timers/promises'
+import {execFileSync} from 'node:child_process'
+import {watch,nextCheck} from './seven-watch.mjs'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 import {pathToFileURL} from 'node:url'
-import {leagues,fixtures,cached,enrich,pitch,hash,history} from './seven-data.mjs'
+import {remaining,leagues,fixtures,cached,enrich,pitch,hash,history} from './seven-data.mjs'
 import {zeroEvidence,rule5} from './seven-keeper.mjs'
 import {seal} from './protected-data.mjs'
 import {version,codes,context,forecasts,marketParams,choose} from '../seven-core.mjs'
@@ -95,6 +98,7 @@ export async function readXI(m,read=pitch){
    audit.checks.push({...check,at:r.at,hash:r.hash})
    if(r.at>=Date.parse(m.time_utc))return result('late')
    if(check.status!=='ok')return result(check.status)
+   if(i===1&&r.at<=audit.checks[0].at)return result('timing')
    const ids=starters(r.data,m)
    if(i===1&&JSON.stringify(ids)!==JSON.stringify(xi))return result('changed')
    xi=ids
@@ -146,16 +150,22 @@ async function publish(){
  let state={version,leagues:{}}
  try{state=JSON.parse(await readFile('seven.json','utf8'))}catch(e){if(e.code!=='ENOENT')throw e}
  if(state.version!==version)throw Error('Separate model archives required')
- const odds=await Promise.all(packs.map(p=>markets(p,start)))
- const pending=packs.flatMap(p=>p.seasons[0].matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>Date.now()&&Date.parse(m.time_utc)-start<=35*60000))
- const xis=new Map()
- for(const m of pending){
-  const check=await readXI(m)
-  xis.set(m.id,check)
-  console.log('XI check',m.id,check.audit.event,check.audit.status,new Date(check.audit.at).toISOString(),JSON.stringify(check.audit.checks.map(c=>c.sides.map(s=>[s.confirmed,s.n,s.keepers,s.label]))))
+ const follow=process.env.SEVEN_WATCH==='1'
+ const entries=[]
+ const oddsPromise=Promise.all(packs.map(p=>markets(p,start)))
+ // Leave room for status and XI calls inside the existing per-run allowance.
+ const limit=process.env.SEVEN_LIMIT
+ const near=packs.some(p=>p.seasons[0].matches.some(m=>m.status==='not_started'&&
+  Date.parse(m.time_utc)>start&&Date.parse(m.time_utc)<=start+90*60000))
+ if(near)process.env.SEVEN_LIMIT=String(Math.max(0,Number(limit||180)-Math.min(48,remaining())))
+ try{
+  await enrich(packs,cache)
+  await enrich(packs,cache,true)
+ }finally{
+  if(limit==null)delete process.env.SEVEN_LIMIT
+  else process.env.SEVEN_LIMIT=limit
  }
- await enrich(packs,cache)
- await enrich(packs,cache,true)
+ const odds=await oddsPromise
  await mkdir('seven-evidence',{recursive:true})
  for(const [index,pack] of packs.entries()){
   const season=pack.seasons[0],now=Date.now()
@@ -178,13 +188,13 @@ async function publish(){
    let game=games.find(g=>g.id===m.id&&g.t===fixture.t&&!g.void)
    if(!game){game={...fixture,status:m.status,locked:{}};games.push(game)}
    if(game.result||Date.now()>=game.t)continue
-   const {audit,sheet}=xis.get(m.id)??{},market=joinOdds(m,odds[index])
-   const details={fixture,batchHash,market,sheet,audit:audit?{...audit}:undefined}
+   const market=joinOdds(m,odds[index])
+   const details={fixture,batchHash,market}
    const input=hash(details)
-   const source=Math.max(...derived.map(z=>z.at),...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0,sheet?.at||0)
+   const source=Math.max(...derived.map(z=>z.at),...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0)
    let fresh=0
    game.preview={};game.windows={};game.logos=market?.logos??game.logos;game.odds=market?.market?.length??0
-   game.lineup=sheet?'ok':game.t-start<=35*60000?'unconfirmed':'later'
+   game.lineup=game.xiChecks?.at(-1)?.status??'later'
    const processRate=(key,r,flags={})=>{
     if(!r||game.locked[key])return
     const at=Date.now()
@@ -192,23 +202,14 @@ async function publish(){
     else if(game.t-at>day)game.preview[key]={r,...flags}
    }
    for(const ctx of contexts){
-    const res=forecasts(ctx,game.home,game.away,sheet?.xi,season.year)
-    if(sheet&&(!res.rates[6]||!res.rates[7])){
-     audit.coverage??={}
-     audit.coverage[ctx.c]=availability(ctx,game,sheet.xi)
-    }
+    const res=forecasts(ctx,game.home,game.away,undefined,season.year)
     game.windows[ctx.c]=[...res.count,...res.prev]
     for(const [k,r] of Object.entries(res.rates))processRate(k+ctx.c,r,{prev:res.prev,...(+k===5?{rule5,derived:res.derived}:{}),...(+k>=6&&res.partial?{partial:true}:{})})
    }
    processRate('8',marketParams(market?.market))
    if(fresh)evidence.push({input,details,locks:game.locked})
-   if(audit&&Date.now()<game.t){
-    const recorded=Object.keys(game.locked).filter(k=>/^[67]/.test(k))
-    const added=recorded.filter(k=>game.locked[k].input===input)
-    game.xiChecks??=[]
-    game.xiChecks.push({...audit,recorded,added})
-    console.log('XI output',m.id,'new',added.length,'total',recorded.length,'of 16')
-   }
+   if(nextCheck(game,Date.now())<=start+65*60000)
+    entries.push({g:game,league:pack.code,contexts,base,fixture,batchHash,source,market})
    game.checked=Date.now()
   }
   if(evidence.length)await writeFile('seven-evidence/'+pack.code+'.enc',seal(gzipSync(JSON.stringify({base,evidence})),'seven-v2-proof'))
@@ -221,7 +222,59 @@ async function publish(){
   console.log('Summary',pack.code,'games',future.length,'history',data.length,'xg',complete,'xgot',data.filter(r=>r.ot?.every(Number.isFinite)).length,'markets',future.filter(g=>g.odds===5).length,'locks',future.reduce((n,g)=>n+Object.keys(g.locked).length,0))
   state.leagues[pack.code]={at:now,year:season.year,games,last,history:data.length,xg:complete,source:pack.id}
  }
- state.updated=Date.now()
- await writeFile('seven.json',JSON.stringify(state))
+ const flush=async()=>{
+  state.updated=Date.now()
+  await writeFile('seven.json',JSON.stringify(state))
+  if(follow)execFileSync('bash',['scripts/seven-sync.sh'],{stdio:'inherit'})
+ }
+ const calendar=async code=>{
+  const {source:id,year}=state.leagues[code]
+  try{
+   const {data,hash,at}=await pitch('leagues/'+id+'/matches?season='+year+'%2F'+(year+1)+'&status=all')
+   return {rows:Array.isArray(data)?data:data.matches,hash,at}
+  }catch(err){console.log('Calendar unavailable',code,err.message.slice(0,45));return null}
+ }
+ const save=async(e,audit,sheet)=>{
+  const ld=state.leagues[e.league]
+  const proof=applyXI(e,audit,sheet,ld.year)
+  if(proof)await writeFile('seven-evidence/'+e.league+'-'+hash(e.fixture)+'-'+audit.at+'.enc',
+   seal(gzipSync(JSON.stringify({base:e.base,evidence:[proof]})),'seven-v2-proof'))
+  ld.at=Date.now()
+  console.log('XI check',e.g.id,audit.phase,audit.status,'added',audit.added.length)
+ }
+ let flushed=false
+ if(!entries.some(e=>nextCheck(e.g,Date.now())<=Date.now())){await flush();flushed=true}
+ await watch(entries,{sleep,remaining,calendar,read:readXI,save,flush:async()=>{await flush();flushed=true},
+  until:follow?start+65*60000:Date.now()+1000})
+ if(!flushed)await flush()
+}
+export function applyXI(e,audit,sheet,year){
+ const {g,contexts,fixture,batchHash,source,market}=e
+ audit.added=[]
+ if(Date.now()>=g.t||g.void||g.result||g.status!=='not_started')return
+ const details={fixture,batchHash,market,sheet,audit:structuredClone(audit)}
+ const input=hash(details)
+ const observed=Math.max(source,...audit.proof.map(p=>p.at),sheet?.at||0)
+ if(sheet&&audit.phase==='final'&&audit.checks.length===2&&
+    audit.checks.every(c=>c.status==='ok'&&c.at>=g.t-1800000&&c.at<g.t)&&
+    audit.checks[0].at<audit.checks[1].at&&audit.checks[1].at<=observed){
+  for(const ctx of contexts){
+   const res=forecasts(ctx,g.home,g.away,sheet.xi,year)
+   if(!res.rates[6]||!res.rates[7]){
+    audit.coverage??={}
+    audit.coverage[ctx.c]=availability(ctx,g,sheet.xi)
+   }
+   for(const n of [6,7]){
+    const key=n+ctx.c
+    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{prev:res.prev,...(res.partial?{partial:true}:{})}))
+     audit.added.push(key)
+   }
+  }
+ }
+ audit.recorded=Object.keys(g.locked).filter(k=>/^[67]/.test(k))
+ g.xiChecks??=[]
+ g.xiChecks.push(audit)
+ g.lineup=audit.status
+ return audit.added.length?{input,details,locks:g.locked}:null
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)await publish()

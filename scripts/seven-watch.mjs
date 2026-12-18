@@ -1,0 +1,65 @@
+// Plan from kickoff, not from the scheduler's arrival time. All times in ms.
+const minute=60000
+export function nextCheck(g,now){
+ if(g.void||g.result||g.status!=='not_started'||!Number.isSafeInteger(g.t)||now>=g.t)return Infinity
+ const last=g.xiChecks?.at(-1)
+ const target=g.t-30*minute
+ if(!last)return Math.max(now,g.t-60*minute)
+ if(last.status==='ok')return last.phase==='early'||last.at<target?Math.max(now,target):Infinity
+ // A previous run's failure may be retried, but not repeatedly within seconds.
+ const due=last.at+5*minute
+ return Math.max(now,last.at<target?Math.min(due,target):due)
+}
+export function identify(rows,g){
+ if(!Array.isArray(rows))return null
+ const hits=rows.filter(m=>m.id===g.id)
+ const m=hits[0]
+ return hits.length===1&&m.status==='not_started'&&Date.parse(m.time_utc)===g.t&&
+  m.home_team?.id===g.home&&m.away_team?.id===g.away?m:null
+}
+export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,read,save,flush,until}){
+ const stopped=new Set()
+ const active=()=>entries.filter(e=>!stopped.has(e))
+ while(remaining()>=4){
+  const now=clock()
+  const plan=active().map(e=>({e,due:nextCheck(e.g,now)})).filter(({e,due})=>due<e.g.t&&due<=until)
+  const next=Math.min(...plan.map(p=>p.due))
+  if(!Number.isFinite(next)||next>now+30*minute)return
+  if(next>now){await sleep(next-now);continue}
+  if(clock()>until)return
+  // One pair of status checks per league and pass, shared by simultaneous games.
+  const due=plan.filter(p=>p.due<=now).map(p=>p.e)
+  let dirty=false
+  for(const league of new Set(due.map(e=>e.league))){
+   const group=due.filter(e=>e.league===league).sort((a,b)=>a.g.t-b.g.t)
+   if(remaining()<4)break
+   const before=await calendar(league)
+   const results=[]
+   for(const e of group){
+    const g=e.g,m=identify(before?.rows,g)
+    if(!m||clock()>=g.t){stopped.add(e);continue}
+    if(remaining()<3)break
+    const early=clock()<g.t-30*minute
+    const {audit,sheet}=await read(m)
+    if(clock()>=g.t){stopped.add(e);continue}
+    if(['identity','budget','http_401','http_403','http_429'].includes(audit.status))stopped.add(e)
+    results.push({e,audit,sheet,early})
+   }
+   if(!results.length)continue
+   const after=await calendar(league)
+   for(const {e,audit,sheet,early} of results){
+    const g=e.g
+    if(!identify(after?.rows,g)||clock()>=g.t){stopped.add(e);continue}
+    // An early confirmation can be displayed but cannot enter the ranking.
+    const final=!early&&audit.status==='ok'&&sheet&&audit.checks.length===2&&
+     audit.checks.every(c=>c.status==='ok'&&c.at>=g.t-30*minute&&c.at<g.t)
+    const phase=final?'final':early?'early':'check'
+    const proof=[before,after].map(({at,hash})=>({at,hash}))
+    await save(e,{...audit,phase,proof},final?sheet:null)
+    dirty=true
+   }
+  }
+  if(dirty)await flush()
+  if(!dirty&&remaining()<4)return
+ }
+}

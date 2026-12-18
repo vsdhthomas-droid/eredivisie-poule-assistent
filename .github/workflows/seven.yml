@@ -4,11 +4,15 @@ on:
     - cron: '6,21,36,51 9-22 * * *'
     - cron: '26 1,6 * * *'
   push:
+    branches: [main]
     paths:
       - '.github/workflows/seven.yml'
       - 'scripts/seven-data.mjs'
       - 'scripts/seven-publish.mjs'
       - 'scripts/seven-test.mjs'
+      - 'scripts/seven-watch.mjs'
+      - 'scripts/seven-watch-test.mjs'
+      - 'scripts/seven-sync.sh'
       - 'seven-core.mjs'
 permissions:
   contents: write
@@ -19,7 +23,7 @@ jobs:
   prepare:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,26 +37,20 @@ jobs:
           key: seven-history-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: seven-history-v2-
       - run: node scripts/seven-test.mjs
-      - run: node scripts/seven-publish.mjs
+      - run: node scripts/seven-ranking-test.mjs
+      - run: node scripts/seven-watch-test.mjs
+      - name: Publish updates and watch upcoming lineups
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node scripts/seven-publish.mjs
         env:
+          SEVEN_WATCH: '1'
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
           SEVEN_LIMIT: ${{ github.event_name == 'push' && '850' || '75' }}
       - uses: actions/upload-artifact@v4
-        if: hashFiles('seven-evidence/*.enc') != ''
+        if: always() && hashFiles('seven-evidence/*.enc') != ''
         with:
           name: seven-proof-${{ github.run_id }}-${{ github.run_attempt }}
           path: seven-evidence/*.enc
           retention-days: 90
-      - name: Save separate 2.0 data
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- seven.json
-          git diff --cached --quiet && exit 0
-          git commit -m 'Update seven-competition forecasts and pre-match archive'
-          for attempt in 1 2 3; do
-            if git push origin HEAD:main; then exit 0; fi
-            git fetch origin main
-            git rebase origin/main || exit 1
-          done
-          exit 1

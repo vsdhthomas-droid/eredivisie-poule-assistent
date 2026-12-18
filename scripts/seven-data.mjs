@@ -135,3 +135,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  if(packs.length!==7)console.log('Incomplete catalogue',packs.length)
  if(packs.length){await enrich(packs,cache);await enrich(packs,cache,true)}
 }
+
+export function remaining(){
+ return halt?0:Math.max(0,Number(process.env.SEVEN_LIMIT||180)-requests)
+}

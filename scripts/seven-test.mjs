@@ -48,7 +48,7 @@ const testXI=async (...items)=>{
  const {audit,sheet:confirmed}=await readXI(m,async()=>{
   const data=items[n++]
   if(!data)throw Error('status 429')
-  return {data,at:Date.now(),hash:'test'+n}
+  return {data,at:now+n,hash:'test'+n}
  })
  assert.equal(!!confirmed,audit.status==='ok')
  assert.equal(n,items.length)

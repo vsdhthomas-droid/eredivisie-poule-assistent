@@ -17,6 +17,7 @@ shadow.appendChild(root)
 const $=q=>root.querySelector(q),esc=s=>String(s).replace(/[&<>"']/g,v=>'&#'+v.charCodeAt(0)+';')
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('pa2.'+k))??d}catch{return d}}
 const write=(k,v)=>{try{localStorage.setItem('pa2.'+k,JSON.stringify(v))}catch{}}
+let fetchedAt=0
 let state=read('feed',null),cached=!!state,problem='',busy=false
 let league=read('league','nl'),model=read('model',1),code=read('code','A10'),method=read('method','b'),tab='games',view='next',rankScope='league',selected=0
 if(!Object.hasOwn(leagues,league))league='nl'
@@ -47,6 +48,29 @@ function group(){
  for(let g of leagueData()?.last||[])if(!played.some(m=>m.id===g.id))played.push(g)
  return {next,played:played.sort((a,b)=>b.t-a.t)}
 }
+function lineupStatus(g){
+ const now=Date.now(),past=g.t<=now||g.result,check=g.xiChecks?.at(-1)
+ if(!check){
+  if(past)return 'Geen opstellingscontrole vastgelegd'
+  if(g.t-now>3600000)return 'Controle vanaf '+hour(g.t-3600000)
+  return 'Opstellingen nog niet gecontroleerd'
+ }
+ const at=' · '+hour(check.at)
+ if(check.status==='ok'){
+  if(check.phase!=='early')return 'Beide opstellingen bevestigd'+at
+  return 'Vroeg bevestigd'+at+(past?' · Eindcontrole ontbreekt':now<g.t-1800000?' · Eindcontrole rond '+hour(g.t-1800000):' · Wacht op eindcontrole')
+ }
+ const messages={unconfirmed:'Nog niet beide opstellingen bevestigd',changed:'Opstelling gewijzigd',
+  type_conflict:'Type opstelling afgewezen',incomplete:'Opstelling onvolledig',keeper:'Keeper niet eenduidig',
+  identity:'Wedstrijdgegevens wijken af',budget:'Controlelimiet bereikt',http_429:'Bronlimiet bereikt'}
+ return (messages[check.status]||'Opstellingscontrole mislukt')+at
+}
+function nearGame(){
+ return games().some(g=>!g.void&&!g.result&&g.status==='not_started'&&g.t>Date.now()&&g.t-Date.now()<=3600000)
+}
+function fetchStatus(){
+ return problem|| (fetchedAt?'Publicatie opgehaald om '+stamp(fetchedAt,{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'')
+}
 function reason(g,k){
  const n=+k[0],c=k.slice(1),past=g.t<=Date.now()||!!g.result
  const missing=past?'Geen tijdige keuze':'Onvoldoende gegevens'
@@ -56,11 +80,7 @@ function reason(g,k){
   return 'Te weinig duels ('+totals.slice(0,2).join(' / ')+')'
  if(n===6||n===7){
   const check=g.xiChecks?.at(-1)
-  if(!check)return past?'Geen opstellingscontrole vastgelegd':g.t-Date.now()<=35*60000?'Wacht op opstellingscontrole':'Controlevenster vanaf '+hour(g.t-35*60000)
-  if(check.status==='type_conflict')return 'Type opstelling afgewezen'
-  if(check.status==='changed')return 'Opstelling gewijzigd'
-  if(check.status==='unconfirmed')return past?'Laatste controle zonder twee bevestigde basiselftallen':'Wacht op beide basiselftallen'
-  if(check.status!=='ok')return 'Opstellingscontrole niet geslaagd'
+  if(!check||check.status!=='ok'||check.phase==='early')return lineupStatus(g)
   const coverage=check.coverage?.[c]
   if(Array.isArray(coverage)){
    if(coverage.some(s=>s?.missingGames>0))return 'Basiself bevestigd · spelershistorie ontbreekt'
@@ -92,7 +112,8 @@ function card(g,i){
  const k=key(),v=row(g,k),f=v&&g.result?v[method]:v?pick(calc(v),v):null,result=g.result,p=result||f,locked=lock(g,k)
  const line=result?(!eligible(g)?'Buiten ranking · '+countLocks(g)+'/57':locked?'Keuze '+shown(f)+' · '+lineupPoints(5,...f.slice(0,2),...result)+' pt':'Geen tijdige keuze'):g.t<=Date.now()?'Wacht op eindstand':!f?reason(g,k):locked?'Vastgelegd · '+hour(locked.at):'Voorlopig'
  return '<button class="card" data-open="'+i+'"><div class="time">'+(result?'EIND':hour(g.t))+'</div><div class="teams">'+[g.h,g.a].map((s,j)=>'<div>'+crest(g,j)+'<span>'+esc(s)+'</span><b>'+(result?result[j]:f?fmt(f[j]):'–')+'</b></div>').join('')+'</div>'+icon('arrow')+
- '<div class="caption"><span class="'+(locked?'green':'')+'">'+line+'</span>'+(v&&!result&&g.t>Date.now()?'<span>'+dec(f[2])+' verw. pt</span>':'')+'</div></button>'
+ '<div class="caption"><span class="'+(locked?'green':'')+'">'+line+'</span>'+(v&&!result&&g.t>Date.now()?'<span>'+dec(f[2])+' verw. pt</span>':'')+'</div>'+
+ (g.t>Date.now()&&g.t-Date.now()<=3600000&&line!==lineupStatus(g)?'<div class="caption" data-xi>'+lineupStatus(g)+'</div>':'')+'</button>'
 }
 let current=[]
 function schedule(){
@@ -144,9 +165,8 @@ function comparison(g){
 function match(g){
  const excluded=g.t<=Date.now()&&!eligible(g)
  const status=eligible(g)?'Telt mee':g.result?'Buiten de ranking':excluded?'Wacht op eindstand':'Voor de aftrap'
- const check=g.xiChecks?.at(-1)
- const at=Number.isSafeInteger(check?.at)&&check.at<g.t?' · Laatste opstellingscontrole om '+hour(check.at):''
- const info='<p class="muted" data-coverage>'+status+' · '+countLocks(g)+'/57 tijdig vastgelegd'+at+'</p>'
+ const at='<br>'+lineupStatus(g)
+ const info='<p class="muted" data-coverage>'+status+' · '+countLocks(g)+'/57 tijdig vastgelegd'+at+'</p><div class="meta"><small role="status" data-fetch>'+fetchStatus()+'</small><button data-refresh="1" aria-label="Ververs wedstrijd">Ververs</button></div>'
  return '<h2>'+esc(g.h)+' – '+esc(g.a)+'</h2><p class="muted">'+date(g.t)+' · '+hour(g.t)+(g.result?' · Eindstand '+g.result.join(' – '):'')+'</p>'+info+methods()+(excluded?archiveDetail(g):detail(g,key()))+comparison(g)
 }
 function compare(){
@@ -179,22 +199,23 @@ function info(){
 }
 const leaguePicker=()=>'<div class="league"><div class="field"><div></div></div><small>Competitie</small>'+select('league',Object.entries(leagues).map(([id,[n,c]])=>[id,n+' · '+c]),league,'Competitie')+'<span>'+leagues[league][1]+' · '+(leagueData()?leagueData().year+'/'+String(leagueData().year+1).slice(-2):'Laden')+'</span></div>'
 function render(){
- let ld=leagueData(),last=ld?.at,stale=last&&Date.now()-last>90*60000
+ let ld=leagueData(),last=ld?.at,stale=last&&Date.now()-last>(nearGame()?7:90)*60000
  let content=tab==='info'?info():!state?'<div class="blank">'+(problem?'Wedstrijdgegevens niet bereikbaar. Probeer opnieuw.':'Wedstrijden laden…')+'</div>':tab==='rank'?ranking():tab==='compare'?compare():filters()+schedule()
  root.innerHTML='<main><header><img src="./icon.svg" width="36" height="36" alt=""><b>Poule Assistent</b><a href="?classic=1">Klassiek</a><button data-refresh="1" aria-label="Ververs" '+(busy?'disabled':'')+'>'+icon('refresh')+'</button></header>'+
- leaguePicker()+'<div class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(problem?' · '+problem:'')+'</div>'+content+
- '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
+ leaguePicker()+'<div role="status" class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(fetchStatus()?'<br>'+fetchStatus():'')+'</div>'+content+
+ '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.1 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
  const opt=$('[data-field=league] option:checked')
  if(opt)opt.textContent=leagues[league][0]
  root.querySelectorAll('.crest img').forEach(im=>im.onerror=()=>im.remove())
 }
 let opened=null
-function open(g){
+function open(g,keep=false){
  opened=g
  let dlg=$('dialog')
+ const top=dlg.scrollTop
  dlg.innerHTML='<button data-close="1" aria-label="Sluiten">'+icon('close')+'</button>'+match(g)
  if(!dlg.open)dlg.showModal()
- dlg.scrollTop=0
+ dlg.scrollTop=keep?top:0
  dlg.onclose=()=>{opened=null;render()}
 }
 function change(){
@@ -212,7 +233,7 @@ root.addEventListener('click',async ev=>{
  const b=ev.target.closest('button');if(!b)return
  const d=b.dataset
  if(d.close){$('dialog').close();return}
- if(d.refresh){await refresh();return}
+ if(d.refresh){await refresh(true);return}
  if(d.open!=null){open(current[+d.open]);return}
  if(d.copy){
   const txt=current.flatMap(g=>{const v=row(g,key());return v?[g.h+' – '+g.a+'  '+shown(pick(calc(v),v))]:[]}).join('\n')
@@ -229,11 +250,14 @@ root.addEventListener('click',async ev=>{
  if(d.rank)rankScope=d.rank
  change()
 })
-async function refresh(){
- if(busy||opened)return
+async function refresh(manual=false){
+ if(busy)return
  busy=true
- if($('[data-refresh]'))$('[data-refresh]').disabled=true
+ root.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=true)
+ const msg=$('[data-fetch]')||$('.update')
+ if(msg&&(!fetchedAt||opened||manual))msg.textContent='Laatste publicatie ophalen…'
  let loaded=false
+ const previous=state?.updated
  for(const prefix of ['./','https://raw.githubusercontent.com/vsdhthomas-droid/eredivisie-poule-assistent/main/']){
   try{
    const r=await fetch(prefix+'seven.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(9000)})
@@ -241,14 +265,25 @@ async function refresh(){
    const d=await r.json()
    if(d.version!==version||!d.leagues||!d.updated||d.updated<(state?.updated||0))continue
    state=d;write('feed',state);cached=false;problem='';loaded=true
-   if(Date.now()-d.updated<2*60000)break
+   if((!manual||d.updated!==previous)&&Date.now()-d.updated<2*60000)break
   }catch{}
  }
  if(!loaded)problem='Verversen mislukt'
  busy=false
- if(!opened)render()
+ if(loaded)fetchedAt=Date.now()
+ if(opened){
+  const fresh=games().find(g=>g.id===opened.id&&g.t===opened.t&&!g.void&&g.status!=='missing')
+  if(fresh)open(fresh,true)
+  else $('dialog').close()
+ }else render()
 }
 render()
 refresh()
-setInterval(()=>{if(!document.hidden&&!opened)refresh()},120000)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!opened)refresh()})
+let lastPoll=Date.now()
+setInterval(()=>{
+ if(!document.hidden&&Date.now()-lastPoll>=(nearGame()?30000:120000)){
+  lastPoll=Date.now()
+  refresh()
+ }
+},15000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
