@@ -1,4 +1,4 @@
-import {lock,eligible,results,countLocks,covered} from './seven-ranking.mjs'
+import {lock,eligible,results,countLocks,covered} from './seven-ranking.mjs?v=2.1.2'
 import {version,codes,models,keys,keyFor,choose,shown,fmt,size} from './seven-core.mjs'
 import {lineupPoints} from './lineup-model.mjs'
 const leagues={nl:['Eredivisie','Nederland'],de:['Bundesliga','Duitsland'],en:['Premier League','Engeland'],ch:['Championship','Engeland'],es:['La Liga','Spanje'],it:['Serie A','Italië'],fr:['Ligue 1','Frankrijk']}
@@ -57,8 +57,15 @@ function lineupStatus(g){
  }
  const at=' · '+hour(check.at)
  if(check.status==='ok'){
-  if(check.phase!=='early')return 'Beide opstellingen bevestigd'+at
-  return 'Vroeg bevestigd'+at+(past?' · Eindcontrole ontbreekt':now<g.t-1800000?' · Eindcontrole rond '+hour(g.t-1800000):' · Wacht op eindcontrole')
+  const via=check.verification==='cross-v1'?'PitchAPI + Bzzoiro · 22/22 spelers en beide keepers':'PitchAPI · dubbel gecontroleerd'
+  if(check.phase!=='early')return 'Beide opstellingen bevestigd · '+via+at
+  return 'Vroeg bevestigd · '+via+at+(past?' · Eindcontrole ontbreekt':now<g.t-1800000?' · Eindcontrole rond '+hour(g.t-1800000):' · Wacht op eindcontrole')
+ }
+ if(check.status==='unconfirmed'&&check.crossReason){
+  if(check.crossReason==='mismatch')return 'Opstellingen komen niet eenduidig overeen'+at
+  if(check.crossReason==='pending')return 'Nog geen bevestigde opstelling bij Bzzoiro'+at
+  if(['league','event'].includes(check.crossReason))return 'Geen unieke wedstrijdkoppeling bij Bzzoiro'+at
+  return 'Tweede bron niet beschikbaar'+at
  }
  const messages={unconfirmed:'Nog niet beide opstellingen bevestigd',changed:'Opstelling gewijzigd',
   type_conflict:'Type opstelling afgewezen',incomplete:'Opstelling onvolledig',keeper:'Keeper niet eenduidig',
@@ -203,7 +210,7 @@ function render(){
  let content=tab==='info'?info():!state?'<div class="blank">'+(problem?'Wedstrijdgegevens niet bereikbaar. Probeer opnieuw.':'Wedstrijden laden…')+'</div>':tab==='rank'?ranking():tab==='compare'?compare():filters()+schedule()
  root.innerHTML='<main><header><img src="./icon.svg" width="36" height="36" alt=""><b>Poule Assistent</b><a href="?classic=1">Klassiek</a><button data-refresh="1" aria-label="Ververs" '+(busy?'disabled':'')+'>'+icon('refresh')+'</button></header>'+
  leaguePicker()+'<div role="status" class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(fetchStatus()?'<br>'+fetchStatus():'')+'</div>'+content+
- '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.1 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
+ '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.2 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
  const opt=$('[data-field=league] option:checked')
  if(opt)opt.textContent=leagues[league][0]
  root.querySelectorAll('.crest img').forEach(im=>im.onerror=()=>im.remove())

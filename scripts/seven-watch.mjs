@@ -40,7 +40,7 @@ export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,rea
     if(!m||clock()>=g.t){stopped.add(e);continue}
     if(remaining()<3)break
     const early=clock()<g.t-30*minute
-    const {audit,sheet}=await read(m)
+    const {audit,sheet}=await read(m,league)
     if(clock()>=g.t){stopped.add(e);continue}
     if(['identity','budget','http_401','http_403','http_429'].includes(audit.status))stopped.add(e)
     results.push({e,audit,sheet,early})

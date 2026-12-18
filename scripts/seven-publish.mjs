@@ -1,3 +1,5 @@
+import {crossSource} from './seven-cross.mjs'
+import {validCrossXI} from '../seven-ranking.mjs'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {execFileSync} from 'node:child_process'
 import {watch,nextCheck} from './seven-watch.mjs'
@@ -86,24 +88,45 @@ export function inspectXI(data,m){
   sides.some(s=>s.keepers!==1)?'keeper':starters(data,m)?'ok':'duplicates'
  return {status,sides}
 }
-export async function readXI(m,read=pitch){
+export async function readXI(m,read=pitch,verify=null){
  const audit={run:process.env.GITHUB_RUN_ID||null,event:process.env.GITHUB_EVENT_NAME||'offline',attempt:process.env.GITHUB_RUN_ATTEMPT||'1',checks:[],at:Date.now()}
  const result=(status,sheet)=>({audit:{...audit,status,at:Date.now()},sheet})
- let xi
+ let xi,links
  try{
   for(let i=0;i<2;i++){
    if(Date.now()>=Date.parse(m.time_utc))return result('late')
    const r=await read('matches/'+m.id+'/lineups')
    const check=inspectXI(r.data,m)
-   audit.checks.push({...check,at:r.at,hash:r.hash})
-   if(r.at>=Date.parse(m.time_utc))return result('late')
-   if(check.status!=='ok')return result(check.status)
-   if(i===1&&r.at<=audit.checks[0].at)return result('timing')
-   const ids=starters(r.data,m)
+   const sample={...check,at:r.at,hash:r.hash}
+   audit.checks.push(sample)
+   const kick=Date.parse(m.time_utc)
+   if(r.at>=kick||Date.now()>=kick)return result('late')
+   if(i&&r.at<=(audit.checks[0].cross?.at??audit.checks[0].at))return result('timing')
+   let ids
+   if(verify&&check.status==='unconfirmed'&&['home','away'].every(s=>{
+    const v=r.data[s]
+    return v?.confirmed===false?v.lineup_type==='predicted':v?.confirmed===true&&allowedType(v.lineup_type)
+   })){
+    if(i&&!audit.verification)return result('changed')
+    const match=await verify(r.data,m)
+    if(Date.now()>=kick)return result('late')
+    if(!match?.proof){audit.crossReason=match?.reason||'unavailable';return result('unconfirmed')}
+    if(i&&match.proof.mapping!==audit.checks[0].cross.mapping)return result('changed')
+    sample.pitchStatus=check.status
+    sample.status='ok'
+    sample.cross=match.proof
+    audit.verification='cross-v1'
+    ids=match.xi
+    links=match.links
+   }else{
+    if(check.status!=='ok')return result(check.status)
+    if(audit.verification)return result('changed')
+    ids=starters(r.data,m)
+   }
    if(i===1&&JSON.stringify(ids)!==JSON.stringify(xi))return result('changed')
    xi=ids
   }
-  return result('ok',{xi,at:audit.checks[1].at,hashes:audit.checks.map(c=>c.hash)})
+  return result('ok',{xi,links,at:audit.checks[1].cross?.at??audit.checks[1].at,hashes:audit.checks.map(c=>c.hash)})
  }catch(e){
   const msg=e?.message||''
   return result(msg==='budget'?'budget':/^status [0-9]{3}$/.test(msg)?'http_'+msg.slice(-3):'source')
@@ -244,7 +267,9 @@ async function publish(){
  }
  let flushed=false
  if(!entries.some(e=>nextCheck(e.g,Date.now())<=Date.now())){await flush();flushed=true}
- await watch(entries,{sleep,remaining,calendar,read:readXI,save,flush:async()=>{await flush();flushed=true},
+ const cross=crossSource(process.env.BZZOIRO_API_KEY)
+ const read=(m,league)=>readXI(m,pitch,(p,fixture)=>cross(p,fixture,league))
+ await watch(entries,{sleep,remaining,calendar,read,save,flush:async()=>{await flush();flushed=true},
   until:follow?start+65*60000:Date.now()+1000})
  if(!flushed)await flush()
 }
@@ -255,6 +280,10 @@ export function applyXI(e,audit,sheet,year){
  const details={fixture,batchHash,market,sheet,audit:structuredClone(audit)}
  const input=hash(details)
  const observed=Math.max(source,...audit.proof.map(p=>p.at),sheet?.at||0)
+ if(audit.verification&&audit.phase==='final'){
+  if(!validCrossXI(g,audit,observed)){audit.status='invalid_proof';sheet=null}
+  else audit.input=input
+ }
  if(sheet&&audit.phase==='final'&&audit.checks.length===2&&
     audit.checks.every(c=>c.status==='ok'&&c.at>=g.t-1800000&&c.at<g.t)&&
     audit.checks[0].at<audit.checks[1].at&&audit.checks[1].at<=observed){
@@ -266,7 +295,7 @@ export function applyXI(e,audit,sheet,year){
    }
    for(const n of [6,7]){
     const key=n+ctx.c
-    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{prev:res.prev,...(res.partial?{partial:true}:{})}))
+    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{...(audit.verification?{verification:audit.verification}:{}),prev:res.prev,...(res.partial?{partial:true}:{})}))
      audit.added.push(key)
    }
   }

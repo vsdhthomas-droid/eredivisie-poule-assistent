@@ -4,13 +4,35 @@ import {lineupPoints} from './lineup-model.mjs'
 const score=(p,max=Infinity)=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=max)
 const stamp=t=>Number.isSafeInteger(t)&&t>0
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
+export function validCrossXI(g,a,source){
+ if(a?.verification!=='cross-v1'||a.phase!=='final'||a.status!=='ok'||a.checks?.length!==2||
+    !stamp(source)||source>=g.t||a.proof?.length!==2)return false
+ const [first,second]=a.checks
+ const [before,after]=a.proof
+ if(![before,after].every(p=>stamp(p?.at)&&hash(p.hash))||before.at>first?.at||
+    after.at>source||after.at<second?.cross?.at)return false
+ return a.checks.every(c=>{
+  const z=c?.cross
+  return c?.status==='ok'&&c.pitchStatus==='unconfirmed'&&hash(c.hash)&&stamp(c.at)&&
+   c.at>=g.t-1800000&&c.sides?.length===2&&c.sides.every(s=>s?.n===11&&s.keepers===1&&
+    (s.confirmed===true?[null,'','standard'].includes(s.label):s.confirmed===false&&s.label==='predicted'))&&
+   c.sides.some(s=>!s.confirmed)&&z?.provider==='bzzoiro'&&z.confirmed===true&&
+   z.keepers===2&&z.matched===22&&stamp(z.at)&&z.at>=c.at&&z.at<=source&&
+   stamp(z.event)&&stamp(z.league)&&hash(z.hash)&&hash(z.mapping)&&hash(z.eventHash)
+ })&&first.cross.at<second.at&&first.cross.event===second.cross.event&&
+  first.cross.league===second.cross.league&&first.cross.mapping===second.cross.mapping
+}
 export function lock(g,k){
  const q=g.locked?.[k]
  if(!q||!stamp(g.t)||!stamp(q.source)||!stamp(q.at)||q.source>q.at||q.at>=g.t||g.t-q.at>86400000)return null
  if(!score(q.b,5)||!score(q.e,5)||!hash(q.input)||!Array.isArray(q.r)||q.r.length!==(k==='8'?6:2)||!q.r.every(Number.isFinite))return null
  if(/^[67]/.test(k)){
   // A later poll can fail. The two confirmations leading to this lock are decisive.
-  const proof=g.xiChecks?.some(a=>a.status==='ok'&&a.added?.includes(k)&&a.checks?.length===2&&
+  if(q.verification!=null){
+   if(q.verification!=='cross-v1'||!g.xiChecks?.some(a=>a.added?.includes(k)&&a.input===q.input&&validCrossXI(g,a,q.source)))return null
+   return q
+  }
+  const proof=g.xiChecks?.some(a=>!a.verification&&a.status==='ok'&&a.added?.includes(k)&&a.checks?.length===2&&
     a.checks.every(c=>c.status==='ok'&&hash(c.hash)&&stamp(c.at)&&c.at<=q.source&&g.t-c.at<=35*60000&&
      c.sides?.length===2&&c.sides.every(s=>s.confirmed===true&&s.n===11&&s.keepers===1)))
   if(!proof)return null
