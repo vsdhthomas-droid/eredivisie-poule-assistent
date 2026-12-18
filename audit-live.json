@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T16:52:37.550Z",
+  "updated": "2026-12-18T17:48:15.340Z",
   "ledger": [
     {
       "match": "Telstar|Groningen|2026-12-04",
@@ -2779,6 +2779,127 @@
           },
           "fixedEnsemble": {
             "a": 1,
+            "b": 2
+          }
+        }
+      }
+    },
+    {
+      "match": "For Sittard|Sparta Rotterdam|2026-12-19",
+      "kickoff": 1797702300000,
+      "generated": 1797616094210,
+      "oddsObserved": 1797616005033,
+      "cutoff": 1797615900000,
+      "modelVersion": "2.0-audit1",
+      "versionHash": "f99661a4f550523a49905bf659b881d3226265295e529ef36c3d4f25cd360c9b",
+      "historyHash": "b66413f4f44b92581ef762b90a93053b6cb4c0e3a4eacc2af5f2d46312eb4dbd",
+      "market": [
+        2.55,
+        3.65,
+        2.55,
+        1.625,
+        2.2
+      ],
+      "historyCount": 1672,
+      "xgCoverage": 0.9553145271710339,
+      "forecasts": {
+        "5": {
+          "arithmetic60": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic120": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic240": {
+            "a": 2,
+            "b": 2
+          },
+          "thomas": {
+            "a": 2,
+            "b": 2
+          },
+          "ml": {
+            "a": 2,
+            "b": 1
+          },
+          "ensemble": {
+            "a": 2,
+            "b": 1
+          },
+          "pureStrength": {
+            "a": 2,
+            "b": 2
+          },
+          "standard": {
+            "a": 2,
+            "b": 1,
+            "e": 2.2407519855263143,
+            "exact": 0.08220390514132356
+          },
+          "marketFull": {
+            "a": 1,
+            "b": 2,
+            "e": 2.1930250030348803,
+            "exact": 0.0811554637137605
+          },
+          "xg120": {
+            "a": 2,
+            "b": 2
+          },
+          "fixedEnsemble": {
+            "a": 2,
+            "b": 2
+          }
+        },
+        "6": {
+          "arithmetic60": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic120": {
+            "a": 2,
+            "b": 2
+          },
+          "arithmetic240": {
+            "a": 2,
+            "b": 2
+          },
+          "thomas": {
+            "a": 2,
+            "b": 2
+          },
+          "ml": {
+            "a": 2,
+            "b": 1
+          },
+          "ensemble": {
+            "a": 2,
+            "b": 1
+          },
+          "pureStrength": {
+            "a": 2,
+            "b": 2
+          },
+          "standard": {
+            "a": 2,
+            "b": 1,
+            "e": 2.2407519855263143,
+            "exact": 0.08220390514132356
+          },
+          "marketFull": {
+            "a": 1,
+            "b": 2,
+            "e": 2.1930250030348803,
+            "exact": 0.0811554637137605
+          },
+          "xg120": {
+            "a": 2,
+            "b": 2
+          },
+          "fixedEnsemble": {
+            "a": 2,
             "b": 2
           }
         }
