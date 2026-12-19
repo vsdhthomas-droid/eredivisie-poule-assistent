@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T16:50:59.595Z",
+  "updated": "2026-12-19T17:43:11.129Z",
   "source": "ESPN",
   "matches": [
     {
@@ -107,16 +107,10 @@
       "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
       "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
       "date": 1797694200000,
-      "done": false,
-      "x": null,
-      "y": null,
-      "market": [
-        3.7,
-        3.65,
-        1.9523809523809523,
-        1.5882352941176472,
-        2.3
-      ]
+      "done": true,
+      "x": 1,
+      "y": 3,
+      "market": null
     },
     {
       "h": "For Sittard",
@@ -128,9 +122,9 @@
       "x": null,
       "y": null,
       "market": [
-        2.75,
-        3.5,
-        2.45,
+        2.95,
+        3.45,
+        2.3,
         1.7142857142857144,
         2.05
       ]
@@ -148,8 +142,8 @@
         2.75,
         3.65,
         2.4,
-        1.606060606060606,
-        2.25
+        1.5714285714285714,
+        2.3
       ]
     },
     {
