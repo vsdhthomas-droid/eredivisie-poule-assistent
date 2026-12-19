@@ -166,6 +166,11 @@
       "status": "unconfirmed",
       "checkedAt": "2026-12-12T19:52:55.425Z",
       "kickoff": 1797105600000
+    },
+    "Excelsior|AZ Alkmaar|2026-12-19": {
+      "status": "unconfirmed",
+      "checkedAt": "2026-12-19T14:59:07.013Z",
+      "kickoff": 1797694200000
     }
   }
 }
