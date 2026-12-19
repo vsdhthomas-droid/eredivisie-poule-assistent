@@ -159,6 +159,39 @@
           "sha256": "c20ce11a925ff461883ee529becacc8ab65cf1a2c1bc141d8317934cee43ae77"
         }
       ]
+    },
+    {
+      "kind": "forecast",
+      "version": "lineups-v1",
+      "match": "Excelsior|AZ Alkmaar|2026-12-19",
+      "scheduledKickoff": "2026-12-19T15:30:00.000Z",
+      "recordedAt": "2026-12-19T15:29:21.758Z",
+      "homeXg": 1.337372304894698,
+      "awayXg": 1.761779840071766,
+      "coverage": {
+        "home": 10,
+        "away": 10,
+        "complete": 20,
+        "keepers": 1
+      },
+      "evidenceSha256": "a5c081078ce5b06da8594ace76529fa1b5f5ff86effa200f4a97d37225cb0cde",
+      "sources": [
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_0E97Pe/lineups",
+          "observedAt": "2026-12-19T15:29:21.756Z",
+          "sha256": "ed9960797bda986bd48fcb8f7d74e7028cd40ae5e2e90ffb0e0fa736f50f5cd5"
+        },
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_3dh8in/shots",
+          "observedAt": "2026-12-19T15:29:14.887Z",
+          "sha256": "7e78e9bddcc170795c7fac90d8e1b86b3b00bc94224474d1422b7128bb668de0"
+        },
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_1IbtoV/shots",
+          "observedAt": "2026-12-19T15:29:21.475Z",
+          "sha256": "e16cb121595bb962d5ced8f101d7147806e39397c3ee0975869adb0d0b708419"
+        }
+      ]
     }
   ],
   "checks": {
@@ -166,11 +199,6 @@
       "status": "unconfirmed",
       "checkedAt": "2026-12-12T19:52:55.425Z",
       "kickoff": 1797105600000
-    },
-    "Excelsior|AZ Alkmaar|2026-12-19": {
-      "status": "unconfirmed",
-      "checkedAt": "2026-12-19T14:59:07.013Z",
-      "kickoff": 1797694200000
     }
   }
 }
