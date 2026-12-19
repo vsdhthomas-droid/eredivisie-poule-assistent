@@ -199,6 +199,11 @@
       "status": "unconfirmed",
       "checkedAt": "2026-12-12T19:52:55.425Z",
       "kickoff": 1797105600000
+    },
+    "For Sittard|Sparta Rotterdam|2026-12-19": {
+      "status": "unconfirmed",
+      "checkedAt": "2026-12-19T17:31:06.152Z",
+      "kickoff": 1797702300000
     }
   }
 }
