@@ -204,6 +204,11 @@
       "status": "unconfirmed",
       "checkedAt": "2026-12-19T17:31:06.152Z",
       "kickoff": 1797702300000
+    },
+    "Utrecht|Heerenveen|2026-12-19": {
+      "status": "unconfirmed",
+      "checkedAt": "2026-12-19T19:42:24.656Z",
+      "kickoff": 1797710400000
     }
   }
 }
