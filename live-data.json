@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T18:54:30.244Z",
+  "updated": "2026-12-19T19:46:17.159Z",
   "source": "ESPN",
   "matches": [
     {
@@ -118,16 +118,10 @@
       "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
       "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
       "date": 1797702300000,
-      "done": false,
-      "x": null,
-      "y": null,
-      "market": [
-        2.95,
-        3.45,
-        2.3,
-        1.7142857142857144,
-        2.05
-      ]
+      "done": true,
+      "x": 1,
+      "y": 2,
+      "market": null
     },
     {
       "h": "Utrecht",
@@ -139,9 +133,9 @@
       "x": null,
       "y": null,
       "market": [
-        2.75,
+        2.9,
         3.6,
-        2.4,
+        2.3,
         1.5714285714285714,
         2.3
       ]
@@ -171,9 +165,9 @@
       "x": null,
       "y": null,
       "market": [
-        2.1,
+        2.05,
         4,
-        3
+        3.1
       ]
     },
     {
@@ -201,9 +195,9 @@
       "x": null,
       "y": null,
       "market": [
-        4.7,
-        4.5,
-        1.606060606060606
+        4.9,
+        4.6,
+        1.5714285714285714
       ]
     },
     {
@@ -217,8 +211,8 @@
       "y": null,
       "market": [
         1.1111111111111112,
-        9.5,
-        14
+        10.5,
+        16
       ]
     }
   ]
