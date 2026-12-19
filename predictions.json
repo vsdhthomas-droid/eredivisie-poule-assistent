@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T04:23:23.362Z",
+  "updated": "2026-12-19T05:17:11.501Z",
   "predictions": [
     {
       "h": "Excelsior",
@@ -16,7 +16,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-19T04:23:23.362Z",
+      "generated": "2026-12-19T05:17:11.501Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -208,7 +208,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-19T04:23:23.362Z"
+      "researchGenerated": "2026-12-19T05:17:11.501Z"
     },
     {
       "h": "For Sittard",
@@ -225,7 +225,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-19T04:23:23.362Z",
+      "generated": "2026-12-19T05:17:11.501Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -417,7 +417,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-19T04:23:23.362Z"
+      "researchGenerated": "2026-12-19T05:17:11.501Z"
     },
     {
       "h": "Utrecht",
@@ -432,7 +432,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-19T04:23:23.362Z",
+      "generated": "2026-12-19T05:17:11.501Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -624,7 +624,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-19T04:23:23.362Z"
+      "researchGenerated": "2026-12-19T05:17:11.501Z"
     },
     {
       "h": "Nijmegen",
@@ -639,7 +639,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-19T04:23:23.362Z",
+      "generated": "2026-12-19T05:17:11.501Z",
       "threshold5": {
         "a": 1,
         "b": 0,
@@ -831,7 +831,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-19T04:23:23.362Z"
+      "researchGenerated": "2026-12-19T05:17:11.501Z"
     },
     {
       "h": "Feyenoord",
@@ -846,7 +846,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-19T04:23:23.362Z",
+      "generated": "2026-12-19T05:17:11.501Z",
       "threshold5": {
         "a": 2,
         "b": 1,
@@ -1038,7 +1038,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-19T04:23:23.362Z"
+      "researchGenerated": "2026-12-19T05:17:11.501Z"
     },
     {
       "h": "Cambuur",
@@ -1053,7 +1053,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-19T04:23:23.362Z",
+      "generated": "2026-12-19T05:17:11.501Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -1245,7 +1245,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-19T04:23:23.362Z"
+      "researchGenerated": "2026-12-19T05:17:11.501Z"
     },
     {
       "h": "Go Ahead Eagles",
@@ -1260,7 +1260,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-19T04:23:23.362Z",
+      "generated": "2026-12-19T05:17:11.501Z",
       "threshold5": {
         "a": 1,
         "b": 2,
@@ -1452,7 +1452,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-19T04:23:23.362Z"
+      "researchGenerated": "2026-12-19T05:17:11.501Z"
     },
     {
       "h": "PSV Eindhoven",
@@ -1467,7 +1467,7 @@
       ],
       "model": "vorm",
       "weight": 0.5,
-      "generated": "2026-12-19T04:23:23.362Z",
+      "generated": "2026-12-19T05:17:11.501Z",
       "threshold5": {
         "a": 5,
         "b": 2,
@@ -1659,7 +1659,7 @@
           }
         }
       },
-      "researchGenerated": "2026-12-19T04:23:23.362Z"
+      "researchGenerated": "2026-12-19T05:17:11.501Z"
     }
   ],
   "archive": [
