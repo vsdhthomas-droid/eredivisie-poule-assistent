@@ -209,6 +209,11 @@
       "status": "unconfirmed",
       "checkedAt": "2026-12-19T19:42:24.656Z",
       "kickoff": 1797710400000
+    },
+    "Nijmegen|Den Haag|2026-12-20": {
+      "status": "unconfirmed",
+      "checkedAt": "2026-12-20T11:06:29.865Z",
+      "kickoff": 1797765300000
     }
   }
 }
