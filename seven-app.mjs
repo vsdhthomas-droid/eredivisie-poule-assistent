@@ -85,6 +85,17 @@ function nearGame(){
 function fetchStatus(){
  return problem|| (fetchedAt?'Publicatie opgehaald om '+stamp(fetchedAt,{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'')
 }
+function missingHistory(g,n,c,check){
+ const gaps=(n===7?check?.historyGaps:g.historyGaps)?.[c]
+ if(!gaps)return ''
+ const labels=n===5?[['xg','xG'],['xgot','xGOT'],['keeper5','keeperwaarde']]:
+  [['xg','xG'],['players','spelersgegevens'],['keeper7','gemeten keeperwaarde']]
+ const parts=gaps.flatMap((side,i)=>{
+  const missing=labels.filter(([k])=>side[k]>0).map(([k,label])=>label+' in '+side[k]+(side[k]===1?' duel':' duels'))
+  return missing.length?[esc(i?g.a:g.h)+' mist '+missing.join(' en ')]:[]
+ })
+ return parts.join(' · ')
+}
 function reason(g,k){
  const n=+k[0],c=k.slice(1),past=g.t<=Date.now()||!!g.result
  const missing=past?'Geen tijdige keuze':'Onvoldoende gegevens'
@@ -99,13 +110,19 @@ function reason(g,k){
   if(Array.isArray(coverage)){
    if(coverage.some(s=>s?.missingGames>0))return 'Basiself bevestigd · spelershistorie ontbreekt'
    if(coverage.some(s=>s?.keeper===false))return 'Basiself bevestigd · gegevens van de basiskeeper ontbreken'
-   if(n===7&&lock(g,'6'+c))return 'Basiself bevestigd · onvoldoende referentiegegevens voor model 7'
+   if(n===7){
+    const missing=missingHistory(g,n,c,check)
+    if(missing)return 'Basiself bevestigd · '+missing
+    const refs=coverage.flatMap((s,i)=>s?.references<10?[esc(i?g.a:g.h)+' '+s.references+'/10 veldspelerprofielen']:[])
+    if(refs.length)return 'Referentie voor model 7 · '+refs.join(' · ')
+    if(lock(g,'6'+c))return 'Basiself bevestigd · onvoldoende referentiegegevens voor model 7'
+   }
    const gaps=coverage.reduce((a,s)=>a+10-s.usable,0)
    if(gaps>0)return 'Basiself bevestigd · '+gaps+(gaps===1?' veldspelerprofiel ontbreekt':' veldspelersprofielen ontbreken')
   }
   return 'Basiself bevestigd · '+missing.toLowerCase()
  }
- if(n===5&&!past)return 'Onvoldoende schot- of keepersgegevens'
+ if(n===5)return missingHistory(g,n,c)||(!past?'Onvoldoende schot- of keepersgegevens':missing)
  return missing
 }
 const segment=(type,opts,val)=>'<div class="seg">'+opts.map(([k,n])=>'<button data-'+type+'="'+k+'" aria-pressed="'+(k===val)+'">'+n+'</button>').join('')+'</div>'
@@ -272,6 +289,7 @@ function info(){
  return '<h2>De acht modellen</h2><p>7 modellen × 8 uitvoeringen en één onafhankelijk oddsmodel. Kies een model om de wedstrijden te bekijken.</p><div class="compare">'+models.map(([name,desc],i)=>'<button data-model="'+(i+1)+'"><b>'+(i+1)+' · '+name+'</b><small>'+desc+'</small></button>').join('')+'</div>'+
  '<h3>Periodes</h3><p>A gebruikt alle competitieduels. T gebruikt alleen thuisduels van de thuisclub en uitduels van de uitclub. Kies 5, 10 of 15 wedstrijden. Bij W wegen de laatste vijf voor 50% mee, de vijf daarvoor voor 30% en de oudste vijf voor 20%.</p>'+
  '<p>Bij te weinig wedstrijden vullen we aan uit het vorige seizoen van dezelfde competitie. Is dat onvoldoende, dan blijft de keuze open. Bij A corrigeren we voor thuisvoordeel. Bij T zit de locatie in de selectie.</p>'+
+ '<h3>Keeperhistorie van model 5 en 7</h3><p>De app controleert ontbrekende keeperwaarden opnieuw bij PitchAPI. Model 7 vereist een gemeten keeperwaarde voor elk referentieduel. Alleen model 5 mag een nul afleiden als de bevestigde keeper 90 minuten zonder wissel speelde, geen doelpunt tegen kreeg en de tegenstander rechtstreeks 0,00 xGOT rapporteerde.</p>'+
  '<h3>Veldspelers in model 6 en 7</h3><p>Bij ontbrekende xG gebruiken we binnen dezelfde periode ook Bzzoiro. Nul schoten geeft 0 xG. Ontbreekt daarna precies één veldspelerprofiel bij beide teams samen, dan gebruiken we het naar minuten gewogen gemiddelde van basisspelers van dezelfde ploeg in dezelfde linie. Deze keuze krijgt het label Schatting en telt niet mee voor de 57. Keepers worden nooit geschat.</p>'+
  '<h3>Van kansen naar punten</h3><p>Exacte stand kiest de waarschijnlijkste afzonderlijke uitslag. Poulepunten kiest de stand met de hoogste verwachte opbrengst onder 0/4/6/10 en de 5+-regel. Algemeen vereist 57 van 57 geldige keuzes. Modellen vergelijkt de gekozen modellen op hun gedeelde duels. Individueel toont per variant het gemiddelde en de dekking over de afgeronde duels in het archief. Een ontbrekende keuze kost geen punten. Schattingen blijven buiten alle rankings. De eerste geldige keuze binnen 24 uur voor aftrap wordt vastgelegd. Voor M6 en M7 controleert de app in het laatste halfuur tweemaal dezelfde basiself en keepers. Twee bronnen moeten overeenkomen. Bij verschil of ontbrekende gegevens tussen PitchAPI en Bzzoiro raadpleegt de app ESPN. Binnen een ploeg koppelen we op uniek rugnummer en herkenbare naamdelen. Voor de statistieken gebruiken we het spelers-ID.</p>'+
  '<p>De competitiegegevens komen van PitchAPI, odds van ESPN. Beschikbaarheid kan per wedstrijd verschillen. De klassieke app bevat de oorspronkelijke modellen, instellingen en schaduwtest.</p><a class="classic" href="?classic=1">Klassieke app openen →</a>'
@@ -282,7 +300,7 @@ function render(){
  let content=tab==='info'?info():!state?'<div class="blank">'+(problem?'Wedstrijdgegevens niet bereikbaar. Probeer opnieuw.':'Wedstrijden laden…')+'</div>':tab==='rank'?ranking():tab==='compare'?compare():filters()+schedule()
  root.innerHTML='<main><header><img src="./icon.svg" width="36" height="36" alt=""><b>Poule Assistent</b><a href="?classic=1">Klassiek</a><button data-refresh="1" aria-label="Ververs" '+(busy?'disabled':'')+'>'+icon('refresh')+'</button></header>'+
  leaguePicker()+'<div role="status" class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(fetchStatus()?'<br>'+fetchStatus():'')+'</div>'+content+
- '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.5 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
+ '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.6 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
  const opt=$('[data-field=league] option:checked')
  if(opt)opt.textContent=leagues[league][0]
  root.querySelectorAll('.crest img').forEach(im=>im.onerror=()=>im.remove())

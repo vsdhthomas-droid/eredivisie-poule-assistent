@@ -23,11 +23,18 @@ function keepers(side){
  return {starter:first[0].player_id,reserves:subs.map(p=>p.player_id)}
 }
 
-export async function collectKeeperProof(rows,cache,read){
+export async function collectKeeperProof(rows,cache,read,retry=false){
+ let retried=0
  let queried=0,failed=0,verified=0,noBench=0,unverified=0
  for(const m of rows){
   const d=cache[m.id]
-  if(!d||d.xi5||!/^m_[\w-]+$/.test(m.id)||![0,1].some(i=>candidate(m,d,i)))continue
+  if(!d||!/^m_[\w-]+$/.test(m.id)||![0,1].some(i=>candidate(m,d,i)))continue
+  if(d.xi5){
+   // A previous response may have lacked a confirmed bench. Never replace valid proof.
+   if(!retry||retried>=2||[0,1].some(i=>zeroEvidence(m,d,i))||
+      Date.now()-d.xi5.at<72*3600000||![0,1].some(i=>candidate(m,d,i)&&!d.xi5.sides?.[i]))continue
+   retried++
+  }
   try{
    queried++
    const {data,at,hash}=await read('matches/'+m.id+'/lineups')
@@ -46,7 +53,7 @@ export async function collectKeeperProof(rows,cache,read){
    if(++failed>=10)break
   }
  }
- return {queried,failed,verified,noBench,unverified}
+ return {queried,failed,verified,noBench,unverified,retried}
 }
 
 export function zeroEvidence(m,d,i){

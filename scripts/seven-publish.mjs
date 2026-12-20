@@ -9,6 +9,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 import {pathToFileURL} from 'node:url'
 import {remaining,leagues,fixtures,cached,enrich,pitch,hash,history} from './seven-data.mjs'
+import {verifiedHistory,measuredKeeper} from './seven-history.mjs'
 import {zeroEvidence,rule5} from './seven-keeper.mjs'
 import {seal} from './protected-data.mjs'
 import {fieldWindow,version,codes,context,forecasts,marketParams,choose} from '../seven-core.mjs'
@@ -51,15 +52,13 @@ async function markets(pack,now){
 }
 export function attach(rows,cache){
  return rows.map(m=>{
-  let d=cache[m.id],r={...m}
+  let d=verifiedHistory(m,cache[m.id]),r={...m}
   if(!d)return r
   if(d.s)r.x=d.s.v.map(v=>v[0])
-  r.players=d.p?.v
+  r.players=cache[m.id].p?.v
   let teams=[m.h,m.a].map(id=>r.players?.filter(p=>p[1]===id)??[])
-  r.keepers=teams.map(t=>{
-   const keep=t.filter(p=>Number.isFinite(p[6]))
-   return keep.length&&keep.reduce((n,p)=>n+p[2],0)>=88?keep.reduce((n,p)=>n+p[6],0):null
-  })
+  r.keepers=[m.h,m.a].map(id=>measuredKeeper(d.p?.v,id))
+  if(d!==cache[m.id])r.keeperProof=d.repair
   const zero=[0,1].map(i=>zeroEvidence(m,d,i))
   if(zero.some(Boolean))r.zero5=zero
   r.ot=teams.map((t,i)=>d.s?.v[i][1]??(t.length>=11&&t.every(p=>p[4]!=null||p[7]===0)?t.reduce((n,p)=>n+(p[4]??0),0):null))
@@ -174,6 +173,23 @@ export function reconcile(previous,season,now){
  }
  return kept
 }
+// Per club and period. Never expose player IDs or underlying match measurements.
+export function historyGaps(ctx,game){
+ return [game.home,game.away].map((id,i)=>{
+  const items=ctx.sets.get(ctx.lookup(id,i))||[],gaps={}
+  const add=key=>{gaps[key]=(gaps[key]||0)+1}
+  for(const {r,i:side} of items){
+   if(!r.x?.every(Number.isFinite))add('xg')
+   if(!r.ot?.every(Number.isFinite))add('xgot')
+   if(!r.players?.length)add('players')
+   if(!Number.isFinite(r.keepers?.[side])){
+    add('keeper7')
+    if(!(r.zero5?.[side]?.minutes===90&&r.g?.[1-side]===0&&r.ot?.[1-side]===0))add('keeper5')
+   }
+  }
+  return gaps
+ })
+}
 // Coverage only. This does not change model eligibility or extrapolate missing players.
 function availability(ctx,game,xi,recovery){
  return [game.home,game.away].map((id,i)=>{
@@ -184,7 +200,9 @@ function availability(ctx,game,xi,recovery){
   const played=starts.filter(pid=>all.some(row=>row.some(p=>p[0]===pid))).length
   const usable=starts.filter(pid=>all.some((row,j)=>items[j].r.x?.every(Number.isFinite)&&row.some(p=>p[0]===pid&&Number.isFinite(p[3])))).length
   const keeper=all.some(row=>row.some(p=>p[0]===xi[i][0]&&Number.isFinite(p[6])))
-  return {played,usable,keeper,missingGames:all.filter(a=>!a.length).length}
+  const references=new Set(all.flatMap((row,j)=>items[j].r.x?.every(Number.isFinite)?
+   row.filter(p=>p[2]>0&&!Number.isFinite(p[6])&&Number.isFinite(p[3])).map(p=>p[0]):[])).size
+  return {played,usable,keeper,references,missingGames:all.filter(a=>!a.length).length}
  })
 }
 async function publish(){
@@ -203,7 +221,13 @@ async function publish(){
  if(near)process.env.SEVEN_LIMIT=String(Math.max(0,Number(limit||180)-Math.min(48,remaining())))
  try{
   await enrich(packs,cache)
-  await enrich(packs,cache,true)
+  const due=packs.some(pack=>pack.seasons[0].matches.some(m=>{
+   const t=Date.parse(m.time_utc),now=Date.now()
+   if(m.status!=='not_started'||t<=now||t>now+62*60000)return false
+   const game=state.leagues[pack.code]?.games.find(g=>g.id===m.id&&g.t===t&&!g.void)
+   return !game||nextCheck(game,now)<=now+20000
+  }))
+  await enrich(packs,cache,true,!due)
  }finally{
   if(limit==null)delete process.env.SEVEN_LIMIT
   else process.env.SEVEN_LIMIT=limit
@@ -234,9 +258,9 @@ async function publish(){
    const market=joinOdds(m,odds[index])
    const details={fixture,batchHash,market}
    const input=hash(details)
-   const source=Math.max(...derived.map(z=>z.at),...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0)
+   const source=Math.max(...data.map(r=>r.keeperProof?.at||0),...derived.map(z=>z.at),...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0)
    let fresh=0
-   game.preview={};game.windows={};game.logos=market?.logos??game.logos;game.odds=market?.market?.length??0
+   game.preview={};game.windows={};game.historyGaps={};game.logos=market?.logos??game.logos;game.odds=market?.market?.length??0
    game.lineup=game.xiChecks?.at(-1)?.status??'later'
    const processRate=(key,r,flags={})=>{
     if(!r||game.locked[key])return
@@ -247,6 +271,8 @@ async function publish(){
    for(const ctx of contexts){
     const res=forecasts(ctx,game.home,game.away,undefined,season.year)
     game.windows[ctx.c]=[...res.count,...res.prev]
+    const gaps=historyGaps(ctx,game)
+    if(gaps.some(side=>Object.keys(side).length))game.historyGaps[ctx.c]=gaps
     for(const [k,r] of Object.entries(res.rates))processRate(k+ctx.c,r,{prev:res.prev,...(+k===5?{rule5,derived:res.derived}:{}),...(+k>=6&&res.partial?{partial:true}:{})})
    }
    processRate('8',marketParams(market?.market))
@@ -323,6 +349,8 @@ export function applyXI(e,audit,sheet,year){
    if(!res.rates[6]||!res.rates[7]){
     audit.coverage??={}
     audit.coverage[ctx.c]=availability(ctx,g,sheet.xi,sheet.recovery)
+    audit.historyGaps??={}
+    audit.historyGaps[ctx.c]=historyGaps(ctx,g)
    }
    for(const n of [6,7]){
     const key=n+ctx.c

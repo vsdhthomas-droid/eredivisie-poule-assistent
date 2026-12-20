@@ -1,5 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
+import {playerRows,repairHistory} from './seven-history.mjs'
 import {collectKeeperProof} from './seven-keeper.mjs'
 import {seal,unseal} from './protected-data.mjs'
 import {setTimeout as wait} from 'node:timers/promises'
@@ -93,19 +94,12 @@ async function gather(m,cache,players){
   const get=(k,side)=>num(stats.find(s=>s.key===k)?.[side])
   v=['home','away'].map(side=>[get('expected_goals',side),get('expected_goals_on_target',side)??get('expected_goals_on_target_variant',side)])
  }else{
-  if(!Array.isArray(r.data))throw Error('player list')
-  v=r.data.map(row=>{
-   const values=new Map()
-   for(const group of row.stats??[])for(const item of Object.values(group.stats??{}))if(item.key)values.set(item.key,num(item.stat?.value))
-   const get=k=>values.get(k)??null
-   return [row.player.id,row.team_id,get('minutes_played'),get('expected_goals'),get('expected_goals_on_target_variant')??get('expected_goals_on_target'),get('goals'),get('goals_prevented'),get('total_shots')]
-  }).filter(p=>p[2]>0&&[m.h,m.a].includes(p[1]))
-  if(v.length<22||new Set(v.map(p=>p[0])).size!==v.length)throw Error('player coverage')
+  v=playerRows(r.data,m)
  }
  cache[key]??={}
  cache[key][field]={v,at:r.at,hash:r.hash}
 }
-export async function enrich(packs,cache,players=false){
+export async function enrich(packs,cache,players=false,repair=false){
  const selected=[]
  const byLeague=packs.map(pack=>{
   const rows=history(pack,Date.now()),ids=new Set(pack.seasons[0].matches.flatMap(m=>[m.home_team.id,m.away_team.id]))
@@ -125,7 +119,9 @@ export async function enrich(packs,cache,players=false){
    try{await gather(m,cache,players)}catch(e){if(++failures<=3)console.log('input skipped',e.message.slice(0,45))}
   }
  }))
- if(players&&!halt)console.log('Keeper proof',JSON.stringify(await collectKeeperProof(selected,cache,pitch)))
+ if(players&&!halt)console.log('Keeper proof',JSON.stringify(await collectKeeperProof(selected,cache,pitch,repair)))
+ if(players&&repair&&!halt&&remaining()>0)
+  console.log('History repair',JSON.stringify(await repairHistory(packs,cache,pitch,remaining)))
  const all=Object.values(cache)
  console.log('Calls',requests,'teams',all.filter(c=>c.s?.v.every(v=>v[0]!=null)).length,'xgot',all.filter(c=>c.s?.v.every(v=>v[1]!=null)).length,'players',all.filter(c=>c.p).length,'errors',failures)
  await writeFile(path,seal(JSON.stringify(cache),purpose))

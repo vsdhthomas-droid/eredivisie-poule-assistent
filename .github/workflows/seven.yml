@@ -8,6 +8,9 @@ on:
     paths:
       - '.github/workflows/seven.yml'
       - 'scripts/seven-data.mjs'
+      - 'scripts/seven-keeper.mjs'
+      - 'scripts/seven-history.mjs'
+      - 'scripts/seven-history-test.mjs'
       - 'scripts/seven-publish.mjs'
       - 'scripts/seven-test.mjs'
       - 'scripts/seven-field.mjs'
@@ -44,6 +47,7 @@ jobs:
           key: seven-history-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: seven-history-v2-
       - run: node scripts/seven-test.mjs
+      - run: node scripts/seven-history-test.mjs
       - run: node scripts/seven-ranking-test.mjs
       - run: node scripts/seven-watch-test.mjs
       - run: node scripts/seven-cross-test.mjs

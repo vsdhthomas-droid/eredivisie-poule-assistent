@@ -7,6 +7,10 @@ export function nextCheck(g,now){
  if(!last)return Math.max(now,g.t-60*minute)
  // Allow one new double check before kickoff when an older release left gaps.
  if(last.status==='ok'&&last.phase==='final'&&last.coverage&&!last.fieldMethod)return now
+ // A repaired reference can unlock M7 only with a fresh pre-kickoff double check.
+ if(last.status==='ok'&&last.phase==='final'&&last.historyGaps&&g.historyGaps&&
+  Object.entries(last.historyGaps).some(([c,gaps])=>!g.locked?.['7'+c]&&
+   gaps.some(s=>s.keeper7)&&!g.historyGaps[c]?.some(s=>s.keeper7)))return now
  if(last.status==='ok')return last.phase==='early'||last.at<target?Math.max(now,target):Infinity
  // A previous run's failure may be retried, but not repeatedly within seconds.
  const due=last.at+5*minute
