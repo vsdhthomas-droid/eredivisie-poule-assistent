@@ -1,40 +1,7 @@
 {
-  "updated": "2026-12-19T23:42:59.499Z",
+  "updated": "2026-12-20T00:06:39.052Z",
   "source": "ESPN",
   "matches": [
-    {
-      "h": "Utrecht",
-      "a": "For Sittard",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
-      "date": 1797089400000,
-      "done": true,
-      "x": 1,
-      "y": 0,
-      "market": null
-    },
-    {
-      "h": "Heerenveen",
-      "a": "Go Ahead Eagles",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3706.png",
-      "date": 1797097500000,
-      "done": true,
-      "x": 3,
-      "y": 0,
-      "market": null
-    },
-    {
-      "h": "Zwolle",
-      "a": "Excelsior",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2565.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
-      "date": 1797105600000,
-      "done": true,
-      "x": 0,
-      "y": 2,
-      "market": null
-    },
     {
       "h": "PSV Eindhoven",
       "a": "Telstar",
