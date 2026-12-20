@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T04:53:58.193Z",
+  "updated": "2026-12-20T05:48:37.044Z",
   "source": "Bundled historical data and Football-Data CSV when xG available",
   "status": {
     "2021": "CSV does not provide xG columns",
