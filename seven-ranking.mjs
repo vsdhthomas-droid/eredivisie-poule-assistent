@@ -4,7 +4,27 @@ import {lineupPoints} from './lineup-model.mjs'
 const score=(p,max=Infinity)=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=max)
 const stamp=t=>Number.isSafeInteger(t)&&t>0
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
+function validConsensus(g,a,source){
+ if(a.phase!=='final'||a.status!=='ok'||a.checks?.length!==2||a.proof?.length!==2||
+  !stamp(source)||source>=g.t)return false
+ const [first,second]=a.checks,[before,after]=a.proof
+ if(![before,after].every(v=>stamp(v?.at)&&hash(v.hash))||before.at>first?.at||
+    after.at>source||after.at<second?.cross?.at)return false
+ return a.checks.every(c=>{
+  const z=c?.cross,pair=z?.provider
+  const n=pair==='bzz+espn'?2:1
+  if(!['pitch+bzz','pitch+espn','bzz+espn'].includes(pair)||c.status!=='ok'||!stamp(c.at)||c.at<g.t-1800000||
+    !hash(c.hash)||!stamp(z.at)||z.at<c.at||z.at>source||z.confirmed!==true||
+    z.matched!==22||z.keepers!==2||!hash(z.mapping)||!Array.isArray(z.events)||z.events.length!==n||
+    !Array.isArray(z.times)||z.times.length!==n||!z.times.every(t=>stamp(t)&&t>=c.at&&t<=z.at)||
+    !z.events.every(stamp)||![z.hashes,z.eventHashes].every(v=>Array.isArray(v)&&v.length===n&&v.every(hash)))return false
+  return n===2||c.sides?.length===2&&c.sides.every(s=>s.n===11&&s.keepers===1&&
+   (s.confirmed===true?[null,'','standard'].includes(s.label):s.confirmed===false&&s.label==='predicted'))
+ })&&first.cross.at<second.at&&first.cross.mapping===second.cross.mapping&&first.cross.provider===second.cross.provider&&
+ first.cross.events.every((v,i)=>v===second.cross.events[i])
+}
 export function validCrossXI(g,a,source){
+ if(a?.verification==='consensus-v1')return validConsensus(g,a,source)
  if(a?.verification!=='cross-v1'||a.phase!=='final'||a.status!=='ok'||a.checks?.length!==2||
     !stamp(source)||source>=g.t||a.proof?.length!==2)return false
  const [first,second]=a.checks
@@ -29,7 +49,7 @@ export function lock(g,k){
  if(/^[67]/.test(k)){
   // A later poll can fail. The two confirmations leading to this lock are decisive.
   if(q.verification!=null){
-   if(q.verification!=='cross-v1'||!g.xiChecks?.some(a=>a.added?.includes(k)&&a.input===q.input&&validCrossXI(g,a,q.source)))return null
+   if(!['cross-v1','consensus-v1'].includes(q.verification)||!g.xiChecks?.some(a=>a.verification===q.verification&&a.added?.includes(k)&&a.input===q.input&&validCrossXI(g,a,q.source)))return null
    return q
   }
   const proof=g.xiChecks?.some(a=>!a.verification&&a.status==='ok'&&a.added?.includes(k)&&a.checks?.length===2&&

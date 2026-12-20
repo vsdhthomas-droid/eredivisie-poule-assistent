@@ -12,6 +12,8 @@ on:
       - 'scripts/seven-test.mjs'
       - 'scripts/seven-field.mjs'
       - 'scripts/seven-field-test.mjs'
+      - 'scripts/seven-consensus.mjs'
+      - 'scripts/seven-consensus-test.mjs'
       - 'scripts/seven-cross.mjs'
       - 'scripts/seven-cross-test.mjs'
       - 'seven-ranking.mjs'
@@ -45,6 +47,7 @@ jobs:
       - run: node scripts/seven-ranking-test.mjs
       - run: node scripts/seven-watch-test.mjs
       - run: node scripts/seven-cross-test.mjs
+      - run: node scripts/seven-consensus-test.mjs
       - run: node scripts/seven-field-test.mjs
       - name: Publish updates and watch upcoming lineups
         run: |

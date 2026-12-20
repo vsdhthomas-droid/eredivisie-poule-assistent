@@ -1,4 +1,5 @@
 import {fieldSource,playersOf} from './seven-field.mjs'
+import {agreeXI,espnSource} from './seven-consensus.mjs'
 import {crossSource} from './seven-cross.mjs'
 import {validCrossXI} from '../seven-ranking.mjs'
 import {setTimeout as sleep} from 'node:timers/promises'
@@ -15,7 +16,7 @@ const day=86400000
 const espnMarket=o=>{if(!o)return null;const dec=v=>{if(v==null||v==='')return NaN;let n=Number(String(v).replace('−','-'));return Math.abs(n)>=100?(n>0?1+n/100:1+100/-n):NaN};const price=v=>dec(v?.close?.odds??v?.odds??v);let ml=o.moneyline;let vals=[price(ml?.home??o.homeTeamOdds?.moneyLine),price(ml?.draw??o.drawOdds?.moneyLine),price(ml?.away??o.awayTeamOdds?.moneyLine)];if(!vals.every(v=>Number.isFinite(v)&&v>1))return null;let total=o.total;let line=Number(o.overUnder??total?.over?.close?.line);let over=price(total?.over??o.overOdds),under=price(total?.under??o.underOdds);return line===2.5&&over>1&&under>1?[...vals,over,under]:vals};
 
 const norm=v=>(v||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/\b(sc|fc|cf|afc|ac|as|sv|vfl|vfb|calcio|rc|ud|club|bfc|afc|1899|1907|1909|1910|1900|1893|1848|04|05|09|1)\b/g,'').replace(/[^a-z0-9]/g,'')
-const aliases=[['PSV','PSV Eindhoven'],['Twente','Twente Enschede'],['NEC','NEC Nijmegen','Nijmegen'],['AZ','AZ Alkmaar'],['Ajax','Ajax Amsterdam'],['Willem II','Willem 2'],['Excelsior','Excelsior Rotterdam'],['Cambuur','Cambuur Leeuwarden'],['Den Haag','ADO Den Haag'],['Leeds United','Leeds'],['Ipswich Town','Ipswich'],['Wolves','Wolverhampton Wanderers'],['Brighton','Brighton & Hove Albion'],['Tottenham Hotspur','Tottenham'],['West Ham','West Ham United'],['Newcastle United','Newcastle'],['Paris Saint Germain','PSG'],['Inter Milan','Inter','Internazionale'],['AC Milan','Milan'],['Bayern Munich','Bayern München'],['Koln','Cologne'],['Gladbach','Borussia Monchengladbach','Borussia M.Gladbach'],['Athletic Bilbao','Athletic Club'],['Alaves','Deportivo Alaves'],['Celta Vigo','Celta de Vigo'],['Real Betis','Real Betis Balompie'],['Real Sociedad','Real Sociedad de Futbol'],['Barcelona','Barcelona FC'],['Atletico Madrid','Atletico de Madrid']].map(g=>g.map(norm))
+const aliases=[['PSV','PSV Eindhoven'],['Twente','Twente Enschede'],['NEC','NEC Nijmegen','Nijmegen'],['AZ','AZ Alkmaar'],['Ajax','Ajax Amsterdam'],['Willem II','Willem 2'],['Excelsior','Excelsior Rotterdam'],['Cambuur','Cambuur Leeuwarden'],['Den Haag','ADO Den Haag','ADO','FC Den Haag'],['Leeds United','Leeds'],['Ipswich Town','Ipswich'],['Wolves','Wolverhampton Wanderers'],['Brighton','Brighton & Hove Albion'],['Tottenham Hotspur','Tottenham'],['West Ham','West Ham United'],['Newcastle United','Newcastle'],['Paris Saint Germain','PSG'],['Inter Milan','Inter','Internazionale'],['AC Milan','Milan'],['Bayern Munich','Bayern München'],['Koln','Cologne'],['Gladbach','Borussia Monchengladbach','Borussia M.Gladbach'],['Athletic Bilbao','Athletic Club'],['Alaves','Deportivo Alaves'],['Celta Vigo','Celta de Vigo'],['Real Betis','Real Betis Balompie'],['Real Sociedad','Real Sociedad de Futbol'],['Barcelona','Barcelona FC'],['Atletico Madrid','Atletico de Madrid']].map(g=>g.map(norm))
 const nameKey=s=>aliases.find(g=>g.includes(norm(s)))?.[0]||norm(s)
 export function joinOdds(m,all){
  const hits=all.filter(o=>o.date===Date.parse(m.time_utc)&&[m.home_team,m.away_team].every((t,i)=>o.names[i].some(s=>s&&nameKey(s)===nameKey(t.name))))
@@ -40,7 +41,8 @@ async function markets(pack,now){
    })
    const names=['home','away'].map(side=>{const t=c.competitors.find(z=>z.homeAway===side)?.team;return [t?.displayName,t?.name,t?.shortDisplayName]})
    const market=espnMarket(c.odds?.[0])
-   return [{date:Date.parse(e.date),names,market,at,url,logos}]
+   return [{date:Date.parse(e.date),names,market,at,url,logos,
+    event:e.id,teams:['home','away'].map(s=>c.competitors.find(z=>z.homeAway===s)?.team?.id)}]
   }))
  }catch{console.log('Odds unavailable',pack.code,d)}
  }
@@ -92,7 +94,7 @@ export function inspectXI(data,m){
 export async function readXI(m,read=pitch,verify=null){
  const audit={run:process.env.GITHUB_RUN_ID||null,event:process.env.GITHUB_EVENT_NAME||'offline',attempt:process.env.GITHUB_RUN_ATTEMPT||'1',checks:[],at:Date.now()}
  const result=(status,sheet)=>({audit:{...audit,status,at:Date.now()},sheet})
- let xi,links,startersMeta
+ let xi,links,startersMeta,details
  try{
   for(let i=0;i<2;i++){
    if(Date.now()>=Date.parse(m.time_utc))return result('late')
@@ -104,7 +106,22 @@ export async function readXI(m,read=pitch,verify=null){
    if(r.at>=kick||Date.now()>=kick)return result('late')
    if(i&&r.at<=(audit.checks[0].cross?.at??audit.checks[0].at))return result('timing')
    let ids
-   if(verify&&check.status==='unconfirmed'&&['home','away'].every(s=>{
+   if(verify?.consensus){
+    if(['identity','duplicates'].includes(check.status))return result(check.status)
+    const match=await verify(r.data,m)
+    if(Date.now()>=kick)return result('late')
+    if(!match?.proof){
+     audit.crossReason=match?.reason||'unavailable'
+     audit.conflict=match?.conflict
+     return result('unconfirmed')
+    }
+    if(i&&match.proof.mapping!==audit.checks[0].cross.mapping)return result('changed')
+    sample.pitchStatus=check.status
+    sample.status='ok'
+    sample.cross=match.proof
+    audit.verification='consensus-v1'
+    ids=match.xi;links=match.links;details=match.players
+   }else if(verify&&check.status==='unconfirmed'&&['home','away'].every(s=>{
     const v=r.data[s]
     return v?.confirmed===false?v.lineup_type==='predicted':v?.confirmed===true&&allowedType(v.lineup_type)
    })){
@@ -126,7 +143,7 @@ export async function readXI(m,read=pitch,verify=null){
    }
    if(i===1&&JSON.stringify(ids)!==JSON.stringify(xi))return result('changed')
    xi=ids
-   if(i)startersMeta=playersOf(r.data)
+   if(i)startersMeta=playersOf(details??r.data)
   }
   return result('ok',{xi,links,startersMeta,at:audit.checks[1].cross?.at??audit.checks[1].at,hashes:audit.checks.map(c=>c.hash)})
  }catch(e){
@@ -272,7 +289,13 @@ async function publish(){
  if(!entries.some(e=>nextCheck(e.g,Date.now())<=Date.now())){await flush();flushed=true}
  const prepare=fieldSource(process.env.BZZOIRO_API_KEY)
  const cross=crossSource(process.env.BZZOIRO_API_KEY)
- const read=(m,league)=>readXI(m,pitch,(p,fixture)=>cross(p,fixture,league))
+ const espn=espnSource()
+ const read=(m,league)=>{
+  const entry=entries.find(e=>e.league===league&&e.g.id===m.id&&e.g.t===Date.parse(m.time_utc))
+  const verify=p=>agreeXI(p,m,league,()=>cross(p,m,league,true),()=>espn(entry?.market,m,entry?.pack.espn))
+  verify.consensus=true
+  return readXI(m,pitch,verify)
+ }
  await watch(entries,{sleep,remaining,calendar,read,prepare,save,flush:async()=>{await flush();flushed=true},
   until:follow?start+65*60000:Date.now()+1000})
  if(!flushed)await flush()

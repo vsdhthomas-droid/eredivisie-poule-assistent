@@ -4,7 +4,7 @@ export {club,name,norm,leagueNames,country,list,samePlayer,positive,timestamp,da
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex')
 const norm=x=>String(x??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]/g,'')
 const name=x=>typeof x==='string'?x:x?.name
-const aliases=[['AZ Alkmaar','AZ'],['NEC Nijmegen','NEC'],['Deportivo A Coruña','Deportivo La Coruña','Deportivo de La Coruña','RC Deportivo'],['PSV Eindhoven','PSV'],['FC Twente','Twente'],['Cambuur','SC Cambuur'],['Werder Bremen','SV Werder Bremen'],['Bayer Leverkusen','Bayer 04 Leverkusen'],['Willem II','Willem 2','Willem II Tilburg'],['Telstar','SC Telstar'],['Sevilla','Sevilla FC'],['Racing Santander','Racing de Santander','Real Racing Club'],['Barcelona','FC Barcelona'],['Real Sociedad','Real Sociedad de Fútbol'],['Bayern München','Bayern Munich','FC Bayern München'],['Athletic Bilbao','Athletic Club'],['Inter','Inter Milan','Internazionale'],['Milan','AC Milan'],['Celta Vigo','Celta de Vigo'],['Atlético Madrid','Atletico de Madrid'],['Paris Saint-Germain','PSG']].map(g=>g.map(norm))
+const aliases=[['ADO Den Haag','ADO','Den Haag','FC Den Haag'],['AZ Alkmaar','AZ'],['NEC Nijmegen','NEC'],['Deportivo A Coruña','Deportivo La Coruña','Deportivo de La Coruña','RC Deportivo'],['PSV Eindhoven','PSV'],['FC Twente','Twente'],['Cambuur','SC Cambuur'],['Werder Bremen','SV Werder Bremen'],['Bayer Leverkusen','Bayer 04 Leverkusen'],['Willem II','Willem 2','Willem II Tilburg'],['Telstar','SC Telstar'],['Sevilla','Sevilla FC'],['Racing Santander','Racing de Santander','Real Racing Club'],['Barcelona','FC Barcelona'],['Real Sociedad','Real Sociedad de Fútbol'],['Bayern München','Bayern Munich','FC Bayern München'],['Athletic Bilbao','Athletic Club'],['Inter','Inter Milan','Internazionale'],['Milan','AC Milan'],['Celta Vigo','Celta de Vigo'],['Atlético Madrid','Atletico de Madrid'],['Paris Saint-Germain','PSG']].map(g=>g.map(norm))
 const club=x=>aliases.find(g=>g.includes(norm(x)))?.[0]??norm(x)
 const leagueNames={nl:['Eredivisie'],de:['Bundesliga'],en:['Premier League'],ch:['Championship','EFL Championship'],es:['La Liga','LaLiga'],it:['Serie A'],fr:['Ligue 1']}
 const timestamp=x=>typeof x==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x)?Date.parse(x):NaN
@@ -28,9 +28,9 @@ const positive=n=>Number.isSafeInteger(n)&&n>0
 const clean=s=>typeof s==='string'?s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
  .replace(/['’]/g,'').replace(/[^\p{L}]+/gu,' ').trim():''
 const jersey=p=>{
- const v=p.shirt_number??p.jersey_number??p.number??p.shirtNumber??p.jersey
+ const v=p.shirt_number??p.jersey_number??p.number??p.shirtNumber??p.jersey??p.jerseyNumber
  if(v==null||v==='')return null
- return /^[1-9]\d{0,2}$/.test(String(v))?Number(v):NaN
+ return /^0*[1-9]\d{0,2}$/.test(String(v))?Number(v):NaN
 }
 function samePlayer(a,b){
  const x=clean(a.name??a.player_name),y=clean(b.name??b.player_name??b.full_name)
@@ -46,11 +46,42 @@ function samePlayer(a,b){
 const gk=p=>['g','gk','goalkeeper','keeper'].includes(norm(p.position))
 const field=p=>['d','m','f','a','df','mf','fw','defender','midfielder','forward','attacker'].includes(norm(p.position))
 const distinct=items=>new Set(items).size===items.length
-export function align(p,e,b){
+// Looser spelling only within the same team and game. Historical links stay strict.
+function closeSurname(x,y){
+ if(x.length>y.length)return closeSurname(y,x)
+ if(x.length<5||y.length-x.length>1||x[0]!==y[0])return false
+ let i=0
+ while(i<x.length&&x[i]===y[i])i++
+ return x.slice(i+(x.length===y.length?1:0))===y.slice(i+1)
+}
+export function matchShirt(a,b){
+ const number=jersey(a)
+ if(!positive(number)||number!==jersey(b))return false
+ const tokens=x=>clean(x).split(' ').filter(t=>t&&!['van','der','de','den','het','des','da','dos','del','la','el','von','di','du','ter','ten'].includes(t))
+ const x=tokens(a.name??a.player_name),y=tokens(b.name??b.player_name??b.full_name)
+ if(!x.length||!y.length)return false
+ if(x.join(' ')===y.join(' '))return x.some(t=>t.length>=2)
+ if(x.length===2&&y.length===2&&x[0]===y[0]&&x[0].length>1&&closeSurname(x[1],y[1]))return true
+ const [short,long]=x.length<=y.length?[x,y]:[y,x]
+ if(short.length===1)return short[0].length>=3&&long.slice(1).includes(short[0])
+ // Abbreviated forenames and omitted middle or second family names.
+ if(short[0]!==long[0]&&!(short[0][0]===long[0][0]&&(short[0].length===1||long[0].length===1)))return false
+ let j=1,full=false
+ for(const part of short.slice(1)){
+  while(j<long.length&&part!==long[j]&&!(part[0]===long[j][0]&&(part.length===1||long[j].length===1)))j++
+  if(j===long.length)return false
+  if(part===long[j]&&part.length>1)full=true
+  j++
+ }
+ return full
+}
+export {jersey,gk,clean}
+export function align(p,e,b,trace={}){
  if(!e||!positive(e.id)||b?.event_id!==e.id||b.lineup_status!=='confirmed'||b.beta!==false||
   (b.status!=null&&b.status!=='upcoming')||e.home_team_id===e.away_team_id)return null
  const links=[],xi=[]
  for(const s of sides){
+  trace.side=s;trace.reason='structure'
   const team=b.lineups?.[s],a=p[s]?.starters,z=team?.players
   if(!positive(team?.team_id)||team.team_id!==e[s+'_team_id']||
    !Array.isArray(a)||!Array.isArray(z)||a.length!==11||z.length!==11||
@@ -58,15 +89,21 @@ export function align(p,e,b){
    a.filter(x=>x.position_id===11).length!==1||z.filter(gk).length!==1)return null
   for(const rows of [a,z]){
    const names=rows.map(v=>clean(v.name??v.player_name??v.full_name))
-   if(names.some(n=>!n)||!distinct(names)||!distinct(rows.map(jersey).filter(n=>n!=null)))return null
+   if(names.some(n=>!n)||!distinct(names)){trace.reason='name';return null}
+   const jerseys=rows.map(jersey)
+   if(!jerseys.every(positive)||!distinct(jerseys)){trace.reason='number';return null}
   }
   for(const player of a){
-   const hits=z.filter(v=>samePlayer(player,v))
-   if(hits.length!==1)return null
+   trace.number=jersey(player)
+   const hits=z.filter(v=>jersey(v)===trace.number)
+   if(hits.length!==1){trace.reason='number';return null}
+   if(!matchShirt(player,hits[0])){trace.reason='name';return null}
+   trace.reason='role'
    const other=hits[0],keeper=player.position_id===11
    if(keeper?!gk(other):!field(other))return null
    links.push([s,player.player_id,other.id??other.player_id,keeper])
   }
+  delete trace.number
   xi.push([a.find(v=>v.position_id===11).player_id,...a.filter(v=>v.position_id!==11).map(v=>v.player_id).sort()])
  }
  if(!distinct(xi.flat())||!distinct(links.map(v=>v[2])))return null
@@ -89,7 +126,7 @@ export function crossSource(key,request=fetch,clock=Date.now){
    return clock()<end?data:null
   }catch{return null}
  }
- return async (p,m,code)=>{
+ return async (p,m,code,raw=false)=>{
   const t=Date.parse(m.time_utc),g={t,h:m.home_team.name,a:m.away_team.name},now=clock()
   if(!key||halt||calls>=48)return {reason:'unavailable'}
   if(!country[code]||!Number.isFinite(t)||now>=t||t-now>3600000||m.status!=='not_started')return {reason:'time'}
@@ -107,6 +144,7 @@ export function crossSource(key,request=fetch,clock=Date.now){
   const b=await get('events/'+e.id+'/lineups/',end),at=clock()
   if(!b||at>=end)return {reason:'unavailable'}
   if(b.lineup_status!=='confirmed'||b.beta!==false)return {reason:'pending'}
+  if(raw)return {e,b,at,league:id}
   const match=align(p,e,b)
   if(!match)return {reason:'mismatch'}
   const mapping=digest([code,m.id,t,m.home_team.id,m.away_team.id,id,e.id,e.home_team_id,e.away_team_id,match.links])

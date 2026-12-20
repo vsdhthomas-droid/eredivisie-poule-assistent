@@ -1,5 +1,5 @@
-const CACHE='poule-v214-1'
-const app=['./','./index.html','./manifest.webmanifest','./icon.svg','./lineup-model.mjs','./classic-comparison.mjs','./seven-app.mjs?v=2.1.4','./seven-ranking.mjs?v=2.1.3','./seven-core.mjs','./seven-standings.mjs?v=2.1.4','./seven.css?v=2.1.4']
+const CACHE='poule-v215-1'
+const app=['./','./index.html','./manifest.webmanifest','./icon.svg','./lineup-model.mjs','./classic-comparison.mjs','./seven-app.mjs?v=2.1.5','./seven-ranking.mjs?v=2.1.5','./seven-core.mjs','./seven-standings.mjs?v=2.1.5','./seven.css?v=2.1.4']
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(app)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('poule-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
