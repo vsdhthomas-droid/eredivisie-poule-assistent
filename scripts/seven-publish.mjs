@@ -1,15 +1,16 @@
+import {trial} from './seven-trial.mjs'
 import {signature} from './seven-keeper-check.mjs'
 import {fieldSource,playersOf} from './seven-field.mjs'
-import {agreeXI,espnSource} from './seven-consensus.mjs'
+import {agreeXI,espnSource,rememberXI} from './seven-consensus.mjs'
 import {crossSource} from './seven-cross.mjs'
-import {validCrossXI} from '../seven-ranking.mjs'
+import {earlyChoice,validCrossXI} from '../seven-ranking.mjs'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {execFileSync} from 'node:child_process'
 import {watch,nextCheck} from './seven-watch.mjs'
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {gzipSync} from 'node:zlib'
 import {pathToFileURL} from 'node:url'
-import {remaining,leagues,fixtures,cached,enrich,pitch,hash,history} from './seven-data.mjs'
+import {remaining,leagues,fixtures,cached,saveCache,enrich,pitch,hash,history} from './seven-data.mjs'
 import {verifiedHistory,measuredKeeper} from './seven-history.mjs'
 import {zeroEvidence,rule5} from './seven-keeper.mjs'
 import {seal} from './protected-data.mjs'
@@ -113,7 +114,7 @@ function possibleXI(data,m){
 export async function readXI(m,read=pitch,verify=null){
  const audit={run:process.env.GITHUB_RUN_ID||null,event:process.env.GITHUB_EVENT_NAME||'offline',attempt:process.env.GITHUB_RUN_ATTEMPT||'1',checks:[],at:Date.now()}
  const result=(status,sheet)=>({audit:{...audit,status,at:Date.now()},sheet})
- let xi,links,startersMeta,details
+ let xi,links,startersMeta,details,learn,identities
  try{
   for(let i=0;i<2;i++){
    if(Date.now()>=Date.parse(m.time_utc))return result('late')
@@ -146,7 +147,7 @@ export async function readXI(m,read=pitch,verify=null){
     sample.status='ok'
     sample.cross=match.proof
     audit.verification='consensus-v1'
-    ids=match.xi;links=match.links;details=match.players
+    ids=match.xi;links=match.links;details=match.players;learn=match.learn;identities=match.identities
    }else if(verify&&check.status==='unconfirmed'&&['home','away'].every(s=>{
     const v=r.data[s]
     return v?.confirmed===false?v.lineup_type==='predicted':v?.confirmed===true&&allowedType(v.lineup_type)
@@ -171,7 +172,7 @@ export async function readXI(m,read=pitch,verify=null){
    xi=ids
    if(i)startersMeta=playersOf(details??r.data)
   }
-  return result('ok',{xi,links,startersMeta,at:audit.checks[1].cross?.at??audit.checks[1].at,hashes:audit.checks.map(c=>c.hash)})
+  return result('ok',{xi,links,learn,identities,startersMeta,at:audit.checks[1].cross?.at??audit.checks[1].at,hashes:audit.checks.map(c=>c.hash)})
  }catch(e){
   const msg=e?.message||''
   return result(msg==='budget'?'budget':/^status [0-9]{3}$/.test(msg)?'http_'+msg.slice(-3):'source')
@@ -214,8 +215,10 @@ export function historyGaps(ctx,game){
    if(!r.ot?.every(Number.isFinite))add('xgot')
    if(!r.players?.length)add('players')
    if(!Number.isFinite(r.keepers?.[side])){
-    add('keeper7')
-    if(!(r.zero5?.[side]?.minutes===90&&r.g?.[1-side]===0&&r.ot?.[1-side]===0))add('keeper5')
+    if(!(r.zero5?.[side]?.minutes===90&&r.g?.[1-side]===0&&r.ot?.[1-side]===0)){
+     add('keeper7')
+     add('keeper5')
+    }
    }
   }
   return gaps
@@ -292,7 +295,7 @@ async function publish(){
   const inputs=data.map(r=>[r.id,cache[r.id]?.s?.at,cache[r.id]?.s?.hash,cache[r.id]?.p?.at,cache[r.id]?.p?.hash])
   const derived=data.flatMap(r=>(r.zero5??[]).filter(Boolean))
   if(derived.length)console.log('Keeper zeros',pack.code,derived.length)
-  const base={version,rules:'2.1.7',rule5,league:pack.code,observed,data,inputs}
+  const base={version,rules:'2.1.8',rule5,league:pack.code,observed,data,inputs}
   const batchHash=hash(base)
   let evidence=[]
   for(const m of season.matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>now&&Date.parse(m.time_utc)<now+7*day)){
@@ -305,7 +308,9 @@ async function publish(){
    const input=hash(details)
    const source=Math.max(...data.flatMap(r=>[r.keeperProof?.at||0,...Object.values(r.secondary||{}).map(v=>v.at)]),...derived.map(z=>z.at),...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0)
    let fresh=0
-   game.preview={};game.windows={};game.historyGaps={};game.logos=market?.logos??game.logos;game.odds=market?.market?.length??0
+   // Preserve only a verified two-source early XI across runs of this same fixture.
+   game.preview=Object.fromEntries(Object.entries(game.preview??{}).filter(([k])=>earlyChoice(game,k,now)))
+   game.windows={};game.historyGaps={};game.logos=market?.logos??game.logos;game.odds=market?.market?.length??0
    game.lineup=game.xiChecks?.at(-1)?.status??'later'
    const processRate=(key,r,flags={})=>{
     if(!r||game.locked[key])return
@@ -351,9 +356,22 @@ async function publish(){
    return {rows:Array.isArray(data)?data:data.matches,hash,at}
   }catch(err){console.log('Calendar unavailable',code,err.message.slice(0,45));return null}
  }
+ const book=(cache.xiRegistry??={})
+ let registryDirty=false
  const save=async(e,audit,sheet,tentative)=>{
   const ld=state.leagues[e.league]
   const proof=applyXI(e,audit,sheet,ld.year)
+  // Pre-kickoff research only. Never copy a trial choice to the public game.
+  if(proof&&sheet){
+   try{
+    const candidate=trial(e,audit,proof)
+    if(candidate)proof.trial=candidate
+   }catch{console.log('Trial skipped',e.g.id)}
+  }
+  if(proof&&sheet?.learn?.length){
+   rememberXI(book,sheet.learn)
+   registryDirty=true
+  }
   previewXI(e,audit,ld.year,tentative)
   if(proof)await writeFile('seven-evidence/'+e.league+'-'+hash(e.fixture)+'-'+audit.at+'.enc',
    seal(gzipSync(JSON.stringify({base:e.base,evidence:[proof]})),'seven-v2-proof'))
@@ -367,13 +385,14 @@ async function publish(){
  const espn=espnSource()
  const read=(m,league)=>{
   const entry=entries.find(e=>e.league===league&&e.g.id===m.id&&e.g.t===Date.parse(m.time_utc))
-  const verify=p=>agreeXI(p,m,league,()=>cross(p,m,league,true),()=>espn(entry?.market,m,entry?.pack.espn))
+  const verify=p=>agreeXI(p,m,league,()=>cross(p,m,league,true),()=>espn(entry?.market,m,entry?.pack.espn),Date.now,{book,year:entry?.pack.seasons[0].year})
   verify.consensus=true;verify.preview=true
   return readXI(m,pitch,verify)
  }
  await watch(entries,{sleep,remaining,calendar,read,prepare,save,flush:async()=>{await flush();flushed=true},
   until:follow?start+65*60000:Date.now()+1000})
  if(!flushed)await flush()
+ if(registryDirty)await saveCache(cache)
 }
 export function previewXI(e,audit,year,tentative){
  const {g,contexts}=e
@@ -389,7 +408,7 @@ export function previewXI(e,audit,year,tentative){
    const key=n+ctx.c
    if(!res.rates[n]||g.locked[key]||Date.now()>=g.t)continue
    g.preview??={}
-   g.preview[key]={r:res.rates[n],provisional:true,early:audit.status==='ok',until:audit.status==='ok'?g.t-1800000:Math.min(g.t,tentative.at+360000),
+   g.preview[key]={r:res.rates[n],provisional:true,early:audit.status==='ok',observed:tentative.at,until:audit.status==='ok'?g.t:Math.min(g.t,tentative.at+360000),
      field:res.field,estimate:res.estimate,derived:n===7?res.proven:undefined,partial:res.partial}
   }
  }
@@ -422,7 +441,7 @@ export function applyXI(e,audit,sheet,year){
    }
    for(const n of [6,7]){
     const key=n+ctx.c
-    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{...(audit.verification==='consensus-v1'?{rules:'2.1.7'}:{}),...(n===7?{secondary:secondary(ctx,g)}:{}),...(n===7&&res.proven?.some(Boolean)?{derived:res.proven,rule7:rule5}:{}),...(res.field?{field:res.field}:{}),...(res.estimate?{estimate:res.estimate}:{}),...(audit.verification?{verification:audit.verification}:{}),prev:res.prev,...(res.partial?{partial:true}:{})}))
+    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{...(audit.verification==='consensus-v1'?{rules:'2.1.8'}:{}),...(n===7?{secondary:secondary(ctx,g)}:{}),...(n===7&&res.proven?.some(Boolean)?{derived:res.proven,rule7:rule5}:{}),...(res.field?{field:res.field}:{}),...(res.estimate?{estimate:res.estimate}:{}),...(audit.verification?{verification:audit.verification}:{}),prev:res.prev,...(res.partial?{partial:true}:{})}))
      audit.added.push(key)
    }
   }
@@ -431,6 +450,6 @@ export function applyXI(e,audit,sheet,year){
  g.xiChecks??=[]
  g.xiChecks.push(audit)
  g.lineup=audit.status
- return audit.added.length?{input,details,locks:g.locked}:null
+ return audit.added.length?{input,details,observed,locks:g.locked}:null
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)await publish()

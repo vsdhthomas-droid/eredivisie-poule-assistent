@@ -50,7 +50,7 @@ export function espnSource(request=fetch,clock=Date.now){
 }
 // A non-Pitch pair can choose a replacement only if it resolves to an existing
 // Pitch player ID on that team's match sheet. No shirt-based historical lookup.
-function externalPair(p,z,e,trace){
+function externalPair(p,z,e,trace,byNumber=false){
  const players={}
  for(const s of sides){
   const pool=p[s],line=z.b.lineups?.[s]?.players,other=e.b.lineups?.[s]?.players
@@ -58,20 +58,25 @@ function externalPair(p,z,e,trace){
   const all=[...(pool?.starters??[]),...(pool?.substitutes??pool?.bench??pool?.subs??[])]
   const starters=[]
   for(const a of line){
-   const b=other.find(v=>matchShirt(a,v))
+   const b=other.find(v=>byNumber?positive(jersey(a))&&jersey(a)===jersey(v):matchShirt(a,v))
    if(!b||gk(a)!==gk(b)||!gk(a)&&(!field(a)||!field(b)))return null
    const hits=all.filter(v=>jersey(v)===jersey(a))
-   if(hits.length!==1||!matchShirt(hits[0],a)||!matchShirt(hits[0],b))return null
+   if(hits.length!==1||!byNumber&&(!matchShirt(hits[0],a)||!matchShirt(hits[0],b)))return null
    const v=hits[0],start=pool.starters?.includes(v)
    if(start?gk(a)!==(v.position_id===11):gk(a)?v.position_id!==0:![1,2,3].includes(v.position_id))return null
    starters.push(start?v:{...v,position_id:gk(a)?11:30,position:['G','D','M','F'][v.position_id]})
   }
   players[s]={starters}
  }
- const bz=align(players,z.e,z.b,trace),es=align(players,e.e,e.b,trace)
- return bz&&es?{...bz,players,espnLinks:es.links}:null
+ const bz=align(players,z.e,z.b,trace,byNumber),es=align(players,e.e,e.b,trace,byNumber)
+ return bz&&es?{...bz,players,espnLinks:es.links,espnUnmatched:es.unmatched,espnTrusted:es.trusted}:null
 }
-export async function agreeXI(p,m,code,bzz,espn,clock=Date.now){
+// Only a previously corroborated provider ID can veto or confirm a historical identity.
+// The registry lives in the existing encrypted cache. Never learn from a shirt alone.
+export function rememberXI(book,links){
+ for(const [key,value] of links)if(!Object.hasOwn(book,key))book[key]=value
+}
+export async function agreeXI(p,m,code,bzz,espn,clock=Date.now,registry={}){
  const t=Date.parse(m.time_utc),now=clock()
  if(!Number.isFinite(t)||now>=t||t-now>3600000||m.status!=='not_started'||p?.match_id!==m.id||
   m.home_team.id===m.away_team.id||sides.some(s=>!m[s+'_team'].id||p[s+'_team']?.id!==m[s+'_team'].id))return {reason:'identity'}
@@ -83,11 +88,28 @@ export async function agreeXI(p,m,code,bzz,espn,clock=Date.now){
   const votes=[a,b].filter(Boolean)
   if(at>=t||votes.some(v=>!positive(v.at)||v.at>at||v.at<now))return {reason:'time'}
   const events=votes.map(v=>v.e.id)
-  const mapping=digest([code,m.id,t,m.home_team.id,m.away_team.id,source,events,
+  const verified=[],learn=[],unresolved=new Set()
+  for(const [provider,rows,missing,trusted] of [
+   [a?'bzz':'espn',match.links,match.unmatched,match.trusted],['espn',match.espnLinks??[],match.espnUnmatched,match.espnTrusted]
+  ]){
+   for(const [s,pid,ext,gk] of rows){
+    const scope=[code,registry.year,m[s+'_team'].id,provider]
+    const pk=digest([...scope,'pitch',pid]),ek=digest([...scope,'external',ext])
+    const book=registry.book??{}
+    if((book[pk]&&book[pk]!==ek)||(book[ek]&&book[ek]!==pk))return {reason:'mismatch',conflict:{side:s,reason:'identity'}}
+    const named=!missing.includes(pid)
+    if(trusted.includes(pid))learn.push([pk,ek],[ek,pk])
+    if(!named)unresolved.add(pid)
+    if(provider==='bzz'&&(named||book[pk]===ek&&book[ek]===pk))verified.push([s,pid,ext,gk])
+   }
+  }
+  const shirts=unresolved.size
+  const mapping=digest([code,m.id,t,m.home_team.id,m.away_team.id,source,events,verified,learn,shirts,
    votes.map(v=>[v.league,v.e.home_team_id,v.e.away_team_id]),match.links,match.espnLinks,
    sides.map(s=>(match.players??p)[s].starters.map(v=>[v.player_id,jersey(v)]).sort())])
-  return {xi:match.xi,links:a?match.links:undefined,players:match.players,
-   proof:{provider:source,confirmed:true,at,events,times:votes.map(v=>v.at),hashes:votes.map(v=>v.hash??digest(v.b)),
+  return {xi:match.xi,links:a?verified:undefined,players:match.players,learn,
+   identities:[match.links,match.espnLinks],
+   proof:{provider:source,shirts,confirmed:true,at,events,times:votes.map(v=>v.at),hashes:votes.map(v=>v.hash??digest(v.b)),
     eventHashes:votes.map(v=>digest(v.e)),mapping,matched:22,keepers:2}}
  }
  const bz=canVote&&z?.b&&align(p,z.e,z.b,trace)
@@ -99,5 +121,15 @@ export async function agreeXI(p,m,code,bzz,espn,clock=Date.now){
  if(es)return vote('pitch+espn',es,null,e)
  const pair=z?.b&&e?.b&&externalPair(p,z,e,{})
  if(pair)return vote('bzz+espn',pair,z,e)
+ // Prefer a complete named pair. Only fall back to two sets of 11 unique shirts
+ // in the same fixture, on the same side, with the same two goalkeepers.
+ const fallback={}
+ const byBzz=canVote&&z?.b&&align(p,z.e,z.b,fallback,true)
+ if(byBzz)return vote('pitch+bzz',byBzz,z,null)
+ const byEspn=canVote&&e?.b&&align(p,e.e,e.b,fallback,true)
+ if(byEspn)return vote('pitch+espn',byEspn,null,e)
+ const external=z?.b&&e?.b&&externalPair(p,z,e,fallback,true)
+ if(external)return vote('bzz+espn',external,z,e)
+ if(fallback.reason)Object.assign(trace,fallback)
  return {reason:!canVote&&(!z?.b||!e?.b)?'single':z?.b||e?.b?'mismatch':z?.reason||'unavailable',conflict:trace.reason?trace:other.reason?other:undefined}
 }

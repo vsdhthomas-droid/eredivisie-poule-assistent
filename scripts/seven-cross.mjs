@@ -58,7 +58,7 @@ export function matchShirt(a,b){
  const number=jersey(a)
  if(!positive(number)||number!==jersey(b))return false
  const tokens=x=>clean(x).split(' ').filter(t=>t&&!['van','der','de','den','het','des','da','dos','del','la','el','von','di','du','ter','ten'].includes(t))
- const x=tokens(a.name??a.player_name),y=tokens(b.name??b.player_name??b.full_name)
+ const x=tokens(a.name??a.player_name??a.full_name),y=tokens(b.name??b.player_name??b.full_name)
  if(!x.length||!y.length)return false
  if(x.join(' ')===y.join(' '))return x.some(t=>t.length>=2)
  if(x.length===2&&y.length===2&&x[0]===y[0]&&x[0].length>1&&closeSurname(x[1],y[1]))return true
@@ -76,10 +76,10 @@ export function matchShirt(a,b){
  return full
 }
 export {jersey,gk,clean}
-export function align(p,e,b,trace={}){
+export function align(p,e,b,trace={},byNumber=false){
  if(!e||!positive(e.id)||b?.event_id!==e.id||b.lineup_status!=='confirmed'||b.beta!==false||
   (b.status!=null&&b.status!=='upcoming')||e.home_team_id===e.away_team_id)return null
- const links=[],xi=[]
+ const links=[],xi=[],unmatched=[],trusted=[]
  for(const s of sides){
   trace.side=s;trace.reason='structure'
   const team=b.lineups?.[s],a=p[s]?.starters,z=team?.players
@@ -89,7 +89,7 @@ export function align(p,e,b,trace={}){
    a.filter(x=>x.position_id===11).length!==1||z.filter(gk).length!==1)return null
   for(const rows of [a,z]){
    const names=rows.map(v=>clean(v.name??v.player_name??v.full_name))
-   if(names.some(n=>!n)||!distinct(names)){trace.reason='name';return null}
+   if(!byNumber&&(names.some(n=>!n)||!distinct(names))){trace.reason='name';return null}
    const jerseys=rows.map(jersey)
    if(!jerseys.every(positive)||!distinct(jerseys)){trace.reason='number';return null}
   }
@@ -97,10 +97,19 @@ export function align(p,e,b,trace={}){
    trace.number=jersey(player)
    const hits=z.filter(v=>jersey(v)===trace.number)
    if(hits.length!==1){trace.reason='number';return null}
-   if(!matchShirt(player,hits[0])){trace.reason='name';return null}
+   // A name mismatch is allowed. A known full name moved to another shirt is a conflict.
+   const full=v=>clean(v.name??v.player_name??v.full_name)
+   const moved=(row,others)=>full(row).includes(' ')&&others.some(v=>jersey(v)!==trace.number&&full(v)===full(row))
+   if(moved(player,z)||moved(hits[0],a)){trace.reason='number';return null}
+   if(!matchShirt(player,hits[0])){
+    if(!byNumber){trace.reason='name';return null}
+    unmatched.push(player.player_id)
+   }
    trace.reason='role'
    const other=hits[0],keeper=player.position_id===11
    if(keeper?!gk(other):!field(other))return null
+   if(samePlayer(player,other)&&a.filter(v=>full(v)===full(player)).length===1&&
+      z.filter(v=>full(v)===full(other)).length===1)trusted.push(player.player_id)
    links.push([s,player.player_id,other.id??other.player_id,keeper])
   }
   delete trace.number
@@ -108,7 +117,7 @@ export function align(p,e,b,trace={}){
  }
  if(!distinct(xi.flat())||!distinct(links.map(v=>v[2])))return null
  links.sort((a,b)=>String(a[1]).localeCompare(String(b[1])))
- return {xi,links}
+ return {xi,links,unmatched,trusted}
 }
 export function crossSource(key,request=fetch,clock=Date.now){
  let calls=0,halt=false

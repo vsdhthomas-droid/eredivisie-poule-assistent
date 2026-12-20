@@ -4,8 +4,8 @@ import {lineupPoints} from './lineup-model.mjs'
 const score=(p,max=Infinity)=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=max)
 const stamp=t=>Number.isSafeInteger(t)&&t>0
 const hash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s)
-function validConsensus(g,a,source){
- if(a.phase!=='final'||a.status!=='ok'||a.checks?.length!==2||a.proof?.length!==2||
+function validConsensus(g,a,source,early=false){
+ if(a.phase!==(early?'early':'final')||a.status!=='ok'||a.checks?.length!==2||a.proof?.length!==2||
   !stamp(source)||source>=g.t)return false
  const [first,second]=a.checks,[before,after]=a.proof
  if(![before,after].every(v=>stamp(v?.at)&&hash(v.hash))||before.at>first?.at||
@@ -13,7 +13,7 @@ function validConsensus(g,a,source){
  return a.checks.every(c=>{
   const z=c?.cross,pair=z?.provider
   const n=pair==='bzz+espn'?2:1
-  if(!['pitch+bzz','pitch+espn','bzz+espn'].includes(pair)||c.status!=='ok'||!stamp(c.at)||c.at<g.t-1800000||
+  if(!['pitch+bzz','pitch+espn','bzz+espn'].includes(pair)||c.status!=='ok'||!stamp(c.at)||c.at<g.t-(early?3600000:1800000)||
     !hash(c.hash)||!stamp(z.at)||z.at<c.at||z.at>source||z.confirmed!==true||
     z.matched!==22||z.keepers!==2||!hash(z.mapping)||!Array.isArray(z.events)||z.events.length!==n||
     !Array.isArray(z.times)||z.times.length!==n||!z.times.every(t=>stamp(t)&&t>=c.at&&t<=z.at)||
@@ -22,6 +22,16 @@ function validConsensus(g,a,source){
    (s.confirmed===true?[null,'','standard'].includes(s.label):s.confirmed===false&&s.label==='predicted'))
  })&&first.cross.at<second.at&&first.cross.mapping===second.cross.mapping&&first.cross.provider===second.cross.provider&&
  first.cross.events.every((v,i)=>v===second.cross.events[i])
+}
+// The display can bridge a late final check. This predicate never authorizes a lock.
+export function earlyChoice(g,k,now=Date.now()){
+ const v=g.preview?.[k],a=g.xiChecks?.at(-1),source=a?.proof?.[1]?.at
+ if(!/^[67](A|T)(5|10|15|W)$/.test(k)||!v?.provisional||!v.early||!stamp(g.t)||g.t<=now||
+    g.status!=='not_started'||g.void||g.result||g.locked?.[k]||a?.verification!=='consensus-v1'||
+    !Array.isArray(v.r)||v.r.length!==2||!v.r.every(Number.isFinite)||!(source<=now)||
+    !validConsensus(g,a,source,true)||a.checks[0].at>=g.t-1800000||
+    !a.checks.every(c=>c.cross.provider==='bzz+espn'||c.sides?.every(v=>v.confirmed===true)))return null
+ return v
 }
 export function validCrossXI(g,a,source){
  if(a?.verification==='consensus-v1')return validConsensus(g,a,source)
@@ -48,8 +58,12 @@ export function lock(g,k){
  if(!score(q.b,5)||!score(q.e,5)||!hash(q.input)||!Array.isArray(q.r)||q.r.length!==(k==='8'?6:2)||!q.r.every(Number.isFinite))return null
  if(/^[67]/.test(k)){
   // A later poll can fail. The two confirmations leading to this lock are decisive.
+  if(q.rules==='2.1.8'&&q.verification!=='consensus-v1')return null
   if(q.verification!=null){
-   if(q.rules==='2.1.7'&&!g.xiChecks?.some(a=>a.verification==='consensus-v1'&&a.input===q.input&&
+   if(q.rules==='2.1.8'&&!g.xiChecks?.some(a=>a.verification==='consensus-v1'&&a.input===q.input&&
+     a.added?.includes(k)&&validConsensus(g,a,q.source)&&a.checks.every(c=>Number.isSafeInteger(c.cross.shirts)&&
+       c.cross.shirts>=0&&c.cross.shirts<=22&&c.cross.shirts===a.checks[0].cross.shirts)))return null
+   if(['2.1.7','2.1.8'].includes(q.rules)&&!g.xiChecks?.some(a=>a.verification==='consensus-v1'&&a.input===q.input&&
      a.added?.includes(k)&&validConsensus(g,a,q.source)&&a.checks.every(c=>c.cross.provider==='bzz+espn'||
        c.sides?.every(v=>v.confirmed===true))))return null
    if(!['cross-v1','consensus-v1'].includes(q.verification)||!g.xiChecks?.some(a=>a.verification===q.verification&&a.added?.includes(k)&&a.input===q.input&&validCrossXI(g,a,q.source)))return null

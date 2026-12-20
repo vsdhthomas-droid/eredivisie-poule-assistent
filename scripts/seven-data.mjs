@@ -83,6 +83,20 @@ export function history(pack,now){
 export async function cached(){
  try{return JSON.parse(unseal(await readFile(path),purpose))}catch(e){if(e.code!=='ENOENT')throw Error('cache unreadable');return {}}
 }
+export async function saveCache(cache){
+ await writeFile(path,seal(JSON.stringify(cache),purpose))
+}
+// Keep jobs in the existing budget. Prioritize clubs by next kickoff, then recency.
+export function priorHistory(pack,now){
+ const next=new Map()
+ for(const m of pack.seasons[0].matches){
+  const t=Date.parse(m.time_utc)
+  if(m.status!=='not_started'||!(t>now&&t<=now+7*86400000))continue
+  for(const id of [m.home_team.id,m.away_team.id])next.set(id,Math.min(t,next.get(id)??Infinity))
+ }
+ const due=r=>Math.min(next.get(r.h)??Infinity,next.get(r.a)??Infinity)
+ return (a,b)=>due(a)-due(b)||b.t-a.t
+}
 async function gather(m,cache,players){
  const field=players?'p':'s', key=m.id
  if(cache[key]?.[field])return
@@ -106,7 +120,7 @@ export async function enrich(packs,cache,players=false,repair=false){
   const rows=history(pack,Date.now()),ids=new Set(pack.seasons[0].matches.flatMap(m=>[m.home_team.id,m.away_team.id]))
   const need=new Set()
   for(let id of ids)for(let k of ['h','a'])for(let m of rows.filter(z=>z[k]===id).slice(0,15))need.add(m.id)
-  const recent=rows.filter(m=>need.has(m.id))
+  const recent=rows.filter(m=>need.has(m.id)).sort(priorHistory(pack,Date.now()))
   if(players)selected.push(...recent)
   return recent.filter(m=>!cache[m.id]?.[players?'p':'s'])
  })
@@ -126,7 +140,7 @@ export async function enrich(packs,cache,players=false,repair=false){
  if(players&&repair&&!halt)await keeperCheck(packs,cache,history,process.env.BZZOIRO_API_KEY)
  const all=Object.values(cache)
  console.log('Calls',requests,'teams',all.filter(c=>c.s?.v.every(v=>v[0]!=null)).length,'xgot',all.filter(c=>c.s?.v.every(v=>v[1]!=null)).length,'players',all.filter(c=>c.p).length,'errors',failures)
- await writeFile(path,seal(JSON.stringify(cache),purpose))
+ await saveCache(cache)
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const packs=await fixtures(),cache=await cached()

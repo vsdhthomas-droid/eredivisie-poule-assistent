@@ -70,3 +70,29 @@ try{
  assert.equal((await simulate(91)).reads,0)
  console.log('XI watch passed: early, retry, final, late, change, calendar, budget, 16 locks, archive preservation')
 }finally{Date.now=real}
+
+// A run starts at T−67 with 24/75 requests spent. Another competition keeps retrying.
+// The last four requests must survive until the T−30 check of the confirmed XI.
+{
+ let now=t-67*min,spent=24
+ const other={...match,id:'other',time_utc:new Date(t-30*min).toISOString()}
+ const nl={league:'nl',g:game()},de={league:'de',g:{...game(),id:'other',t:t-30*min}}
+ const timeline=[]
+ await watch([de,nl],{clock:()=>now,until:now+65*min,remaining:()=>75-spent,
+  sleep:async n=>{assert.ok(n>0);now+=n},
+  calendar:async league=>{spent++;return {at:now,hash,rows:[league==='nl'?match:other]}},
+  read:async(m,league)=>{
+   const ok=league==='nl'&&now>=t-45*min,status=ok?'ok':'unconfirmed'
+   const checks=[{at:now,status},{at:++now,status}]
+   spent+=2
+   return {audit:{status,checks,at:now},sheet:ok?{}:null}
+  },
+  save:async(e,audit)=>{
+   ;(e.g.xiChecks??=[]).push(audit)
+   if(e===nl)timeline.push([Math.round((t-now)/min),audit.phase,audit.status])
+  },flush:async()=>{}
+ })
+ assert.deepEqual(timeline,[[60,'early','unconfirmed'],[55,'early','unconfirmed'],[50,'early','unconfirmed'],[45,'early','ok'],[30,'final','ok']])
+ assert.equal(spent,72)
+ console.log('Final XI protected at T-30 within 75 requests across two leagues')
+}

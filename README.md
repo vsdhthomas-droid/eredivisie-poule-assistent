@@ -23,6 +23,30 @@ Versie 2.1.6 controleert voor komende wedstrijden ontbrekende gemeten keeperwaar
 
 De lokale controle met `node scripts/seven-history-test.mjs` gebruikt testgegevens voor alle acht periodes. Controleer bij de volgende automatische uitvoering de aantallen onder `History repair` en bij de eerstvolgende geldige dubbele opstellingscontrole de geregistreerde hiaten. Een geslaagde technische test toont nog geen extra werkelijke dekking. Bestaande keuzes blijven staan, ook na een gegevensaanvulling.
 
+### Versie 2.1.8 · rugnummers en voorbereiding • 20 december 2026
+
+Bij een verschil in schrijfwijze kan een volledig paar opstellingen overeenkomen op rugnummer. Dezelfde wedstrijd, aftrap, ploegen, elf unieke nummers per kant, beide keepers, unieke spelers-ID’s en twee gelijkblijvende bevestigingen in het laatste halfuur blijven vereist. Eerst zoeken we een paar met overeenkomende namen. Een volledige naam op een ander nummer of een conflict met een eerder gekoppelde ID blokkeert de koppeling. PitchAPI mag met een voorlopige lijst geen stem uitbrengen. Twee andere bronnen kunnen dan de elf bepalen als alle spelers uniek op het wedstrijdformulier terug te vinden zijn. De app vermeldt hoeveel spelers alleen op nummer gekoppeld zijn.
+
+Het rugnummer geldt uitsluitend voor de wedstrijd. De versleutelde cache onthoudt per competitie, seizoen, club en bron alleen tweezijdige ID-koppelingen die ook op naam zijn gecontroleerd. De historische gegevens blijven op spelers-ID. De voorbereiding geeft voorrang aan de clubs met de eerstvolgende aftrap binnen zeven dagen. De bestaande verzoeklimieten blijven gelden.
+
+Als de ontbrekende spelerslijst, team-xG of keeperreferentie voor een nog open keuze is aangevuld, volgt vóór de aftrap een nieuwe dubbele controle. Een onderbouwde nul voor de teamkeeper telt daarbij als beschikbare referentie. Voor de individuele keeper blijft een meting vereist.
+
+#### Beschikbaarheid rond de aftrap
+
+Bij [PSV–PEC op 20 december om 19.15 uur](https://github.com/vsdhthomas-droid/eredivisie-poule-assistent/commit/93381948f93446894c68dccfe646a99d0ecab248) bevatte het archief zestien vroege keuzes. Die verdwenen op T−30. De [eindcontrole](https://github.com/vsdhthomas-droid/eredivisie-poule-assistent/commit/99a693421afb5e1b485abc628e04717d3fb58c41) kwam om 19.49 uur. De eerdere taak had na 24 voorbereidende verzoeken en twaalf rondes van vier nog drie verzoeken over. Voor een volgende dubbele controle zijn er vier nodig.
+
+Een vroege keuze op basis van twee bevestigde bronnen blijft zichtbaar tot de volgende controle of de aftrap. De app vermeldt het tijdstip, een eventuele vertraging en de uitsluiting van de ranking. Een onbevestigde voorvertoning van één bron behoudt de korte vervaltijd. Het geplande proces reserveert ruimte voor de eerste controle in het laatste halfuur voordat het een andere wedstrijd opnieuw opvraagt. Dit verandert geen limieten. Een vertraagde start van de taak of ontbrekende brongegevens kunnen nog steeds voor vertraging zorgen.
+
+#### Afzonderlijke proef voor M6 en M7
+
+De proef `xi-minutes-1` blijft buiten de app en de officiële ranking. De zes periodes per model zijn A10, A15, AW, T10, T15 en TW. De bestaande vijfduelsvarianten blijven beschikbaar in de officiële reeks van 57. Bij tien teamduels gebruiken we vijftien wedstrijden voor de speler. De gewogen vensters houden de verdeling 50/30/20. De laatste vijftien wedstrijden moeten beschikbaar zijn binnen dezelfde thuis/uit-selectie. Ontbrekende xG voor een gespeelde periode van een huidige veldspeler wordt niet als nul geteld.
+
+Het aanvalsprofiel gebruikt xG per 90 minuten met drie wedstrijden aan ploeggemiddelde als uitgangspunt. De som van de tien veldspelers wordt gedeeld door de verwachte som van de gebruikelijke, naar minuten gewogen bezetting. M6 past deze verhouding toe op de eigen team-xG en combineert die met de team-xGA van de tegenstander en diens gemeten keeperprofiel. M7 past de verhouding toe op de vastgelegde M4 en corrigeert voor de afwijking van de keeper ten opzichte van de ploeg. Beide varianten laten de toerekening van volledige wedstrijd-xGA aan individuele verdedigers achterwege. Het archief bevat geen volledige schottijdlijn per speler.
+
+De proef vereist een tijdig vastgelegd origineel zonder schatting, de bijbehorende dubbele controle en een tijdige M4. Alleen het bestaande versleutelde bewijs krijgt de proefkeuzes, scorekansen, meettijd en verwijzing naar de invoer. De vergelijking via `evaluateTrial` gebruikt per variant dezelfde afgeronde duels, beide keuzemethoden afzonderlijk, de 5+-regels en de marge na weglating van het voordeligste duel. Een ontbrekend resultaat blijft buiten de noemer. Beoordeel pas na minimaal 50 gedeelde wedstrijden per variant, met controle van de dekking en de werkelijke doelpunten. De proef kan alleen kwaliteit op de gedeelde duels meten. Een eventuele dekkingswinst van de spelersherkenning moet afzonderlijk worden gevolgd.
+
+Lokale controle van de kandidaat op 20 december 2026 met het [archief van 18.20 uur Nederlandse tijd](https://github.com/vsdhthomas-droid/eredivisie-poule-assistent/blob/5cad42bacd1a6d9c25c94dd0244ac34a5f5877ca/seven.json) liet alle 3.104 vastgelegde keuzes intact. De drie rankings zijn gecontroleerd over 74 afgeronde wedstrijden, per competitie en gezamenlijk. Er was één geldig duel met 57/57. De nieuwe code voor rugnummers en de rekenproef is met gesimuleerde bronantwoorden getest. Voor de eerdere naamconflicten is geen nieuwe voorspelling gemaakt.
+
 ### Versie 2.1.7 · dekking en bronnen • 20 december 2026
 
 Bij 41 komende wedstrijden waren aanvankelijk 29 volledige markten beschikbaar. Minimaal 37 zijn nodig voor 90% in die groep. Het [oorspronkelijke bestand](https://github.com/vsdhthomas-droid/eredivisie-poule-assistent/blob/b274e66ffbb02c1b974b12baee270d3710c8186c/seven.json) onderscheidt voorlopige gegevens van vastgelegde keuzes. Meet de gerealiseerde M8-dekking apart over gespeelde duels met een tijdige keuze.

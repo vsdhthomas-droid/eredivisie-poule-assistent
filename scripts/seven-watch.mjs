@@ -9,8 +9,12 @@ export function nextCheck(g,now){
  if(last.status==='ok'&&last.phase==='final'&&last.coverage&&!last.fieldMethod)return now
  // A repaired reference can unlock M7 only with a fresh pre-kickoff double check.
  if(last.status==='ok'&&last.phase==='final'&&last.historyGaps&&g.historyGaps&&
-  Object.entries(last.historyGaps).some(([c,gaps])=>!g.locked?.['7'+c]&&
-   gaps.some(s=>s.keeper7)&&!g.historyGaps[c]?.some(s=>s.keeper7)))return now
+  Object.entries(last.historyGaps).some(([c,gaps])=>{
+   const unresolved6=!g.locked?.['6'+c],unresolved7=!g.locked?.['7'+c]
+   const needed=unresolved6||unresolved7?['players','xg']:[]
+   if(unresolved7)needed.push('keeper7')
+   return needed.some(key=>gaps.some(s=>s[key])&&!g.historyGaps[c]?.some(s=>s[key]))
+  }))return now
  if(last.status==='ok')return last.phase==='early'||last.at<target?Math.max(now,target):Infinity
  // A previous run's failure may be retried, but not repeatedly within seconds.
  const due=last.at+5*minute
@@ -24,20 +28,41 @@ export function identify(rows,g){
   m.home_team?.id===g.home&&m.away_team?.id===g.away?m:null
 }
 export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,read,prepare,save,flush,until}){
- const stopped=new Set()
+ const stopped=new Set(),deferred=new Map()
+ const target=e=>e.g.t-30*minute
+ const scheduled=(e,now)=>Math.max(nextCheck(e.g,now),deferred.get(e)??0)
+ // The first check in the final window needs two calendars and two XI reads.
+ // An unconfirmed retry in another league must not use that last block of four.
+ const pending=(e,now)=>target(e)<=until&&Number.isFinite(nextCheck(e.g,now))&&
+  !e.g.xiChecks?.some(a=>a.checks?.[0]?.at>=target(e))
+ const priority=(e,now)=>pending(e,now)&&now>=target(e)
  const active=()=>entries.filter(e=>!stopped.has(e))
  while(remaining()>=4){
   const now=clock()
-  const plan=active().map(e=>({e,due:nextCheck(e.g,now)})).filter(({e,due})=>due<e.g.t&&due<=until)
+  const plan=active().map(e=>({e,due:scheduled(e,now)})).filter(({e,due})=>due<e.g.t&&due<=until)
   const next=Math.min(...plan.map(p=>p.due))
   if(!Number.isFinite(next)||next>now+30*minute)return
   if(next>now){await sleep(next-now);continue}
   if(clock()>until)return
   // One pair of status checks per league and pass, shared by simultaneous games.
-  const due=plan.filter(p=>p.due<=now).map(p=>p.e)
+  const ready=plan.filter(p=>p.due<=now).map(p=>p.e)
+   .sort((a,b)=>Number(priority(b,now))-Number(priority(a,now))||target(a)-target(b))
+  const due=[]
+  let available=remaining()
+  const reserved=active().filter(e=>pending(e,now)&&target(e)>now)
+  // Schedule urgent checks first. A group in one league shares its two calendar reads.
+  for(const e of ready){
+   const cost=due.some(q=>q.league===e.league)?2:4
+   if(!priority(e,now)&&reserved.length&&available-cost<4*reserved.length){
+    deferred.set(e,Math.min(...reserved.map(target)))
+    continue
+   }
+   if(available>=cost){available-=cost;due.push(e)}
+  }
+  if(!due.length)continue
   let dirty=false
   for(const league of new Set(due.map(e=>e.league))){
-   const group=due.filter(e=>e.league===league).sort((a,b)=>a.g.t-b.g.t)
+   const group=due.filter(e=>e.league===league)
    if(remaining()<4)break
    const before=await calendar(league)
    const results=[]

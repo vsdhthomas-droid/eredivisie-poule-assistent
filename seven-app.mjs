@@ -1,5 +1,5 @@
-import {standings,pointsFor} from './seven-standings.mjs?v=2.1.7'
-import {lock,eligible,countLocks,covered} from './seven-ranking.mjs?v=2.1.7'
+import {standings,pointsFor} from './seven-standings.mjs?v=2.1.8'
+import {earlyChoice,lock,eligible,countLocks,covered} from './seven-ranking.mjs?v=2.1.8'
 import {version,codes,models,keys,keyFor,choose,shown,fmt,size} from './seven-core.mjs'
 const leagues={nl:['Eredivisie','Nederland'],de:['Bundesliga','Duitsland'],en:['Premier League','Engeland'],ch:['Championship','Engeland'],es:['La Liga','Spanje'],it:['Serie A','Italië'],fr:['Ligue 1','Frankrijk']}
 const icons={
@@ -43,7 +43,11 @@ function pick(out,v){
 const key=()=>keyFor(model,code),leagueData=()=>state?.leagues?.[league]
 function row(g,k){
  const v=g.preview?.[k]
- return lock(g,k)||(g.t>Date.now()&&g.status==='not_started'&&(!v?.provisional||v.until>Date.now())?v:null)
+ const frozen=lock(g,k),now=Date.now()
+ if(frozen)return frozen
+ if(g.void||g.result||g.t<=now||g.status!=='not_started')return null
+ if(v?.early)return earlyChoice(g,k,now)
+ return !v?.provisional||v.until>now?v:null
 }
 function alternative(g,k){
  if(g.result||g.void||g.t<=Date.now()||g.status!=='not_started'||row(g,k))return ''
@@ -54,7 +58,7 @@ function alternative(g,k){
   if(!v||v.estimate||v.provisional)continue
   const label='M'+alt[0]+' · '+(alt[1]==='T'?'Thuis/uit':'Alle duels')+' · '+alt.slice(2)
   return '<span data-alternative>Alternatief · '+label+' · <b>'+shown(v.at?v[method]:pick(calc(v),v))+'</b> · '+
-   (v.at?'vastgelegd '+hour(v.at):'voorlopig')+'</span>'
+   (v.at?'vastgelegd '+(day(v.at)===day(g.t)?'':day(v.at)+' ')+hour(v.at):'voorlopig')+'</span>'
  }
  return ''
 }
@@ -76,14 +80,15 @@ function lineupStatus(g){
  const at=' · '+hour(check.at)
  if(check.status==='ok'){
   const pair={'pitch+bzz':'PitchAPI + Bzzoiro','pitch+espn':'PitchAPI + ESPN','bzz+espn':'Bzzoiro + ESPN'}[check.checks?.[0]?.cross?.provider]
-  const via=pair?pair+' · 22/22 spelers en beide keepers':check.verification==='cross-v1'?'PitchAPI + Bzzoiro · 22/22 spelers en beide keepers':'PitchAPI · dubbel gecontroleerd'
+  const shirts=check.checks?.[0]?.cross?.shirts
+  const via=pair?pair+(shirts?' · 22/22 rugnummers en beide keepers · '+shirts+' alleen op nummer':' · 22/22 spelers en beide keepers'):check.verification==='cross-v1'?'PitchAPI + Bzzoiro · 22/22 spelers en beide keepers':'PitchAPI · dubbel gecontroleerd'
   if(check.phase!=='early')return 'Beide opstellingen bevestigd · '+via+at
-  return 'Vroeg bevestigd · '+via+at+(past?' · Eindcontrole ontbreekt':now<g.t-1800000?' · Eindcontrole rond '+hour(g.t-1800000):' · Wacht op eindcontrole')
+  return 'Vroeg bevestigd · '+via+at+(past?' · Eindcontrole ontbreekt':now<g.t-1800000?' · Eindcontrole rond '+hour(g.t-1800000):' · Eindcontrole vertraagd')
  }
  if(check.status==='unconfirmed'&&check.crossReason){
   if(check.crossReason==='mismatch'){
    const v=check.conflict
-   const issue={number:'rugnummer',role:'positie',name:'spelersnaam',structure:'opstelling'}[v?.reason]
+   const issue={identity:'spelers-ID',number:'rugnummer',role:'positie',name:'spelersnaam',structure:'opstelling'}[v?.reason]
    return 'Geen overeenstemming'+(issue?' · '+esc(v.side==='home'?g.h:g.a)+' · '+issue+(Number.isInteger(v.number)?' nr. '+v.number:''):'')+at
   }
   if(check.crossReason==='single')return 'Wacht op twee bevestigde bronnen'+at
@@ -160,7 +165,7 @@ function crest(g,i){
 }
 function fieldNote(g,v){
  const notes=[]
- if(v?.provisional)notes.push(v.early?'Vroeg bevestigd · buiten ranking':'Voorlopige opstelling · PitchAPI · buiten ranking')
+ if(v?.provisional)notes.push(v.early?'Voorlopige keuze · buiten ranking':'Voorlopige opstelling · PitchAPI · buiten ranking')
  if(v?.prices)notes.push('Bron · '+esc(v.prices.via)+(v.prices.book?' · '+esc(v.prices.book):v.prices.via==='ESPN'?'':' · marktgemiddelde')+
   ' · opgehaald '+hour(v.prices.at)+(v.prices.updated?' · bron '+day(v.prices.updated)+' '+hour(v.prices.updated):''))
  if(v?.secondary?.some(Boolean))notes.push('Keeperwaarde gecontroleerd via Bzzoiro en schoten')
@@ -177,7 +182,7 @@ function fieldNote(g,v){
 function card(g,i){
  const k=key(),v=row(g,k),f=v&&g.result?v[method]:v?pick(calc(v),v):null,result=g.result,p=result||f,locked=lock(g,k)
  const points=pointsFor(g,k,method)
- const line=result?(points!=null?'Keuze '+shown(f)+' · '+points+' pt':locked?.estimate?'Schatting · buiten ranking':'Geen tijdige keuze'):g.t<=Date.now()?'Wacht op eindstand':!f?reason(g,k):locked?'Vastgelegd · '+hour(locked.at):v?.provisional?'Voorlopige opstelling':'Voorlopig'
+ const line=result?(points!=null?'Keuze '+shown(f)+' · '+points+' pt':locked?.estimate?'Schatting · buiten ranking':'Geen tijdige keuze'):g.t<=Date.now()?'Wacht op eindstand':!f?reason(g,k):locked?'Vastgelegd · '+hour(locked.at):v?.early?'Voorlopig · '+hour(v.observed??g.xiChecks.at(-1).at):v?.provisional?'Voorlopige opstelling':'Voorlopig'
  return '<button class="card" data-open="'+i+'"><div class="time">'+(result?'EIND':hour(g.t))+'</div><div class="teams">'+[g.h,g.a].map((s,j)=>'<div>'+crest(g,j)+'<span>'+esc(s)+'</span><b>'+(result?result[j]:f?fmt(f[j]):'–')+'</b></div>').join('')+'</div>'+icon('arrow')+
  '<div class="caption"><span class="'+(locked?'green':'')+'">'+line+'</span>'+(v&&!result&&g.t>Date.now()?'<span>'+dec(f[2])+' verw. pt</span>':'')+'</div>'+
  (!v&&alternative(g,k)?'<div class="caption">'+alternative(g,k)+'</div>':'')+
@@ -317,6 +322,7 @@ function info(){
  return '<h2>De acht modellen</h2><p>7 modellen × 8 uitvoeringen en één onafhankelijk oddsmodel. Kies een model om de wedstrijden te bekijken.</p><div class="compare">'+models.map(([name,desc],i)=>'<button data-model="'+(i+1)+'"><b>'+(i+1)+' · '+name+'</b><small>'+desc+'</small></button>').join('')+'</div>'+
  '<h3>Periodes</h3><p>A gebruikt alle competitieduels. T gebruikt alleen thuisduels van de thuisclub en uitduels van de uitclub. Kies 5, 10 of 15 wedstrijden. Bij W wegen de laatste vijf voor 50% mee, de vijf daarvoor voor 30% en de oudste vijf voor 20%.</p>'+
  '<p>Bij te weinig wedstrijden vullen we aan uit het vorige seizoen van dezelfde competitie. Is dat onvoldoende, dan blijft de keuze open. Bij A corrigeren we voor thuisvoordeel. Bij T zit de locatie in de selectie.</p>'+
+ '<h3>Opstellingen</h3><p>Twee bevestigde bronnen moeten bij twee controles in het laatste halfuur dezelfde basiself geven. Bij afwijkende namen gebruiken we de unieke rugnummers per team en wedstrijd. Beide keepers moeten overeenkomen. Voor spelersstatistieken gebruiken we de spelers-ID. Een vroeg bevestigde keuze blijft voorlopig zichtbaar tot een nieuwe controle of de aftrap. Voorlopige keuzes en schattingen blijven buiten de ranking.</p>'+
  '<h3>Keeperhistorie van model 5 en 7</h3><p>De app controleert ontbrekende keeperwaarden opnieuw bij PitchAPI. Model 5 en de historische teamreferentie van model 7 mogen een nul afleiden als de bevestigde keeper 90 minuten zonder wissel speelde, geen doelpunt tegen kreeg en de tegenstander rechtstreeks 0,00 xGOT rapporteerde. Het individuele keeperprofiel vereist een meting. Een aanvullende Bzzoiro-waarde vereist ook een volledige, aansluitende schotlijst.</p>'+
  '<h3>Veldspelers in model 6 en 7</h3><p>Bij ontbrekende profielen kijken we voor de betreffende veldspeler tot vijftien duels terug binnen dezelfde selectie voordat we een schatting gebruiken. Bij ontbrekende xG gebruiken we binnen dezelfde periode ook Bzzoiro. Nul schoten geeft 0 xG. Ontbreekt daarna precies één veldspelerprofiel bij beide teams samen, dan gebruiken we het naar minuten gewogen gemiddelde van basisspelers van dezelfde ploeg in dezelfde linie. Deze keuze krijgt het label Schatting en telt niet mee voor de 57. Keepers worden nooit geschat.</p>'+
  '<h3>Van kansen naar punten</h3><p>Exacte stand kiest de waarschijnlijkste afzonderlijke uitslag. Poulepunten kiest de stand met de hoogste verwachte opbrengst onder 0/4/6/10 en de 5+-regel. Alle 57 vereist 57 van 57 geldige keuzes. Modellen vergelijkt de gekozen modellen op hun gedeelde duels. Individueel toont per variant het gemiddelde en de dekking over de afgeronde duels in het archief. Een ontbrekende keuze kost geen punten. Schattingen blijven buiten alle rankings. De eerste geldige keuze binnen 24 uur voor aftrap wordt vastgelegd. Voor M6 en M7 controleert de app in het laatste halfuur tweemaal dezelfde basiself en keepers. Twee bevestigde bronnen moeten overeenkomen. Een voorlopige opstelling telt nooit mee. Bij uitval staat een beschikbare andere keuze afzonderlijk als alternatief vermeld. Bij verschil of ontbrekende gegevens tussen PitchAPI en Bzzoiro raadpleegt de app ESPN. Binnen een ploeg koppelen we op uniek rugnummer en herkenbare naamdelen. Voor de statistieken gebruiken we het spelers-ID.</p>'+
@@ -328,7 +334,7 @@ function render(){
  let content=tab==='info'?info():!state?'<div class="blank">'+(problem?'Wedstrijdgegevens niet bereikbaar. Probeer opnieuw.':'Wedstrijden laden…')+'</div>':tab==='rank'?ranking():tab==='compare'?compare():filters()+schedule()
  root.innerHTML='<main><header><img src="./icon.svg" width="36" height="36" alt=""><b>Poule Assistent</b><a href="?classic=1">Klassiek</a><button data-refresh="1" aria-label="Ververs" '+(busy?'disabled':'')+'>'+icon('refresh')+'</button></header>'+
  leaguePicker()+'<div role="status" class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(fetchStatus()?'<br>'+fetchStatus():'')+'</div>'+content+
- '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.7 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
+ '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.8 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
  const opt=$('[data-field=league] option:checked')
  if(opt)opt.textContent=leagues[league][0]
  root.querySelectorAll('.crest img').forEach(im=>im.onerror=()=>im.remove())
@@ -362,7 +368,7 @@ root.addEventListener('click',async ev=>{
  if(d.refresh){await refresh(true);return}
  if(d.open!=null){open(current[+d.open]);return}
  if(d.copy){
-  const txt=current.flatMap(g=>{const v=row(g,key());return v?[g.h+' – '+g.a+'  '+shown(pick(calc(v),v))+(v.estimate?' (schatting)':'')+(v.provisional?' (voorlopige opstelling)':'')]:[]}).join('\n')
+  const txt=current.flatMap(g=>{const v=row(g,key());return v?[g.h+' – '+g.a+'  '+shown(pick(calc(v),v))+(v.estimate?' (schatting)':'')+(v.early?' (voorlopige keuze)':v.provisional?' (voorlopige opstelling)':'')]:[]}).join('\n')
   try{await navigator.clipboard.writeText(txt);b.textContent='Gekopieerd'}catch{window.prompt('Kopieer de voorspellingen',txt)}
   return
  }

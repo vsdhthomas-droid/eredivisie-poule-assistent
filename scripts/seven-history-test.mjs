@@ -100,7 +100,19 @@ assert.ok(zeroEvidence(clean,proof,0))
 const inferred=attach([clean],{m_old:proof})[0]
 assert.equal(inferred.keepers[0],null)
 const c=context([inferred,...rows],'AW',ids)
-assert.deepEqual(historyGaps(c,game)[0],{keeper7:1})
+assert.deepEqual(historyGaps(c,game)[0],{})
+assert.ok(forecasts(c,...ids,xi,2026,{values:[]},{keeperProof:true}).rates[7])
+for(const gap of ['players','xg']){
+ const prior={AW:[{[gap]:1},{}]}
+ game.xiChecks[0].historyGaps=prior
+ game.historyGaps=prior
+ assert.equal(nextCheck(game,now),Infinity)
+ game.historyGaps={}
+ assert.equal(nextCheck(game,now),now)
+ game.locked['6AW']=saved
+ assert.equal(nextCheck(game,now),Infinity)
+ delete game.locked['6AW']
+}
 const rates=forecasts(c,...ids,xi,2026).rates
 assert.ok(rates[5]);assert.equal(rates[7],undefined)
 console.log('History passed · measured recovery for M5/M7, eight windows, identity, quota, clock, keeper proof and immutable locks')
