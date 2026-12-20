@@ -44,11 +44,14 @@ export function validCrossXI(g,a,source){
 }
 export function lock(g,k){
  const q=g.locked?.[k]
- if(!q||!stamp(g.t)||!stamp(q.source)||!stamp(q.at)||q.source>q.at||q.at>=g.t||g.t-q.at>86400000)return null
+ if(!q||q.provisional||!stamp(g.t)||!stamp(q.source)||!stamp(q.at)||q.source>q.at||q.at>=g.t||g.t-q.at>86400000)return null
  if(!score(q.b,5)||!score(q.e,5)||!hash(q.input)||!Array.isArray(q.r)||q.r.length!==(k==='8'?6:2)||!q.r.every(Number.isFinite))return null
  if(/^[67]/.test(k)){
   // A later poll can fail. The two confirmations leading to this lock are decisive.
   if(q.verification!=null){
+   if(q.rules==='2.1.7'&&!g.xiChecks?.some(a=>a.verification==='consensus-v1'&&a.input===q.input&&
+     a.added?.includes(k)&&validConsensus(g,a,q.source)&&a.checks.every(c=>c.cross.provider==='bzz+espn'||
+       c.sides?.every(v=>v.confirmed===true))))return null
    if(!['cross-v1','consensus-v1'].includes(q.verification)||!g.xiChecks?.some(a=>a.verification===q.verification&&a.added?.includes(k)&&a.input===q.input&&validCrossXI(g,a,q.source)))return null
    return q
   }

@@ -1,3 +1,4 @@
+import {keeperCheck} from './seven-keeper-check.mjs'
 import {readFile,writeFile} from 'node:fs/promises'
 import {createHash} from 'node:crypto'
 import {playerRows,repairHistory} from './seven-history.mjs'
@@ -122,6 +123,7 @@ export async function enrich(packs,cache,players=false,repair=false){
  if(players&&!halt)console.log('Keeper proof',JSON.stringify(await collectKeeperProof(selected,cache,pitch,repair)))
  if(players&&repair&&!halt&&remaining()>0)
   console.log('History repair',JSON.stringify(await repairHistory(packs,cache,pitch,remaining)))
+ if(players&&repair&&!halt)await keeperCheck(packs,cache,history,process.env.BZZOIRO_API_KEY)
  const all=Object.values(cache)
  console.log('Calls',requests,'teams',all.filter(c=>c.s?.v.every(v=>v[0]!=null)).length,'xgot',all.filter(c=>c.s?.v.every(v=>v[1]!=null)).length,'players',all.filter(c=>c.p).length,'errors',failures)
  await writeFile(path,seal(JSON.stringify(cache),purpose))

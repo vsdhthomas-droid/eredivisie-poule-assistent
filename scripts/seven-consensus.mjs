@@ -75,7 +75,7 @@ export async function agreeXI(p,m,code,bzz,espn,clock=Date.now){
  const t=Date.parse(m.time_utc),now=clock()
  if(!Number.isFinite(t)||now>=t||t-now>3600000||m.status!=='not_started'||p?.match_id!==m.id||
   m.home_team.id===m.away_team.id||sides.some(s=>!m[s+'_team'].id||p[s+'_team']?.id!==m[s+'_team'].id))return {reason:'identity'}
- const trace={},canVote=sides.every(s=>eligible(p[s]))
+ const trace={},canVote=sides.every(s=>eligible(p[s])&&p[s].confirmed===true)
  const z=await bzz().catch(()=>null)
  if(clock()>=t)return {reason:'time'}
  const vote=(source,match,a,b)=>{
@@ -99,5 +99,5 @@ export async function agreeXI(p,m,code,bzz,espn,clock=Date.now){
  if(es)return vote('pitch+espn',es,null,e)
  const pair=z?.b&&e?.b&&externalPair(p,z,e,{})
  if(pair)return vote('bzz+espn',pair,z,e)
- return {reason:z?.b||e?.b?'mismatch':z?.reason||'unavailable',conflict:trace.reason?trace:other.reason?other:undefined}
+ return {reason:!canVote&&(!z?.b||!e?.b)?'single':z?.b||e?.b?'mismatch':z?.reason||'unavailable',conflict:trace.reason?trace:other.reason?other:undefined}
 }

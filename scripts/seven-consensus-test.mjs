@@ -71,7 +71,7 @@ async function run(mode,pair){
   reads++
   const data=structuredClone(p)
   if(mode==='identity')data.match_id='other'
-  if(mode==='alone'||mode==='official')for(const s of sides)Object.assign(data[s],{confirmed:true,lineup_type:'standard'})
+  if(!['predicted','provisional'].includes(mode))for(const s of sides)Object.assign(data[s],{confirmed:true,lineup_type:'standard'})
   if(['bench','unknown','ambiguous'].includes(mode)){
    const v=data.home.starters[1]
    if(mode!=='unknown')data.home.substitutes=Array.from({length:mode==='bench'?1:2},()=>({...v,position_id:2}))
@@ -82,7 +82,7 @@ async function run(mode,pair){
  const bz=async()=>{
   calls++
   const z=structuredClone(b)
-  if(mode==='alone'||mode==='noBzz')return null
+  if(['alone','noBzz','provisional'].includes(mode))return null
   if(mode==='conflict'||mode==='disagree')z.lineups.home.players[0].name='Different Player'
   if(mode==='changed'&&calls===2)z.lineups.home.players[0].id=901
   if(mode==='late')now=t
@@ -119,6 +119,8 @@ async function run(mode,pair){
 try{
  Date.now=()=>now
  await run('ok','pitch+bzz')
+ await run('predicted','bzz+espn')
+ await run('provisional')
  await run('official','pitch+bzz')
  await run('noBzz','pitch+espn')
  await run('conflict','pitch+espn')

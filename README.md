@@ -23,6 +23,16 @@ Versie 2.1.6 controleert voor komende wedstrijden ontbrekende gemeten keeperwaar
 
 De lokale controle met `node scripts/seven-history-test.mjs` gebruikt testgegevens voor alle acht periodes. Controleer bij de volgende automatische uitvoering de aantallen onder `History repair` en bij de eerstvolgende geldige dubbele opstellingscontrole de geregistreerde hiaten. Een geslaagde technische test toont nog geen extra werkelijke dekking. Bestaande keuzes blijven staan, ook na een gegevensaanvulling.
 
+### Versie 2.1.7 · dekking en bronnen • 20 december 2026
+
+Bij 41 komende wedstrijden waren aanvankelijk 29 volledige markten beschikbaar. Minimaal 37 zijn nodig voor 90% in die groep. Het [oorspronkelijke bestand](https://github.com/vsdhthomas-droid/eredivisie-poule-assistent/blob/b274e66ffbb02c1b974b12baee270d3710c8186c/seven.json) onderscheidt voorlopige gegevens van vastgelegde keuzes. Meet de gerealiseerde M8-dekking apart over gespeelde duels met een tijdige keuze.
+
+M8 doorloopt de prijssets van ESPN en gebruikt de eerste complete set. Bij uitval volgt het [gratis marktgemiddelde van Bzzoiro](https://sports.bzzoiro.com/docs/football/events/) en daarna de gemiddelde prijzen uit het [wedstrijdbestand van Football-Data.co.uk](https://football-data.co.uk/matches.php). De CSV vereist een overeenkomende competitie, starttijd in Britse tijd, beide clubs en recente bestandsdatum. Elke set bevat 1X2 en over en onder 2,5 goals. Prijzen uit verschillende sets worden nooit gecombineerd. Een opgeslagen keuze blijft onaangetast. De beschikbaarheid van extra markten is vooraf onbekend.
+
+De historische teamreferentie van M7 accepteert dezelfde bewezen nul als M5. De individuele keeperwaarde blijft gemeten. Bij een ontbrekende historische teamwaarde wordt een tweede meting bij Bzzoiro alleen gebruikt als opstelling, minuten, eindstand, gemeten schotlijst en xGOT aansluiten. Ontbrekende individuele veldspelerprofielen mogen binnen dezelfde selectie tot 15 duels terugkijken. Daarna blijft maximaal één herkenbare schatting mogelijk. Een voorlopige basiself verschijnt alleen vóór aftrap en buiten de ranking. De definitieve M6/M7-controle vereist twee bevestigde bronnen bij beide controles. Eerder vastgelegde keuzes behouden hun oorspronkelijke bewijsregels.
+
+De ranking opent op gedeelde wedstrijden. Alle 57 en Individueel blijven afzonderlijk beschikbaar. Een kortere periode of M1 als alternatief blijft onder het oorspronkelijke model en krijgt geen punten als vervanging. De test met `node scripts/seven-coverage-test.mjs` controleert de bronkeuze en uitsluitingen offline. De eerste extra dekking en eventuele verschillen in punten moeten op nieuwe wedstrijden worden gecontroleerd.
+
 ### Gegevens en controle
 
 PitchAPI levert het programma, de uitslagen, wedstrijd- en spelersstatistieken en bevestigde opstellingen. ESPN levert beschikbare logo’s en 1X2 plus over/under 2,5. Koppeling vereist dezelfde aftrap en beide teams. De controles in `seven.yml` zijn afhankelijk van de starttijd van GitHub Actions en van bronbeschikbaarheid. Elke competitie vermeldt het laatste ophaalmoment. `seven.json` bevat de openbare modeluitvoer. Broninvoer voor vastgelegde keuzes blijft versleuteld in de bijbehorende run, met een bewaartermijn van maximaal 90 dagen.

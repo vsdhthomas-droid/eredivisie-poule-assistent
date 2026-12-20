@@ -39,7 +39,7 @@ function targetGames({g,contexts},sheet,now){
  }
  return [...games.values()].sort((a,b)=>b.r.t-a.r.t)
 }
-function eventFor(events,r,m,league){
+export function eventFor(events,r,m,league){
  if(!m||m.home_team.id!==r.h||m.away_team.id!==r.a||!club(m.home_team.name)||!club(m.away_team.name))return
  const hits=events.filter(e=>positive(e?.id)&&e.status==='finished'&&(e.league_id??e.league?.id)===league&&
   timestamp(e.event_date)===r.t&&e.home_score===r.g[0]&&e.away_score===r.g[1]&&

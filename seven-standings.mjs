@@ -1,6 +1,6 @@
 // Display only. Read frozen choices, never recalculate a prediction or use a preview.
 import {keys} from './seven-core.mjs'
-import {completed,lock,results} from './seven-ranking.mjs?v=2.1.5'
+import {completed,lock,results} from './seven-ranking.mjs?v=2.1.7'
 import {lineupPoints} from './lineup-model.mjs'
 
 export function recorded(g,k){

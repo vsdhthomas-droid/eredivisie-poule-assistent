@@ -81,7 +81,7 @@ function pair(ctx,ids,items,type,strong){
  }
  return [0,1].map(i=>(v[i][0]+v[1-i][1])/2*(ctx.c[0]==='A'?mu[i]/league:1))
 }
-// The lineup model uses the original keeper series, without the model 5 exception.
+// A zero is usable only with a verified historical starting keeper. Never alter the individual profile.
 function inferZero(r,i){
  return r.keepers?.[i]==null&&r.zero5?.[i]?.minutes===90&&r.g?.[1-i]===0&&r.ot?.[1-i]===0
 }
@@ -145,11 +145,18 @@ export function fieldWindow(items,xi,recovery){
  })
  return {rows,counts}
 }
-function teamXI(items,xi,recovery){
+function teamXI(items,xi,recovery,options,extra){
  const mu=values(items,'x')
  if(!mu||!xi||xi.length!==11||new Set(xi).size!==11||items.some(s=>!s.r.players))return null
  const list=xi.slice(1).map(id=>playerProfile(items,id,false,mu)),kp=playerProfile(items,xi[0],true,mu)
- if(!kp||list.filter(p=>!p).length>1)return null
+ if(!kp)return null
+ let extended=0
+ if(extra.length)for(const [i,profile] of list.entries()){
+  if(profile)continue
+  const older=playerProfile(extra,xi[i+1],false,mu)
+  if(older){list[i]=older;extended++}
+ }
+ if(list.filter(p=>!p).length>1)return null
  let estimate
  const missing=list.indexOf(null)
  if(missing>=0){
@@ -165,11 +172,11 @@ function teamXI(items,xi,recovery){
  const ids=new Set(items.flatMap(({r,i})=>r.players.filter(p=>p[1]===(i?r.a:r.h)&&!finite(p[6])).map(p=>p[0])))
  const ref=[...ids].map(id=>playerProfile(items,id,false,mu)).filter(Boolean)
  const typical=key=>ref.length>=10?avg(ref.map(p=>p[key]),ref.map(p=>p.minutes)):null
- return {estimate,atk:sum(list.map(p=>p.atk)),def:sum(list.map(p=>p.def))/10,stop:kp.stop,
-  normal:typical('atk')==null?null:10*typical('atk'),normalDef:typical('def'),normalKeeper:keeper(items),
+ return {extended,estimate,atk:sum(list.map(p=>p.atk)),def:sum(list.map(p=>p.def))/10,stop:kp.stop,
+  normal:typical('atk')==null?null:10*typical('atk'),normalDef:typical('def'),normalKeeper:keeper(items,options?.keeperProof===true),
   partial:list.some(p=>p.post<p.minutes)}
 }
-export function forecasts(ctx,h,a,xi,year,recovery){
+export function forecasts(ctx,h,a,xi,year,recovery,options){
  const ids=[h,a],items=ids.map((id,i)=>ctx.sets.get(ctx.lookup(id,i))||[])
  const count=items.map(s=>s.length),prev=items.map(s=>s.filter(x=>x.r.year!==year).length)
  const out={count,prev,rates:{}}
@@ -180,13 +187,26 @@ export function forecasts(ctx,h,a,xi,year,recovery){
  if(out.rates[5])out.derived=items.map(v=>v.filter(({r,i})=>inferZero(r,i)).length)
  if(xi&&x){
   const windows=items.map((s,i)=>recovery&&xi[i]?fieldWindow(s,xi[i],recovery):{rows:s})
-  const t=windows.map(({rows},i)=>teamXI(rows,xi[i],recovery))
+  const longer=options?.history?.find(other=>other.c===ctx.c[0]+'15')
+  const t=windows.map(({rows},i)=>{
+   const previous=longer?.sets.get(longer.lookup(ids[i],i))||[]
+   const oldest=rows.at(-1)?.r.t
+   const older=previous.filter(v=>v.r.t<oldest&&!rows.some(x=>x.r.id===v.r.id))
+    .map(v=>({...v,w:1/previous.length}))
+   const extra=older.length&&recovery?fieldWindow(older,xi[i],recovery).rows:older
+   return teamXI(rows,xi[i],recovery,options,extra)
+  })
   if(t.every(Boolean)&&t.filter(v=>v.estimate).length<=1){
    if(recovery){
     const side=t.findIndex(v=>v.estimate)
     out.field={method:'2.1.3',zero:sum(windows.map(w=>w.counts.zero)),bzz:sum(windows.map(w=>w.counts.bzz))}
     if(side>=0)out.estimate={side,...t[side].estimate}
    }
+   if(t.some(v=>v.extended)){
+    out.field??={method:'2.1.7'}
+    out.field.extended=t.map(v=>v.extended)
+   }
+   if(options?.keeperProof)out.proven=items.map(v=>v.filter(({r,i})=>inferZero(r,i)).length)
    const mu=ctx.x.mu
    add(6,t.map((p,i)=>p.atk*t[1-i].def*(ctx.c[0]==='A'?mu[i]/(sum(mu)/2):1)-t[1-i].stop))
    if(t.every(v=>finite(v.normal)&&finite(v.normalKeeper))&&strength)

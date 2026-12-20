@@ -1,3 +1,4 @@
+import {signature} from './seven-keeper-check.mjs'
 import {fieldSource,playersOf} from './seven-field.mjs'
 import {agreeXI,espnSource} from './seven-consensus.mjs'
 import {crossSource} from './seven-cross.mjs'
@@ -14,8 +15,7 @@ import {zeroEvidence,rule5} from './seven-keeper.mjs'
 import {seal} from './protected-data.mjs'
 import {fieldWindow,version,codes,context,forecasts,marketParams,choose} from '../seven-core.mjs'
 const day=86400000
-const espnMarket=o=>{if(!o)return null;const dec=v=>{if(v==null||v==='')return NaN;let n=Number(String(v).replace('−','-'));return Math.abs(n)>=100?(n>0?1+n/100:1+100/-n):NaN};const price=v=>dec(v?.close?.odds??v?.odds??v);let ml=o.moneyline;let vals=[price(ml?.home??o.homeTeamOdds?.moneyLine),price(ml?.draw??o.drawOdds?.moneyLine),price(ml?.away??o.awayTeamOdds?.moneyLine)];if(!vals.every(v=>Number.isFinite(v)&&v>1))return null;let total=o.total;let line=Number(o.overUnder??total?.over?.close?.line);let over=price(total?.over??o.overOdds),under=price(total?.under??o.underOdds);return line===2.5&&over>1&&under>1?[...vals,over,under]:vals};
-
+import {espnPrices,reserveMarkets} from './seven-markets.mjs'
 const norm=v=>(v||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/\b(sc|fc|cf|afc|ac|as|sv|vfl|vfb|calcio|rc|ud|club|bfc|afc|1899|1907|1909|1910|1900|1893|1848|04|05|09|1)\b/g,'').replace(/[^a-z0-9]/g,'')
 const aliases=[['PSV','PSV Eindhoven'],['Twente','Twente Enschede'],['NEC','NEC Nijmegen','Nijmegen'],['AZ','AZ Alkmaar'],['Ajax','Ajax Amsterdam'],['Willem II','Willem 2'],['Excelsior','Excelsior Rotterdam'],['Cambuur','Cambuur Leeuwarden'],['Den Haag','ADO Den Haag','ADO','FC Den Haag'],['Leeds United','Leeds'],['Ipswich Town','Ipswich'],['Wolves','Wolverhampton Wanderers'],['Brighton','Brighton & Hove Albion'],['Tottenham Hotspur','Tottenham'],['West Ham','West Ham United'],['Newcastle United','Newcastle'],['Paris Saint Germain','PSG'],['Inter Milan','Inter','Internazionale'],['AC Milan','Milan'],['Bayern Munich','Bayern München'],['Koln','Cologne'],['Gladbach','Borussia Monchengladbach','Borussia M.Gladbach'],['Athletic Bilbao','Athletic Club'],['Alaves','Deportivo Alaves'],['Celta Vigo','Celta de Vigo'],['Real Betis','Real Betis Balompie'],['Real Sociedad','Real Sociedad de Futbol'],['Barcelona','Barcelona FC'],['Atletico Madrid','Atletico de Madrid']].map(g=>g.map(norm))
 const nameKey=s=>aliases.find(g=>g.includes(norm(s)))?.[0]||norm(s)
@@ -41,8 +41,8 @@ async function markets(pack,now){
     return t?.logo||t?.logos?.[0]?.href||(t?.id?'https://a.espncdn.com/i/teamlogos/soccer/500/'+t.id+'.png':null)
    })
    const names=['home','away'].map(side=>{const t=c.competitors.find(z=>z.homeAway===side)?.team;return [t?.displayName,t?.name,t?.shortDisplayName]})
-   const market=espnMarket(c.odds?.[0])
-   return [{date:Date.parse(e.date),names,market,at,url,logos,
+   const prices=espnPrices(c.odds)
+   return [{date:Date.parse(e.date),names,...prices,at,url,logos,
     event:e.id,teams:['home','away'].map(s=>c.competitors.find(z=>z.homeAway===s)?.team?.id)}]
   }))
  }catch{console.log('Odds unavailable',pack.code,d)}
@@ -50,15 +50,23 @@ async function markets(pack,now){
  console.log('Odds',pack.code,'events',entries.length,'priced',entries.filter(e=>e.market).length)
  return entries
 }
-export function attach(rows,cache){
+export function attach(rows,cache,now=Date.now()){
  return rows.map(m=>{
-  let d=verifiedHistory(m,cache[m.id]),r={...m}
+  let d=verifiedHistory(m,cache[m.id],now),r={...m}
   if(!d)return r
   if(d.s)r.x=d.s.v.map(v=>v[0])
   r.players=cache[m.id].p?.v
   let teams=[m.h,m.a].map(id=>r.players?.filter(p=>p[1]===id)??[])
   r.keepers=[m.h,m.a].map(id=>measuredKeeper(d.p?.v,id))
   if(d!==cache[m.id])r.keeperProof=d.repair
+  for(const i of [0,1]){
+   const proof=d.teamProof?.[i]
+   if(!proof||r.keepers[i]!=null||proof.signature!==signature(m,d)||!Number.isFinite(proof.gp)||
+    !(proof.at>m.t&&proof.at<=now)||!proof.gp||!d.p?.v||d.p.v.some(p=>p[1]===(i?m.a:m.h)&&p[6]!=null))continue
+   r.keepers[i]=proof.gp
+   r.secondary??={}
+   r.secondary[i]=proof
+  }
   const zero=[0,1].map(i=>zeroEvidence(m,d,i))
   if(zero.some(Boolean))r.zero5=zero
   r.ot=teams.map((t,i)=>d.s?.v[i][1]??(t.length>=11&&t.every(p=>p[4]!=null||p[7]===0)?t.reduce((n,p)=>n+(p[4]??0),0):null))
@@ -90,6 +98,18 @@ export function inspectXI(data,m){
   sides.some(s=>s.keepers!==1)?'keeper':starters(data,m)?'ok':'duplicates'
  return {status,sides}
 }
+function possibleXI(data,m){
+ if(data?.match_id!==m.id)return null
+ const sides=['home','away']
+ const normalized={...data}
+ for(const s of sides){
+  const v=data[s]
+  if(v?.confirmed===false&&v.lineup_type==='predicted')normalized[s]={...v,confirmed:true,lineup_type:'standard'}
+  else if(v?.confirmed!==true||!allowedType(v.lineup_type))return null
+  if(v.starters?.some(p=>!Number.isSafeInteger(p.position_id)||p.position_id<=0||typeof p.player_id!=='string'))return null
+ }
+ return starters(normalized,m)
+}
 export async function readXI(m,read=pitch,verify=null){
  const audit={run:process.env.GITHUB_RUN_ID||null,event:process.env.GITHUB_EVENT_NAME||'offline',attempt:process.env.GITHUB_RUN_ATTEMPT||'1',checks:[],at:Date.now()}
  const result=(status,sheet)=>({audit:{...audit,status,at:Date.now()},sheet})
@@ -112,7 +132,14 @@ export async function readXI(m,read=pitch,verify=null){
     if(!match?.proof){
      audit.crossReason=match?.reason||'unavailable'
      audit.conflict=match?.conflict
-     return result('unconfirmed')
+     if(i||!verify.preview)return result('unconfirmed')
+     const first=possibleXI(r.data,m)
+     if(!first)return result('unconfirmed')
+     const again=await read('matches/'+m.id+'/lineups')
+     if(again.at>=kick||Date.now()>=kick||again.at<=r.at)return result('late')
+     if(JSON.stringify(first)!==JSON.stringify(possibleXI(again.data,m)))return result('changed')
+     audit.checks.push({...inspectXI(again.data,m),at:again.at,hash:again.hash})
+     return {...result('unconfirmed'),tentative:{xi:first,at:again.at,startersMeta:playersOf(again.data)}}
     }
     if(i&&match.proof.mapping!==audit.checks[0].cross.mapping)return result('changed')
     sample.pitchStatus=check.status
@@ -174,6 +201,10 @@ export function reconcile(previous,season,now){
  return kept
 }
 // Per club and period. Never expose player IDs or underlying match measurements.
+function secondary(ctx,g){
+ const counts=[g.home,g.away].map((id,i)=>(ctx.sets.get(ctx.lookup(id,i))||[]).filter(v=>v.r.secondary?.[v.i]).length)
+ return counts.some(Boolean)?counts:undefined
+}
 export function historyGaps(ctx,game){
  return [game.home,game.away].map((id,i)=>{
   const items=ctx.sets.get(ctx.lookup(id,i))||[],gaps={}
@@ -213,7 +244,21 @@ async function publish(){
  if(state.version!==version)throw Error('Separate model archives required')
  const follow=process.env.SEVEN_WATCH==='1'
  const entries=[]
- const oddsPromise=Promise.all(packs.map(p=>markets(p,start)))
+ const reserve=reserveMarkets(process.env.BZZOIRO_API_KEY)
+ const oddsPromise=Promise.all(packs.map(async p=>{
+  const list=await markets(p,start),byMatch=new Map()
+  const dates=p.seasons[0].matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>start&&Date.parse(m.time_utc)<start+7*day)
+  await Promise.all(dates.map(async m=>{
+   const g=info(m),first=joinOdds(m,list)
+   const saved=state.leagues[p.code]?.games.find(v=>v.id===m.id&&v.t===g.t&&!v.void)
+   let offer=first
+   if(!saved?.locked?.['8']&&first?.market?.length!==5){
+    try{offer=await reserve(p.code,g,first)}catch{console.log('Market reserve unavailable',p.code,m.id)}
+   }
+   byMatch.set(m.id,offer)
+  }))
+  return byMatch
+ }))
  // Leave room for status and XI calls inside the existing per-run allowance.
  const limit=process.env.SEVEN_LIMIT
  const near=packs.some(p=>p.seasons[0].matches.some(m=>m.status==='not_started'&&
@@ -247,7 +292,7 @@ async function publish(){
   const inputs=data.map(r=>[r.id,cache[r.id]?.s?.at,cache[r.id]?.s?.hash,cache[r.id]?.p?.at,cache[r.id]?.p?.hash])
   const derived=data.flatMap(r=>(r.zero5??[]).filter(Boolean))
   if(derived.length)console.log('Keeper zeros',pack.code,derived.length)
-  const base={version,rule5,league:pack.code,observed,data,inputs}
+  const base={version,rules:'2.1.7',rule5,league:pack.code,observed,data,inputs}
   const batchHash=hash(base)
   let evidence=[]
   for(const m of season.matches.filter(m=>m.status==='not_started'&&Date.parse(m.time_utc)>now&&Date.parse(m.time_utc)<now+7*day)){
@@ -255,10 +300,10 @@ async function publish(){
    let game=games.find(g=>g.id===m.id&&g.t===fixture.t&&!g.void)
    if(!game){game={...fixture,status:m.status,locked:{}};games.push(game)}
    if(game.result||Date.now()>=game.t)continue
-   const market=joinOdds(m,odds[index])
+   const market=odds[index].get(m.id)
    const details={fixture,batchHash,market}
    const input=hash(details)
-   const source=Math.max(...data.map(r=>r.keeperProof?.at||0),...derived.map(z=>z.at),...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0)
+   const source=Math.max(...data.flatMap(r=>[r.keeperProof?.at||0,...Object.values(r.secondary||{}).map(v=>v.at)]),...derived.map(z=>z.at),...observed.map(s=>s.at),...inputs.flatMap(i=>[i[1]||0,i[3]||0]),market?.at||0)
    let fresh=0
    game.preview={};game.windows={};game.historyGaps={};game.logos=market?.logos??game.logos;game.odds=market?.market?.length??0
    game.lineup=game.xiChecks?.at(-1)?.status??'later'
@@ -273,9 +318,11 @@ async function publish(){
     game.windows[ctx.c]=[...res.count,...res.prev]
     const gaps=historyGaps(ctx,game)
     if(gaps.some(side=>Object.keys(side).length))game.historyGaps[ctx.c]=gaps
-    for(const [k,r] of Object.entries(res.rates))processRate(k+ctx.c,r,{prev:res.prev,...(+k===5?{rule5,derived:res.derived}:{}),...(+k>=6&&res.partial?{partial:true}:{})})
+    for(const [k,r] of Object.entries(res.rates))processRate(k+ctx.c,r,{prev:res.prev,...(+k===5?{rule5,derived:res.derived,secondary:secondary(ctx,game)}:{}),...(+k>=6&&res.partial?{partial:true}:{})})
    }
-   processRate('8',marketParams(market?.market))
+   if(market?.market?.length===5&&market.at<=Date.now()&&market.at<game.t)
+    processRate('8',marketParams(market.market),{prices:{via:market.via,book:market.book,at:market.at,updated:market.updated}})
+   if(game.locked['8'])game.odds=5
    if(fresh)evidence.push({input,details,locks:game.locked})
    if(nextCheck(game,Date.now())<=start+65*60000)
     entries.push({g:game,league:pack.code,pack,contexts,base,fixture,batchHash,source,market})
@@ -287,6 +334,7 @@ async function publish(){
    return {...info(m),result:r.g,status:'finished',locked:{}}
   })
   const future=games.filter(g=>g.t>now&&!g.void&&g.status==='not_started')
+  console.log('Market coverage',pack.code,JSON.stringify(future.map(g=>g.locked['8']?.prices?.via??(g.locked['8']?'prior':g.preview['8']?.prices?.via??'missing'))))
   const complete=data.filter(r=>r.x?.every(Number.isFinite)).length
   console.log('Summary',pack.code,'games',future.length,'history',data.length,'xg',complete,'xgot',data.filter(r=>r.ot?.every(Number.isFinite)).length,'markets',future.filter(g=>g.odds===5).length,'locks',future.reduce((n,g)=>n+Object.keys(g.locked).length,0))
   state.leagues[pack.code]={at:now,year:season.year,games,last,history:data.length,xg:complete,source:pack.id}
@@ -303,9 +351,10 @@ async function publish(){
    return {rows:Array.isArray(data)?data:data.matches,hash,at}
   }catch(err){console.log('Calendar unavailable',code,err.message.slice(0,45));return null}
  }
- const save=async(e,audit,sheet)=>{
+ const save=async(e,audit,sheet,tentative)=>{
   const ld=state.leagues[e.league]
   const proof=applyXI(e,audit,sheet,ld.year)
+  previewXI(e,audit,ld.year,tentative)
   if(proof)await writeFile('seven-evidence/'+e.league+'-'+hash(e.fixture)+'-'+audit.at+'.enc',
    seal(gzipSync(JSON.stringify({base:e.base,evidence:[proof]})),'seven-v2-proof'))
   ld.at=Date.now()
@@ -319,12 +368,31 @@ async function publish(){
  const read=(m,league)=>{
   const entry=entries.find(e=>e.league===league&&e.g.id===m.id&&e.g.t===Date.parse(m.time_utc))
   const verify=p=>agreeXI(p,m,league,()=>cross(p,m,league,true),()=>espn(entry?.market,m,entry?.pack.espn))
-  verify.consensus=true
+  verify.consensus=true;verify.preview=true
   return readXI(m,pitch,verify)
  }
  await watch(entries,{sleep,remaining,calendar,read,prepare,save,flush:async()=>{await flush();flushed=true},
   until:follow?start+65*60000:Date.now()+1000})
  if(!flushed)await flush()
+}
+export function previewXI(e,audit,year,tentative){
+ const {g,contexts}=e
+ for(const k of Object.keys(g.preview??{}))if(/^[67]/.test(k))delete g.preview[k]
+ if(!tentative||!(audit.status==='unconfirmed'||audit.status==='ok'&&audit.phase==='early')||g.void||g.result||g.status!=='not_started'||
+    audit.checks.length!==2||audit.proof.length!==2||audit.proof[1].at<tentative.at||
+    audit.proof[0].at>audit.checks[0].at||(audit.checks[1].cross?.at??audit.checks[1].at)!==tentative.at||
+    Date.now()>=g.t||Date.now()-tentative.at>360000)return
+ const recovery={values:[],roles:tentative.startersMeta}
+ for(const ctx of contexts){
+  const res=forecasts(ctx,g.home,g.away,tentative.xi,year,recovery,{history:contexts,keeperProof:true})
+  for(const n of [6,7]){
+   const key=n+ctx.c
+   if(!res.rates[n]||g.locked[key]||Date.now()>=g.t)continue
+   g.preview??={}
+   g.preview[key]={r:res.rates[n],provisional:true,early:audit.status==='ok',until:audit.status==='ok'?g.t-1800000:Math.min(g.t,tentative.at+360000),
+     field:res.field,estimate:res.estimate,derived:n===7?res.proven:undefined,partial:res.partial}
+  }
+ }
 }
 export function applyXI(e,audit,sheet,year){
  const {g,contexts,fixture,batchHash,source,market}=e
@@ -345,7 +413,7 @@ export function applyXI(e,audit,sheet,year){
    audit.fieldSources={supplemented:sheet.recovery.values.length,limited:!!sheet.recovery.incomplete}
   }
   for(const ctx of contexts){
-   const res=forecasts(ctx,g.home,g.away,sheet.xi,year,sheet.recovery)
+   const res=forecasts(ctx,g.home,g.away,sheet.xi,year,sheet.recovery,{keeperProof:true,history:contexts})
    if(!res.rates[6]||!res.rates[7]){
     audit.coverage??={}
     audit.coverage[ctx.c]=availability(ctx,g,sheet.xi,sheet.recovery)
@@ -354,7 +422,7 @@ export function applyXI(e,audit,sheet,year){
    }
    for(const n of [6,7]){
     const key=n+ctx.c
-    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{...(res.field?{field:res.field}:{}),...(res.estimate?{estimate:res.estimate}:{}),...(audit.verification?{verification:audit.verification}:{}),prev:res.prev,...(res.partial?{partial:true}:{})}))
+    if(freeze(g,key,res.rates[n],Date.now(),input,observed,{...(audit.verification==='consensus-v1'?{rules:'2.1.7'}:{}),...(n===7?{secondary:secondary(ctx,g)}:{}),...(n===7&&res.proven?.some(Boolean)?{derived:res.proven,rule7:rule5}:{}),...(res.field?{field:res.field}:{}),...(res.estimate?{estimate:res.estimate}:{}),...(audit.verification?{verification:audit.verification}:{}),prev:res.prev,...(res.partial?{partial:true}:{})}))
      audit.added.push(key)
    }
   }

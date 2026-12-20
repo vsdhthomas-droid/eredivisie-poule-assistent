@@ -46,17 +46,17 @@ export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,rea
     if(!m||clock()>=g.t){stopped.add(e);continue}
     if(remaining()<3)break
     const early=clock()<g.t-30*minute
-    const {audit,sheet}=await read(m,league)
+    const {audit,sheet,tentative}=await read(m,league)
     if(clock()>=g.t){stopped.add(e);continue}
     if(['identity','budget','http_401','http_403','http_429'].includes(audit.status))stopped.add(e)
-    results.push({e,audit,sheet,early})
+    results.push({e,audit,sheet,early,tentative})
    }
    if(!results.length)continue
    if(prepare)await Promise.all(results.map(async({e,audit,sheet,early})=>{
     if(!early&&sheet&&audit.status==='ok'&&clock()<e.g.t)await prepare(e,sheet)
    }))
    const after=await calendar(league)
-   for(const {e,audit,sheet,early} of results){
+   for(const {e,audit,sheet,early,tentative} of results){
     const g=e.g
     if(!identify(after?.rows,g)||clock()>=g.t){stopped.add(e);continue}
     // An early confirmation can be displayed but cannot enter the ranking.
@@ -64,7 +64,7 @@ export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,rea
      audit.checks.every(c=>c.status==='ok'&&c.at>=g.t-30*minute&&c.at<g.t)
     const phase=final?'final':early?'early':'check'
     const proof=[before,after].map(({at,hash})=>({at,hash}))
-    await save(e,{...audit,phase,proof},final?sheet:null)
+    await save(e,{...audit,phase,proof},final?sheet:null,early&&sheet?sheet:tentative)
     dirty=true
    }
   }
