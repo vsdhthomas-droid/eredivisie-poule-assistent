@@ -192,6 +192,39 @@
           "sha256": "e16cb121595bb962d5ced8f101d7147806e39397c3ee0975869adb0d0b708419"
         }
       ]
+    },
+    {
+      "kind": "forecast",
+      "version": "lineups-v1",
+      "match": "Go Ahead Eagles|Ajax|2026-12-20",
+      "scheduledKickoff": "2026-12-20T15:45:00.000Z",
+      "recordedAt": "2026-12-20T15:13:58.079Z",
+      "homeXg": 1.4703904220250275,
+      "awayXg": 1.9581046707384178,
+      "coverage": {
+        "home": 10,
+        "away": 10,
+        "complete": 20,
+        "keepers": 2
+      },
+      "evidenceSha256": "2292e1bb722061643242220851a26e41ccdfa9d2ff408dee22835c5bc247129f",
+      "sources": [
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_2xwpLs/lineups",
+          "observedAt": "2026-12-20T15:13:58.077Z",
+          "sha256": "4c21c988a0cada61be5696468102c2dfa8c64aea2b6ad027ed5121a76c46a480"
+        },
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_3TYMvY/shots",
+          "observedAt": "2026-12-20T15:13:50.067Z",
+          "sha256": "6486f3675eea051cf6cddf9d0ca4eb541e0497fe86695f4911719e512c03e8bc"
+        },
+        {
+          "url": "https://api.pitchapi.dev/v1/matches/m_0PM2ER/shots",
+          "observedAt": "2026-12-20T15:13:57.759Z",
+          "sha256": "aeab94a71c9560b49d3c80df7bb5e70fc19743614667aaf5afb7e484b8628dc3"
+        }
+      ]
     }
   ],
   "checks": {
