@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T14:59:56.728Z",
+  "updated": "2026-12-20T15:53:10.029Z",
   "ledger": [
     {
       "match": "Telstar|Groningen|2026-12-04",
@@ -3420,6 +3420,38 @@
             "b": 2
           }
         }
+      },
+      "result": [
+        1,
+        4
+      ],
+      "scores": {
+        "5": {
+          "arithmetic60": 4,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 4,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 0,
+          "marketFull": 0,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        }
       }
     },
     {
@@ -3538,6 +3570,38 @@
             "a": 2,
             "b": 2
           }
+        }
+      },
+      "result": [
+        1,
+        2
+      ],
+      "scores": {
+        "5": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 0
+        },
+        "6": {
+          "arithmetic60": 0,
+          "arithmetic120": 0,
+          "arithmetic240": 0,
+          "thomas": 0,
+          "ml": 0,
+          "ensemble": 0,
+          "pureStrength": 0,
+          "standard": 10,
+          "marketFull": 10,
+          "xg120": 0,
+          "fixedEnsemble": 0
         }
       }
     },
@@ -3782,122 +3846,122 @@
   ],
   "ranking": {
     "5": {
-      "common": 21,
+      "common": 23,
       "models": [
         {
           "model": "marketFull",
-          "points": 80,
-          "available": 21
+          "points": 90,
+          "available": 23
+        },
+        {
+          "model": "standard",
+          "points": 74,
+          "available": 23
         },
         {
           "model": "ensemble",
           "points": 66,
-          "available": 21
-        },
-        {
-          "model": "standard",
-          "points": 64,
-          "available": 21
+          "available": 23
         },
         {
           "model": "fixedEnsemble",
           "points": 62,
-          "available": 21
+          "available": 23
         },
         {
           "model": "pureStrength",
           "points": 62,
-          "available": 21
+          "available": 23
         },
         {
           "model": "xg120",
           "points": 60,
-          "available": 21
+          "available": 23
         },
         {
           "model": "arithmetic120",
           "points": 58,
-          "available": 21
+          "available": 23
+        },
+        {
+          "model": "arithmetic60",
+          "points": 52,
+          "available": 23
         },
         {
           "model": "arithmetic240",
           "points": 52,
-          "available": 21
+          "available": 23
         },
         {
           "model": "thomas",
           "points": 52,
-          "available": 21
+          "available": 23
         },
         {
           "model": "ml",
           "points": 50,
-          "available": 21
-        },
-        {
-          "model": "arithmetic60",
-          "points": 48,
-          "available": 21
+          "available": 23
         }
       ]
     },
     "6": {
-      "common": 21,
+      "common": 23,
       "models": [
         {
           "model": "marketFull",
-          "points": 80,
-          "available": 21
+          "points": 90,
+          "available": 23
+        },
+        {
+          "model": "standard",
+          "points": 74,
+          "available": 23
         },
         {
           "model": "ensemble",
           "points": 66,
-          "available": 21
-        },
-        {
-          "model": "standard",
-          "points": 64,
-          "available": 21
+          "available": 23
         },
         {
           "model": "fixedEnsemble",
           "points": 62,
-          "available": 21
+          "available": 23
         },
         {
           "model": "pureStrength",
           "points": 62,
-          "available": 21
+          "available": 23
         },
         {
           "model": "xg120",
           "points": 60,
-          "available": 21
+          "available": 23
         },
         {
           "model": "arithmetic120",
           "points": 58,
-          "available": 21
+          "available": 23
+        },
+        {
+          "model": "arithmetic60",
+          "points": 52,
+          "available": 23
         },
         {
           "model": "arithmetic240",
           "points": 52,
-          "available": 21
+          "available": 23
         },
         {
           "model": "thomas",
           "points": 52,
-          "available": 21
+          "available": 23
         },
         {
           "model": "ml",
           "points": 50,
-          "available": 21
-        },
-        {
-          "model": "arithmetic60",
-          "points": 48,
-          "available": 21
+          "available": 23
         }
       ]
     }
