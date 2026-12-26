@@ -1,18 +1,7 @@
 {
-  "updated": "2026-12-25T23:45:54.083Z",
+  "updated": "2026-12-26T00:18:27.783Z",
   "source": "ESPN",
   "matches": [
-    {
-      "h": "Telstar",
-      "a": "Willem II",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/3735.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/156.png",
-      "date": 1797620400000,
-      "done": true,
-      "x": 2,
-      "y": 0,
-      "market": null
-    },
     {
       "h": "Excelsior",
       "a": "AZ Alkmaar",
