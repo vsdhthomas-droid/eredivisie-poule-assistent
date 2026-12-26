@@ -132,6 +132,7 @@ export async function readXI(m,read=pitch,verify=null){
     if(Date.now()>=kick)return result('late')
     if(!match?.proof){
      audit.crossReason=match?.reason||'unavailable'
+     if(match?.sources)audit.sources=match.sources
      audit.conflict=match?.conflict
      if(i||!verify.preview)return result('unconfirmed')
      const first=possibleXI(r.data,m)
@@ -383,9 +384,10 @@ async function publish(){
  const prepare=fieldSource(process.env.BZZOIRO_API_KEY)
  const cross=crossSource(process.env.BZZOIRO_API_KEY)
  const espn=espnSource()
- const read=(m,league)=>{
+ const read=(m,league,eventLists)=>{
+  let pass=0
   const entry=entries.find(e=>e.league===league&&e.g.id===m.id&&e.g.t===Date.parse(m.time_utc))
-  const verify=p=>agreeXI(p,m,league,()=>cross(p,m,league,true),()=>espn(entry?.market,m,entry?.pack.espn),Date.now,{book,year:entry?.pack.seasons[0].year})
+  const verify=p=>agreeXI(p,m,league,()=>cross(p,m,league,true,eventLists?.[pass++]),()=>espn(entry?.market,m,entry?.pack.espn),Date.now,{book,year:entry?.pack.seasons[0].year})
   verify.consensus=true;verify.preview=true
   return readXI(m,pitch,verify)
  }

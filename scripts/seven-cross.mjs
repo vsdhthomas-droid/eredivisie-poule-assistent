@@ -135,9 +135,9 @@ export function crossSource(key,request=fetch,clock=Date.now){
    return clock()<end?data:null
   }catch{return null}
  }
- return async (p,m,code,raw=false)=>{
+ return async (p,m,code,raw=false,eventList)=>{
   const t=Date.parse(m.time_utc),g={t,h:m.home_team.name,a:m.away_team.name},now=clock()
-  if(!key||halt||calls>=48)return {reason:'unavailable'}
+  if(!key||halt||calls>=48)return {reason:calls>=48?'budget':halt?'halted':'unavailable'}
   if(!country[code]||!Number.isFinite(t)||now>=t||t-now>3600000||m.status!=='not_started')return {reason:'time'}
   const end=Math.min(t,now+9000)
   if(!catalogue.has(code)){
@@ -147,9 +147,17 @@ export function crossSource(key,request=fetch,clock=Date.now){
    catalogue.set(code,hits[0].id)
   }
   const id=catalogue.get(code)
-  const events=list(await get('events/?'+new URLSearchParams({league_id:id,date_from:date(g),date_to:date(g),status:'upcoming',limit:200}),end))
-  const e=matchEvent(g,code,events,id)
+  // Only share fixture metadata within a single calendar pass. Never share lineups.
+  const scope=JSON.stringify([code,id,t]),cached=eventList?.get(scope)
+  let events=cached&&now>=cached.at&&now-cached.at<90000?cached.events:null
+  let e=events&&matchEvent(g,code,events,id)
+  if(!e){
+   events=list(await get('events/?'+new URLSearchParams({league_id:id,date_from:date(g),date_to:date(g),status:'upcoming',limit:200}),end))
+   e=matchEvent(g,code,events,id)
+   if(e&&events.filter(v=>v?.id===e.id).length===1)eventList?.set(scope,{at:clock(),events})
+  }
   if(!e||events.filter(v=>v?.id===e.id).length!==1)return {reason:'event'}
+  if(calls>=48)return {reason:'budget'}
   const b=await get('events/'+e.id+'/lineups/',end),at=clock()
   if(!b||at>=end)return {reason:'unavailable'}
   if(b.lineup_status!=='confirmed'||b.beta!==false)return {reason:'pending'}

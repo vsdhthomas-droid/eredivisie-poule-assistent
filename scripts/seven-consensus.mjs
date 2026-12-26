@@ -131,5 +131,5 @@ export async function agreeXI(p,m,code,bzz,espn,clock=Date.now,registry={}){
  const external=z?.b&&e?.b&&externalPair(p,z,e,fallback,true)
  if(external)return vote('bzz+espn',external,z,e)
  if(fallback.reason)Object.assign(trace,fallback)
- return {reason:!canVote&&(!z?.b||!e?.b)?'single':z?.b||e?.b?'mismatch':z?.reason||'unavailable',conflict:trace.reason?trace:other.reason?other:undefined}
+ return {sources:{pitch:canVote?'confirmed':'unconfirmed',bzz:z?.b?'confirmed':z?.reason||'unavailable',espn:e?.b?'confirmed':'unavailable'},reason:!canVote&&(!z?.b||!e?.b)?'single':z?.b||e?.b?'mismatch':z?.reason||'unavailable',conflict:trace.reason?trace:other.reason?other:undefined}
 }

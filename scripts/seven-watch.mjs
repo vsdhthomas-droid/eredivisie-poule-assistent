@@ -65,13 +65,13 @@ export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,rea
    const group=due.filter(e=>e.league===league)
    if(remaining()<4)break
    const before=await calendar(league)
-   const results=[]
+   const results=[],eventLists=[new Map(),new Map()]
    for(const e of group){
     const g=e.g,m=identify(before?.rows,g)
     if(!m||clock()>=g.t){stopped.add(e);continue}
     if(remaining()<3)break
     const early=clock()<g.t-30*minute
-    const {audit,sheet,tentative}=await read(m,league)
+    const {audit,sheet,tentative}=await read(m,league,eventLists)
     if(clock()>=g.t){stopped.add(e);continue}
     if(['identity','budget','http_401','http_403','http_429'].includes(audit.status))stopped.add(e)
     results.push({e,audit,sheet,early,tentative})
