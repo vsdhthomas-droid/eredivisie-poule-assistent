@@ -1,40 +1,7 @@
 {
-  "updated": "2026-12-26T23:45:01.963Z",
+  "updated": "2026-12-27T00:14:58.744Z",
   "source": "ESPN",
   "matches": [
-    {
-      "h": "Excelsior",
-      "a": "AZ Alkmaar",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2566.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/140.png",
-      "date": 1797694200000,
-      "done": true,
-      "x": 1,
-      "y": 3,
-      "market": null
-    },
-    {
-      "h": "For Sittard",
-      "a": "Sparta Rotterdam",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/143.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/151.png",
-      "date": 1797702300000,
-      "done": true,
-      "x": 1,
-      "y": 2,
-      "market": null
-    },
-    {
-      "h": "Utrecht",
-      "a": "Heerenveen",
-      "hLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/153.png",
-      "aLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/146.png",
-      "date": 1797710400000,
-      "done": true,
-      "x": 0,
-      "y": 0,
-      "market": null
-    },
     {
       "h": "Nijmegen",
       "a": "Den Haag",
