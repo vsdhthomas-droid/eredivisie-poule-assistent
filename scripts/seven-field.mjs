@@ -76,22 +76,34 @@ function shotsFromMap(stats,e,side,player){
 }
 export function fieldSource(key,request=fetch,clock=Date.now){
  let calls=0,halt=false
- const catalogue=new Map()
+ const catalogue=new Map(),historyReads=new Map()
  return async(entry,sheet)=>{
   const {g,league:code,pack}=entry
   const recovery=sheet.recovery={roles:sheet.startersMeta.map(({id,role})=>({id,role})),values:[],proof:[],at:clock()}
   const end=Math.min(g.t-3500,clock()+12000)
   const get=async path=>{
-   const left=end-clock()
-   if(!key||halt||left<=0||calls>=48)return
-   calls++
-   const res=await request('https://sports.bzzoiro.com/api/v2/'+path,{redirect:'error',cache:'no-store',
-    headers:{Authorization:'Token '+key,Accept:'application/json'},signal:AbortSignal.timeout(Math.min(2500,left))})
-   if([401,402,403,429].includes(res.status))halt=true
-   if(!res.ok)return
-   const body=await res.json(),at=clock()
-   if(at>=end)return
-   recovery.at=at
+   // Only historical endpoints. Keep each sheet's original source time and proof.
+   const scope=JSON.stringify([code,g.t,path])
+   if(clock()>=end)return
+   if(!historyReads.has(scope)){
+    if(!key||halt||calls>=48)return
+    const fetchHistory=async()=>{
+     const left=end-clock()
+     if(left<=0)return
+     calls++
+     const res=await request('https://sports.bzzoiro.com/api/v2/'+path,{redirect:'error',cache:'no-store',
+      headers:{Authorization:'Token '+key,Accept:'application/json'},signal:AbortSignal.timeout(Math.min(2500,left))})
+     if([401,402,403,429].includes(res.status))halt=true
+     if(!res.ok)return
+     return {body:await res.json(),at:clock()}
+    }
+    historyReads.set(scope,fetchHistory().catch(()=>undefined))
+   }
+   const answer=await historyReads.get(scope)
+   if(!answer){historyReads.delete(scope);recovery.incomplete=true;return}
+   const {body,at}=answer
+   if(at>=end||clock()>=end)return
+   recovery.at=Math.max(recovery.at,at)
    recovery.proof.push({path,at,hash:digest(body)})
    return body
   }

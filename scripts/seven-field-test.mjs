@@ -109,3 +109,17 @@ try{
  assert.equal(countLocks(g),0)
 }finally{Date.now=real}
 console.log('Field recovery passed: window isolation, identity, quota, shot evidence, one estimate, keeper, timing, archive, ranking')
+
+{
+ const calls=[]
+ const source=fieldSource('mock',async url=>{
+  calls.push(url)
+  const data=url.includes('leagues/')?[{name:'Eredivisie',id:1}]:url.includes('events/?')?[event]:[stat]
+  return {ok:true,status:200,json:async()=>data}
+ },()=>now)
+ const both=[{xi,startersMeta},{xi,startersMeta}]
+ await Promise.all(both.map(s=>source(entry,s)))
+ assert.equal(new Set(calls).size,calls.length)
+ for(const s of both)assert.equal(s.recovery.values.length,1)
+ assert.notEqual(both[0].recovery.values,both[1].recovery.values)
+}

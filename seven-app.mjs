@@ -53,6 +53,17 @@ function alternative(g,k){
  if(g.result||g.void||g.t<=Date.now()||g.status!=='not_started'||row(g,k))return ''
  const shorter={W:['10','5'],15:['10','5'],10:['5']}
  const choices=(shorter[k.slice(2)]||[]).map(c=>k.slice(0,2)+c)
+ if(/^[67]/.test(k)){
+  const same=codes.filter(c=>c[0]===k[1]),other=codes.filter(c=>c[0]!==k[1])
+  for(const c of [...new Set([...choices.map(v=>v.slice(1)),...same,...other])]){
+   const alt=k[0]+c
+   if(alt===k)continue
+   const q=lock(g,alt)
+   if(!q||q.estimate||q.provisional)continue
+   return '<span data-alternative>Alternatief · M'+k[0]+' '+c+' · <b>'+shown(q[method])+'</b> · vastgelegd '+hour(q.at)+'</span>'
+  }
+  return ''
+ }
  for(const alt of [...choices,'1A10','1A5']){
   const v=row(g,alt)
   if(!v||v.estimate||v.provisional)continue
@@ -334,7 +345,7 @@ function render(){
  let content=tab==='info'?info():!state?'<div class="blank">'+(problem?'Wedstrijdgegevens niet bereikbaar. Probeer opnieuw.':'Wedstrijden laden…')+'</div>':tab==='rank'?ranking():tab==='compare'?compare():filters()+schedule()
  root.innerHTML='<main><header><img src="./icon.svg" width="36" height="36" alt=""><b>Poule Assistent</b><a href="?classic=1">Klassiek</a><button data-refresh="1" aria-label="Ververs" '+(busy?'disabled':'')+'>'+icon('refresh')+'</button></header>'+
  leaguePicker()+'<div role="status" class="update '+(stale||problem?'warning':'')+'">'+(cached?'Bewaarde versie · ':'')+(last?'Bijgewerkt '+day(last)+' om '+hour(last):'')+(stale?' · Verouderd':'')+(fetchStatus()?'<br>'+fetchStatus():'')+'</div>'+content+
- '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.8 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
+ '<footer>Gemaakt door Thomas van Santen de Hoog · app 2.1.9 · modellen '+version+'</footer></main><nav>'+Object.entries(tabs).map(([id,n])=>'<button aria-pressed="'+(tab===id)+'" data-tab="'+id+'">'+icon(id)+n+'</button>').join('')+'</nav><dialog aria-label="Wedstrijdinformatie"></dialog>'
  const opt=$('[data-field=league] option:checked')
  if(opt)opt.textContent=leagues[league][0]
  root.querySelectorAll('.crest img').forEach(im=>im.onerror=()=>im.remove())

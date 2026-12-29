@@ -226,6 +226,30 @@ export function historyGaps(ctx,game){
  })
 }
 // Coverage only. This does not change model eligibility or extrapolate missing players.
+// attach() has verified the original hash, fixture and observation time.
+ // Restore only a missing starting keeper profile using that player's measured value.
+export function xiContext(ctx,g,xi,source){
+ const sets=new Map(ctx.sets),restored=[]
+ for(const [i,team] of [g.home,g.away].entries()){
+  const key=ctx.lookup(team,i),items=sets.get(key),id=xi?.[i]?.[0]
+  if(!id||!items||items.some(({r})=>r.players?.some(p=>p[0]===id&&p[1]===team&&p[2]>0&&Number.isFinite(p[6]))))continue
+  sets.set(key,items.map(item=>{
+   const {r}=item,q=r.keeperProof
+   if(!q||q.match!==r.id||q.home!==r.h||q.away!==r.a||!(r.t<q.at&&q.at<=source&&source<g.t)||!r.players)return item
+   const players=r.players.map(p=>{
+    if(p[0]!==id||p[1]!==team||!(p[2]>0)||p[6]!=null)return p
+    const hits=q.values.filter(v=>v[0]===id&&v[1]===team&&v[2]===p[2]&&Number.isFinite(v[3]))
+    if(hits.length!==1)return p
+    const copy=p.slice()
+    copy[6]=hits[0][3]
+    restored.push(i)
+    return copy
+   })
+   return {...item,r:{...r,players}}
+  }))
+ }
+ return restored.length?{...ctx,sets,restored}:ctx
+}
 function availability(ctx,game,xi,recovery){
  return [game.home,game.away].map((id,i)=>{
   const raw=ctx.sets.get(ctx.lookup(id,i))||[]
@@ -404,7 +428,8 @@ export function previewXI(e,audit,year,tentative){
     audit.proof[0].at>audit.checks[0].at||(audit.checks[1].cross?.at??audit.checks[1].at)!==tentative.at||
     Date.now()>=g.t||Date.now()-tentative.at>360000)return
  const recovery={values:[],roles:tentative.startersMeta}
- for(const ctx of contexts){
+ for(const original of contexts){
+  const ctx=xiContext(original,g,tentative.xi,tentative.at)
   const res=forecasts(ctx,g.home,g.away,tentative.xi,year,recovery,{history:contexts,keeperProof:true})
   for(const n of [6,7]){
    const key=n+ctx.c
@@ -433,7 +458,9 @@ export function applyXI(e,audit,sheet,year){
    audit.fieldMethod='2.1.3'
    audit.fieldSources={supplemented:sheet.recovery.values.length,limited:!!sheet.recovery.incomplete}
   }
-  for(const ctx of contexts){
+  for(const original of contexts){
+   const ctx=xiContext(original,g,sheet.xi,observed)
+   if(ctx.restored)(audit.measuredKeepers??={})[ctx.c]=ctx.restored.length
    const res=forecasts(ctx,g.home,g.away,sheet.xi,year,sheet.recovery,{keeperProof:true,history:contexts})
    if(!res.rates[6]||!res.rates[7]){
     audit.coverage??={}

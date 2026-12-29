@@ -116,3 +116,16 @@ for(const gap of ['players','xg']){
 const rates=forecasts(c,...ids,xi,2026).rates
 assert.ok(rates[5]);assert.equal(rates[7],undefined)
 console.log('History passed · measured recovery for M5/M7, eight windows, identity, quota, clock, keeper proof and immutable locks')
+
+import {xiContext} from './seven-publish.mjs'
+{
+ const fixture={home:ids[0],away:ids[1],t}
+ const base=context([restored],'A5',ids)
+ const read=c=>c.sets.get(c.lookup(ids[0],0))[0].r.players[0][6]
+ assert.equal(read(xiContext(base,fixture,xi,now)),.12)
+ assert.equal(read(base),null)
+ assert.equal(read(xiContext(base,fixture,xi,now-1)),null)
+ assert.equal(read(xiContext(base,fixture,xi,t)),null)
+ assert.equal(read(xiContext(base,fixture,[['other'],xi[1]],now)),null)
+ assert.equal(read(xiContext(context([missing],'A5',ids),fixture,xi,now)),null)
+}
