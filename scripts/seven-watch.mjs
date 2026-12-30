@@ -40,6 +40,15 @@ export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,rea
  while(remaining()>=4){
   const now=clock()
   const plan=active().map(e=>({e,due:scheduled(e,now)})).filter(({e,due})=>due<e.g.t&&due<=until)
+  // Group slightly staggered retries without bringing a read forward.
+  for(const p of plan){
+   const last=p.e.g.xiChecks?.at(-1)
+   if(!last||last.status==='ok'||p.due===target(p.e)||p.due>=p.e.g.t-60000)continue
+   const candidates=plan.filter(q=>q.e.league===p.e.league&&q.e.g.t===p.e.g.t&&
+    q.due>p.due&&q.due<=now+20000&&q.due<=p.due+20000&&q.due<p.e.g.t-60000&&
+    q.due<=last.at+5*minute+20000)
+   if(candidates.length)p.due=Math.max(...candidates.map(q=>q.due))
+  }
   const next=Math.min(...plan.map(p=>p.due))
   if(!Number.isFinite(next)||next>now+30*minute)return
   if(next>now){await sleep(next-now);continue}
@@ -50,9 +59,22 @@ export async function watch(entries,{clock=Date.now,sleep,remaining,calendar,rea
   const due=[]
   let available=remaining()
   const reserved=active().filter(e=>pending(e,now)&&target(e)>now)
+  // Reserve two follow-ups after T-30 for concurrent fixtures. Only defer
+  // repeat early reads. Keep the first early read and urgent checks intact.
+  const groups=new Map()
+  for(const item of reserved){
+   const key=JSON.stringify([item.league,item.g.t])
+   groups.set(key,(groups.get(key)||0)+1)
+  }
+  const reserve=[...groups.values()].reduce((total,n)=>total+(n>1?3*(2+2*n):4),0)
   // Schedule urgent checks first. A group in one league shares its two calendar reads.
   for(const e of ready){
    const cost=due.some(q=>q.league===e.league)?2:4
+   if(now<target(e)&&e.g.xiChecks?.length&&reserved.includes(e)&&
+      groups.get(JSON.stringify([e.league,e.g.t]))>1&&available-cost<reserve){
+    deferred.set(e,target(e))
+    continue
+   }
    if(!priority(e,now)&&reserved.length&&available-cost<4*reserved.length){
     deferred.set(e,Math.min(...reserved.map(target)))
     continue

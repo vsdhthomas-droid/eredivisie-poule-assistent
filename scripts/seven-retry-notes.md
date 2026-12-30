@@ -1,0 +1,7 @@
+# Hercontroles M6 en M7 • 30 december 2026
+
+Bronnen: seven.json van 23.26 uur Amsterdam en GitHub Actions 52810920334, 52821758625 en 52830348626. Bij vijf Engelse duels om 20.30 en twee om 21.15 kwam de eerste definitieve bevestiging pas rond T−12 en T−6. Bij T−30 vijf keer mismatch en twee keer één bruikbare bron. Alle zeven waren toen nog zonder definitieve keuze. Uiteindelijk hadden vier duels beide modellen zonder schatting voor minstens één venster. Dit is een tijdmeting, geen uitslagvergelijking. Twee statussen waren nog niet bijgewerkt.
+
+De nieuwe planning deelt kalendercontroles bij korte tijdverschillen en stelt bij gelijktijdige aftrappen zo nodig vroege herhalingen uit. Geen extra budget, versoepeling van de broncontrole, modelwijziging of verandering van de ranking. Test met vijf en twee fictieve duels, respectievelijk 17 en 27 aanvragen vooraf verbruikt en pas bij T−20 overeenstemming. Bij 75 aanvragen haalde de oude planning 0/7 controles op T−20, de nieuwe 7/7. Geen garantie bij andere aantallen, langere antwoordtijden of blijvende conflicten. Testbestanden scripts/seven-*-test.mjs en scripts/seven-test.mjs.
+
+Geen nieuwe databron aangesloten. Zie https://www.sofascore.com/terms-and-conditions en https://uniscore.com/terms-of-service/261 voor beperkingen. Voor FotMob, Understat en FBref geen geverifieerde gratis vervanging voor de vereiste keepergegevens. Volgende controle: tijdstip, bronconflicten, spelershistorie en geldige keuzes per model bij nieuwe wedstrijden. Geen keuzes achteraf invullen.
