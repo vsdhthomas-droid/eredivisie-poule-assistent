@@ -1,8 +1,8 @@
 {
-  "updated": "2027-01-01T07:56:28.306Z",
+  "updated": "2027-01-01T09:02:05.499Z",
   "source": "Bundled historical data and Football-Data CSV when xG available",
   "status": {
-    "2021": "CSV does not provide xG columns",
+    "2021": "The operation was aborted due to timeout",
     "2022": "CSV does not provide xG columns",
     "2023": "CSV does not provide xG columns",
     "2024": "CSV does not provide xG columns",
