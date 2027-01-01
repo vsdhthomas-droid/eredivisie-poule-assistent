@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T23:18:13.028Z",
+  "updated": "2027-01-01T00:17:04.940Z",
   "source": "Bundled historical data and Football-Data CSV when xG available",
   "status": {
     "2021": "CSV does not provide xG columns",
@@ -7,7 +7,8 @@
     "2023": "CSV does not provide xG columns",
     "2024": "CSV does not provide xG columns",
     "2025": "CSV does not provide xG columns",
-    "2026": "ok"
+    "2026": "ok",
+    "2027": "HTTP 404"
   },
   "added": 0,
   "matches": {
